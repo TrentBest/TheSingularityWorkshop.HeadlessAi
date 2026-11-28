@@ -30,7 +30,7 @@ GitHub currently reports **4 persistent branches**. The permanent target is exac
 - Exact candidate head: `3bae5411e65a7ac2d4595e9d7957143eee69753d`.
 - The merge-base comparison now reports **224 commits ahead, 0 behind**. The previous 18-commit divergence is resolved.
 - The development-side additions were reconciled without replacing the candidate's alpha.2 package version or its exact FSM_Serialization 1.0.0 package verification. The branch now includes the mandatory `AgentOnboarding.md`, static Pages portal entry point, README portal link, and a Pages workflow gated on both validation jobs.
-- **PASS** exact-head [Development Build, Test, and Coverage run #46187193048](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/46187193048).
+- **PASS** exact-head [Development Build, Test, and Coverage run #46187545745](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/46187545745) on `4192652601c692a87c296cb491021b9804a55b19`.
 - **PASS** in the same exact-head run: published-dependency restore/build/test, package archive and manifest audit, clean-consumer restore/build, and review artifact upload. The artifact is named `headlessai-verified-nupkg`; it was not published.
 - Pages package/deploy jobs were **skipped as expected** on this feature-branch push. They are restricted to a validated push to `development`; no Pages deployment is claimed here.
 - **BLOCKED** Sith Policy: 4 branches remain, while the permanent policy requires exactly `master` and `development`.
