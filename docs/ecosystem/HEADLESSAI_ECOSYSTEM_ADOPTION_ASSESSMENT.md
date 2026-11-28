@@ -330,3 +330,9 @@ The former `TheSingularityWorkshop.FSM_Foundry` repository is now `TheSingularit
 The current `development` README and `docs/HEADLESSAI_TURN_BRIDGE.md` in [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) confirm the documented integration boundary: Execution owns the governed task lifecycle and lease checks; HeadlessAi owns one provider invocation and returns a normalized, provenance-bound proposal; the host adapter prepares one immutable request snapshot and executes that exact snapshot. The README also distinguishes verified build/test evidence from live provider invocation, which is not claimed.
 
 The adoption recommendation remains conditional on current source/tests, pinned cross-repository contracts, and end-to-end host proof. This documentation refresh is not authorization to add dependencies or implement the integration.
+
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
