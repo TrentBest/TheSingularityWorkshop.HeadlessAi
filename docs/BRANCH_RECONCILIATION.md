@@ -11,49 +11,45 @@
 **Scope:** all persistent HeadlessAi branches, compared with `development`  
 **Disposition:** Inventory and semantic reconciliation only. No merge, cherry-pick, reset, force-push, or branch deletion has been performed. NuGet publication remains unauthorized.
 
-## Live audit — 2026-11-24 UTC
+## Live audit — 2026-11-28 UTC
 
-GitHub reports **9 persistent branches**. The required permanent inventory is exactly `master` and `development`. Comparisons below are against the current `development` head (11 commits behind the active integration branches at this checkpoint).
+GitHub currently reports **4 persistent branches**. The permanent target is exactly `master` and `development`. Two additional branches remain because they carry open, reviewable work in PR #13 and PR #16. No branch deletion was performed by this task.
 
 ### Verified inventory
 
-| Branch | Commits ahead / behind `development` | Evidence and disposition |
-|---|---:|---|
-| `master` | 32 / 161 | **PRESERVE** — released baseline. Its history and release identity must be reconciled deliberately; do not reset or delete it. |
-| `development` | canonical | **PRESERVE** — active integration baseline. |
-| `docs/headlessai-ecosystem-adoption-assessment` | 3 / 11 | **PRESERVE** — open draft PR #16; one changed file. Review the assessment against current repository reality before integration. |
-| `docs/readme-contrast-accessibility` | 1 / 104 | **PRESERVE / REVIEW** — one unique documentation/visual commit remains. Similar contrast treatment elsewhere is not proof that its specific content is superseded. |
-| `feature/bounded-artifact-http-adapter` | 0 / 14 | **HOLD** — no unique commits or file diff remain against current `development`, but Issue #12 is still open. Its requirement explicitly calls for the optional HeadlessAi integration to delegate to FSM_REST's shared bounded transport and connection-time remote-IP policy. Execution PR #50 contains a separate pinned HTTPS artifact transport, but that does not satisfy the shared FSM_REST ownership requirement. Do not mark ready for deletion until Issue #12 and the FSM_REST transport ownership work are reconciled. |
-| `feature/headlessai-ci-workflow-validation` | 205 / 11 | **PRESERVE / RECONCILE** — 51 changed files. It overlaps the later fix branch in scope; compare the unique commit and file-level semantics before deciding whether either branch is superseded. |
-| `fix/headlessai-ci-workflow-validation` | 202 / 11 | **PRESERVE / RECONCILE** — 51 changed files. Similarity to the feature branch is not enough to delete either history; reconcile the exact workflow fixes and their tests first. |
-| `feature/resumable-agent-turn-integration` | 218 / 11 | **PRESERVE** — open draft PR #13; current exact head `309e75aa1647a51a10516d7d4abd2556efc48a35`. This is the active resumable-turn integration candidate. |
-| `work/http-retry-after-guidance` | 15 / 104 | **PRESERVE / REVIEW** — 15 unique commits and 7 changed paths remain. Retry-after behavior may overlap PR #13, but the branch's unique history has not been fully reconciled semantically. |
+| Branch | Current SHA | Commits ahead / behind `development` | Evidence and disposition |
+|---|---|---:|---|
+| `development` | `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | canonical | **PRESERVE** — active integration baseline. |
+| `master` | `3267b74b9e8a18fc2229b96633a911272288bdb0` | 41 / 168 | **PRESERVE** — divergent baseline. Do not reset, replace, or delete; confirm package/release correspondence before any future branch transition. |
+| `docs/headlessai-ecosystem-adoption-assessment` | `3f3178d3100cd4830a24a8aca7441cba0a604f48` | 3 / 18 | **PRESERVE** — open draft PR #16; one assessment document. Refresh repository names and source evidence before merge. |
+| `feature/resumable-agent-turn-integration` | `3bae5411e65a7ac2d4595e9d7957143eee69753d` | 224 / 0 | **PRESERVE** — open draft PR #13. Development has been merged as a second parent after selective file-level reconciliation; the candidate tree retains the alpha.2 package identity and exact published FSM_Serialization dependency gate. |
 
-### Active pull requests and exact-head evidence
+### PR #13 — reconciled resumable-agent candidate
 
-- PR #13: [Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13), from `feature/resumable-agent-turn-integration` into `development`; draft, open, and unmerged.
-- PR #16: [Document HeadlessAi adoption assessment across Workshop repositories](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16), from `docs/headlessai-ecosystem-adoption-assessment` into `development`; draft, open, and unmerged.
-- Exact-head Development Build, Test, and Coverage [run #45340341966](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/45340341966) passed on `309e75aa1647a51a10516d7d4abd2556efc48a35`: build succeeded; **263 tests passed, 0 failed, 0 skipped**; coverage was prepared and Codecov upload completed.
-- The same exact-head run's **Non-publishing exact-candidate package verification** job passed: restore/build/test against published FSM_Serialization 1.0.0 succeeded, the `0.1.0-alpha.2` package archive audit passed, clean-consumer restore/build passed, and a review artifact was uploaded. No package was published.
-- Sith Policy remains red because the repository has **9 branches**, not exactly `master` and `development`.
+- PR: [#13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13), still draft, open, and unmerged.
+- Exact candidate head: `3bae5411e65a7ac2d4595e9d7957143eee69753d`.
+- The merge-base comparison now reports **224 commits ahead, 0 behind**. The previous 18-commit divergence is resolved.
+- The development-side additions were reconciled without replacing the candidate's alpha.2 package version or its exact FSM_Serialization 1.0.0 package verification. The branch now includes the mandatory `AgentOnboarding.md`, static Pages portal entry point, README portal link, and a Pages workflow gated on both validation jobs.
+- **PASS** exact-head [Development Build, Test, and Coverage run #46187193048](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/46187193048).
+- **PASS** in the same exact-head run: published-dependency restore/build/test, package archive and manifest audit, clean-consumer restore/build, and review artifact upload. The artifact is named `headlessai-verified-nupkg`; it was not published.
+- Pages package/deploy jobs were **skipped as expected** on this feature-branch push. They are restricted to a validated push to `development`; no Pages deployment is claimed here.
+- **BLOCKED** Sith Policy: 4 branches remain, while the permanent policy requires exactly `master` and `development`.
+- The PR remains draft. No PR merge, NuGet publication, release, deployment, master modification, or branch deletion was performed.
 
-### Owner cleanup batch
+### PR #16 — preserve and refresh before integration
 
-**No surplus branch is currently marked READY FOR OWNER DELETION.** In particular:
+- PR: [#16 — Document HeadlessAi adoption assessment across Workshop repositories](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16), still draft and open.
+- Exact head: `3f3178d3100cd4830a24a8aca7441cba0a604f48`; comparison is 3 commits ahead / 18 behind.
+- Preserve the 324-line adoption assessment; it is a distinct ecosystem-level artifact.
+- Its evidence is dated 2026-11-14 and still names `TheSingularityWorkshop.FSM_Foundry`. Before integration, refresh the source claims and use the current `TheSingularityWorkshop.FSM_Execution` repository identity where applicable.
 
-- The bounded-artifact branch has no remaining diff but is still referenced by open Issue #12, whose transport ownership requirements are not yet met.
-- The two workflow-validation branches have substantial unique history and need semantic reconciliation.
-- The documentation and retry-after branches retain unique content.
-- PR #13 and PR #16 remain open and draft.
+### Branch policy and authority boundary
 
-The owner performs any eventual deletion. Do not delete branches automatically. Group only branches with completed semantic/reference reconciliation into one owner-reviewed cleanup batch.
-
-### Release and authority boundary
-
-- The ordinary development workflow builds/tests the source and reports coverage.
-- The non-publishing candidate verification workflow validates the packed artifact and a clean consumer. Its uploaded package artifact is for review only.
-- NuGet publication remains disabled until Trent explicitly authorizes a specific release.
-- No merge, release, deployment, canonical-branch write, privileged workflow dispatch, or branch deletion has been performed.
+- Four branches are present: the two permanent branches plus the two open PR branches.
+- The owner performs any eventual branch cleanup. Do not delete branches automatically.
+- NuGet publication remains disabled; the candidate artifact is review-only.
+- No merge of PR #13 or PR #16, release, deployment, canonical-branch write, privileged workflow dispatch, or branch deletion is authorized by this ledger.
+- A successful build and package audit establish candidate verification, not release approval or authorization to merge.
 
 ---
 
