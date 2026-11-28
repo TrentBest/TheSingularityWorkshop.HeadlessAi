@@ -21,7 +21,7 @@ GitHub currently reports **4 persistent branches**. The permanent target is exac
 |---|---|---:|---|
 | `development` | `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | canonical | **PRESERVE** — active integration baseline. |
 | `master` | `3267b74b9e8a18fc2229b96633a911272288bdb0` | 41 / 168 | **PRESERVE** — divergent baseline. Do not reset, replace, or delete; confirm package/release correspondence before any future branch transition. |
-| `docs/headlessai-ecosystem-adoption-assessment` | `3f3178d3100cd4830a24a8aca7441cba0a604f48` | 3 / 18 | **PRESERVE** — open draft PR #16; one assessment document. Refresh repository names and source evidence before merge. |
+| `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | 8 / 0 | **PRESERVE** — open draft PR #16; one assessment document. Refresh repository names and source evidence before merge. |
 | `feature/resumable-agent-turn-integration` | `3bae5411e65a7ac2d4595e9d7957143eee69753d` | 224 / 0 | **PRESERVE** — open draft PR #13. Development has been merged as a second parent after selective file-level reconciliation; the candidate tree retains the alpha.2 package identity and exact published FSM_Serialization dependency gate. |
 
 ### PR #13 — reconciled resumable-agent candidate
@@ -39,8 +39,8 @@ GitHub currently reports **4 persistent branches**. The permanent target is exac
 ### PR #16 — preserve and refresh before integration
 
 - PR: [#16 — Document HeadlessAi adoption assessment across Workshop repositories](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16), still draft and open.
-- Exact head: `3f3178d3100cd4830a24a8aca7441cba0a604f48`; comparison is 3 commits ahead / 18 behind.
-- Preserve the 324-line adoption assessment; it is a distinct ecosystem-level artifact.
+- Exact head: `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1`; comparison is 8 commits ahead / 0 behind.
+- Preserve the 324-line adoption assessment; it is a distinct ecosystem-level artifact. Its 2026-11-28 refresh now uses the FSM_Execution identity, cites the current README and turn-bridge document, and retains the canonical Workshop footer.
 - Its evidence is dated 2026-11-14 and still names `TheSingularityWorkshop.FSM_Foundry`. Before integration, refresh the source claims and use the current `TheSingularityWorkshop.FSM_Execution` repository identity where applicable.
 
 ### Branch policy and authority boundary
