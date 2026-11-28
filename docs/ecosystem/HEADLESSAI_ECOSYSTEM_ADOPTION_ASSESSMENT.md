@@ -21,13 +21,13 @@ Do not make HeadlessAi a blanket Workshop dependency. Put it at application/host
 
 ## Detailed guides for Yes recommendations
 
-### TheSingularityWorkshop.FSM_Foundry — YES, High
+### TheSingularityWorkshop.FSM_Execution — YES, High
 
-**Why:** Foundry is the agent host/orchestrator and already owns task lifecycle, provider handoff, authorization boundaries, and outcomes.
+**Why:** Execution is the host/orchestrator and already owns task lifecycle, provider handoff, authorization boundaries, and outcomes.
 
-**Implement:** A Foundry-owned model-invocation port backed by HeadlessAi profiles/adapters/templates and a host-managed HttpClient. Bind every call to durable task/turn ID, agent identity, capability, endpoint profile version, input digest, and output bound. Persist provenance and failure classification in Foundry. Keep authorization, tool dispatch, repository writes, and state transitions in Foundry.
+**Implement:** A Execution-owned model-invocation port backed by HeadlessAi profiles/adapters/templates and a host-managed HttpClient. Bind every call to durable task/turn ID, agent identity, capability, endpoint profile version, input digest, and output bound. Persist provenance and failure classification in Execution. Keep authorization, tool dispatch, repository writes, and state transitions in Execution.
 
-**First proof:** Fake HTTP handler plus one configured profile; send a bounded task prompt, validate the response into a typed proposal, and prove no action executes until Foundry's existing policy/approval gate accepts it.
+**First proof:** Fake HTTP handler plus one configured profile; send a bounded task prompt, validate the response into a typed proposal, and prove no action executes until Execution's existing policy/approval gate accepts it.
 
 **Tests:** timeout/cancellation, oversized input/output, malformed provider payload, invalid credentials, retry idempotency, duplicate turn delivery, untrusted tool-like output, cross-task response binding, profile changes during a turn.
 
@@ -175,7 +175,7 @@ Do not make HeadlessAi a blanket Workshop dependency. Put it at application/host
 | FSM_Serialization_Benchmarks | No | High | Benchmark harness. |
 | FSM_LayerTemplate | No | High | Templates should not impose provider dependency. |
 | FSM_Bot_Editor | Defer | Low | Sparse README; inspect authoring workflow. |
-| TheSingularityWorkshop.FSM_Foundry | Yes | High | Agent host/orchestrator; host-owned policy around invocation. |
+| TheSingularityWorkshop.FSM_Execution | Yes | High | Agent host/orchestrator; host-owned policy around invocation. |
 | TheSingularityWorkshop.ServerApp | Yes | High | Authoritative server; centralized assistant services. |
 | WebPage | Yes | Medium | Public web surface; reuse server-side assistant. |
 | ExampleBotFromSimon | No | Medium | Upstream blank StarCraft bot template. |
@@ -278,7 +278,7 @@ Do not make HeadlessAi a blanket Workshop dependency. Put it at application/host
 
 ## Priority
 
-1. Foundry — shared invocation port and task-bound provenance.
+1. Execution — shared invocation port and task-bound provenance.
 2. CiAi — evidence assessment behind fail-closed gates.
 3. ServerApp — centralized authenticated assistant service.
 4. The Architect and AnyApp — read-only ecosystem assistant and optional desktop help.
@@ -301,23 +301,32 @@ The first-pass classifications above are not silently promoted to implementation
 
 ### Confirmed existing integration work
 
-- **FSM_Foundry — Yes; adapter/bridge already implemented in development.** `docs/HEADLESSAI_TURN_BRIDGE.md` describes the separate `Foundry.HeadlessAiHost` adapter, immutable prepared request snapshot, canonical request fingerprint, single execution of that snapshot, provenance mapping, durable pending/completed turn journal, and stale-lease recheck. The task must be `Investigating` under the exact active unexpired lease; only isolated feature branches are accepted and `master`/`development` are rejected. The adoption issue should be treated as a verification/hardening checklist, not a request to build a second adapter. Confirm current source/tests and cross-repository contract pinning before calling the path complete.
-- **Hermit — Yes; integration boundary documented, not implemented.** `docs/HEADLESSAI_INTEGRATION.md` explicitly says there is no live HeadlessAi adapter or completed CODE RED loop. It assigns provider invocation to HeadlessAi, lifecycle/leases/authorization to Foundry, CI evidence semantics to CiAi, and capability validation/policy mediation/execution to Hermit. The proposed path is Foundry task → one HeadlessAi turn → inert proposal mapping → pre-registered Hermit capability/schema → trusted policy → explicit approval → execution. Do not add a second Hermit lifecycle or treat its boolean test seam as durable approval.
+- **FSM_Foundry — Yes; adapter/bridge already implemented in development.** `docs/HEADLESSAI_TURN_BRIDGE.md` describes the separate `Execution.HeadlessAiHost` adapter, immutable prepared request snapshot, canonical request fingerprint, single execution of that snapshot, provenance mapping, durable pending/completed turn journal, and stale-lease recheck. The task must be `Investigating` under the exact active unexpired lease; only isolated feature branches are accepted and `master`/`development` are rejected. The adoption issue should be treated as a verification/hardening checklist, not a request to build a second adapter. Confirm current source/tests and cross-repository contract pinning before calling the path complete.
+- **Hermit — Yes; integration boundary documented, not implemented.** `docs/HEADLESSAI_INTEGRATION.md` explicitly says there is no live HeadlessAi adapter or completed CODE RED loop. It assigns provider invocation to HeadlessAi, lifecycle/leases/authorization to Execution, CI evidence semantics to CiAi, and capability validation/policy mediation/execution to Hermit. The proposed path is Execution task → one HeadlessAi turn → inert proposal mapping → pre-registered Hermit capability/schema → trusted policy → explicit approval → execution. Do not add a second Hermit lifecycle or treat its boolean test seam as durable approval.
 - **ServerApp — Yes, but only at its host/service boundary.** `docs/FOUNDRY_INTEGRATION.md` documents a first Foundry → FSM_COS → role-adapter provisioning slice and explicitly keeps ServerApp.Core independent of Foundry/FSM_COS. The host owns the adapter and live assembly; Foundry owns workflow execution; FSM_COS composes. HeadlessAi must not enter ServerApp.Core or role activation/readiness. Any assistant feature belongs in a separate authenticated host service and must not control provisioning, capacity, or role readiness without deterministic validation and explicit authorization.
 
 ### Refined / conditional seams
 
 - **The Architect — Yes, read-only assistance and draft proposals only.** Source includes an external-AI command envelope/parser and a command execution boundary whose comments require explicit user approval before applying understood commands. Its GitHub repository service reads repository data using a host credential. HeadlessAi can supply bounded explanation or inert command proposals; the Architect remains responsible for parsing, repository scope, preview, and approval. Do not let model text invoke GitHub writes or bypass its command registry.
 - **Agents.LLM — Yes, but adapter replacement/normalization rather than a second agent loop.** The current `LLM/Agent.cs` directly references Google GenAI and runs a periodic sense/think/response loop; `IActuation` exposes an FSM-bound actuation context. HeadlessAi is a candidate provider-neutral invocation boundary behind a host adapter, but the current loop and its output/actuation safety need review first. Model responses must remain proposals; the trusted host validates and authorizes any actuation. Never put inference in a latency-critical or safety-critical control loop.
-- **CreatorNetwork — Conditional Yes at a future creator-assistance surface; no publication authority.** Its development-branch coordination contract `CreatorNetworkLLM.md` distinguishes CreatorNetwork distribution/publication from Experiences authoring/finalization, Foundry workflow sequencing, Profiles identity/disclosure, and host authorization. It is not evidence of a live model adapter. A future HeadlessAi use may draft metadata, accessibility descriptions, or explain validation failures, but publication, rights, identity, visibility, asset ingestion, and serving authorization remain deterministic host decisions. Recheck the actual domain issue before implementation.
+- **CreatorNetwork — Conditional Yes at a future creator-assistance surface; no publication authority.** Its development-branch coordination contract `CreatorNetworkLLM.md` distinguishes CreatorNetwork distribution/publication from Experiences authoring/finalization, Execution workflow sequencing, Profiles identity/disclosure, and host authorization. It is not evidence of a live model adapter. A future HeadlessAi use may draft metadata, accessibility descriptions, or explain validation failures, but publication, rights, identity, visibility, asset ingestion, and serving authorization remain deterministic host decisions. Recheck the actual domain issue before implementation.
 - **WebApp — Shared server-side service only.** Its development security model says the browser is untrusted, artifact identities must be immutable, and the host validates manifests/artifacts/authorization before FSM_COS composition. Do not call provider APIs from browser code or place provider credentials in the client. Any AI assistance must be optional, server-side, bounded, and unable to grant artifact execution authority.
 - **WebPage — No direct dependency.** Its current vertical-slice contract requires a deterministic FSM_API-driven host/Hub/registry lifecycle and explicitly says the runtime must operate without AI/Grammar/Protocol work. Keep any future assistant behind a separate host/server capability; do not insert HeadlessAi into the page heartbeat, Hub lifecycle, or Experience discovery.
 - **Experiences — No direct dependency in the runtime/composition layer.** The current security model treats browser input as intent and requires trusted artifact resolution, content verification, and explicit semantic operations. Experience/MicroBundle execution must remain deterministic and usable without inference. Authoring-time tools may optionally call a server-side assistant outside the runtime.
 - **Learning — Primarily educational/reference, not a runtime adoption.** Its `AI_APPLICATION_STACK.md` is a learning path across ProtocolAi, GrammarAi, HeadlessAi, CommandAi, and CiAi; it explicitly does not imply a bundled model or production service. Keep the document as curriculum; no direct dependency is warranted by this evidence.
 - **StoryBuilder — Defer pending authoring workflow evidence.** The inspected core model is a local project/manuscript/timeline store. A bounded drafting or editorial assistant is plausible, but the current core model alone does not establish the UI/host seam, privacy policy, or approval workflow. Keep any integration out of the core project model until those are explicit.
 - **SingularityBot — No inference in the frame/action loop.** The inspected bot contract is callback-driven around SC2 observations and submitted actions. If HeadlessAi is ever used, confine it to offline strategy authoring, explanation, or post-match analysis; never place network inference on `OnFrame` or let a proposal bypass the bot's deterministic strategy/action validation.
-- **CommandAi — No direct HeadlessAi dependency.** CommandAi owns typed command/proposal representation and codecs; its governed-command lifecycle document explicitly assigns authoritative lifecycle, policy, approval, and execution capability to the trusted host (Foundry). HeadlessAi may be one upstream proposal source through an adapter, but CommandAi must remain provider-neutral and must not acquire execution authority.
+- **CommandAi — No direct HeadlessAi dependency.** CommandAi owns typed command/proposal representation and codecs; its governed-command lifecycle document explicitly assigns authoritative lifecycle, policy, approval, and execution capability to the trusted host (Execution). HeadlessAi may be one upstream proposal source through an adapter, but CommandAi must remain provider-neutral and must not acquire execution authority.
 
 ### Source evidence limitations
 
 Several repositories have only minimal content on `master` while `development` contains active source and architecture. This addendum therefore records branch-specific evidence and avoids interpreting a minimal default-branch README as proof that a project is empty. It does not certify build status, production readiness, adapter completion, or security. No consumer repository was modified by this audit.
+
+
+## Repository identity refresh — 2026-11-28
+
+The former `TheSingularityWorkshop.FSM_Foundry` repository is now `TheSingularityWorkshop.FSM_Execution`. This refresh updates the repository identity and the corresponding host/adapter names; it does not change the original 2026-11-14 inventory date or claim that all 105 repositories were re-audited.
+
+The current `development` README and `docs/HEADLESSAI_TURN_BRIDGE.md` in [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) confirm the documented integration boundary: Execution owns the governed task lifecycle and lease checks; HeadlessAi owns one provider invocation and returns a normalized, provenance-bound proposal; the host adapter prepares one immutable request snapshot and executes that exact snapshot. The README also distinguishes verified build/test evidence from live provider invocation, which is not claimed.
+
+The adoption recommendation remains conditional on current source/tests, pinned cross-repository contracts, and end-to-end host proof. This documentation refresh is not authorization to add dependencies or implement the integration.
