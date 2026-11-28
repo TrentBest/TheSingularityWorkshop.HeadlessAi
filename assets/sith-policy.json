@@ -10,13 +10,12 @@
     "docs/headlessai-ecosystem-adoption-assessment",
     "feature/headlessai-ci-workflow-validation",
     "feature/resumable-agent-turn-integration",
-    "fix/headlessai-ci-workflow-validation",
     "master",
     "work/http-retry-after-guidance"
   ],
-  "branch_count": 7,
+  "branch_count": 6,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-11-28T20:31:36Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/46186840580",
+  "evaluated_at": "2026-11-28T20:31:52Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/46186851599",
   "triggering_commit": "b5d22117fc60159563cd9e10abd9de2c92714452"
 }
