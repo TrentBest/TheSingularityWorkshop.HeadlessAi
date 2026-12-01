@@ -777,7 +777,7 @@ public sealed class HeadlessAiAgentTurnExecutorTests
     [Fact]
     public async Task ExecuteAsync_AcceptedCiAiReportInvokesConfiguredAdapterAndBindsProposalToSameLineage()
     {
-        const string report = """{"schema":"ciai.test-results.v1","verdict":"ActionableFailure","diagnostics":[{"id":"TEST-17","message":"expected 4 but found 3"}]}""";
+        const string report = """{"schema":"ciai.test-results","verdict":"ActionableFailure","diagnostics":[{"id":"TEST-17","message":"expected 4 but found 3"}]}""";
         const string candidateSha = "abcdefabcdefabcdefabcdefabcdefabcdefabcd";
         var digest = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(report))).ToLowerInvariant();
         var now = DateTimeOffset.UtcNow;
@@ -850,7 +850,7 @@ public sealed class HeadlessAiAgentTurnExecutorTests
     [Fact]
     public void RequestCreation_RejectsAcceptedReportDigestOrCandidateMismatch()
     {
-        const string report = """{"schema":"ciai.test-results.v1","verdict":"ActionableFailure","diagnostics":[{"id":"TEST-17","message":"expected 4 but found 3"}]}""";
+        const string report = """{"schema":"ciai.test-results","verdict":"ActionableFailure","diagnostics":[{"id":"TEST-17","message":"expected 4 but found 3"}]}""";
         const string candidateSha = "abcdefabcdefabcdefabcdefabcdefabcdefabcd";
         var digest = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(report))).ToLowerInvariant();
         var now = DateTimeOffset.UtcNow;
@@ -879,7 +879,7 @@ public sealed class HeadlessAiAgentTurnExecutorTests
 
         Assert.Throws<ArgumentException>(() =>
             HeadlessAiAgentTurnRequest.Create(CreateEnvelope() with { CandidateCommitSha = candidateSha },
-                acceptedReport with { ReportSha256 = digest, SchemaVersion = "ciai.test-results.v2" }, DateTimeOffset.UtcNow));
+                acceptedReport with { ReportSha256 = digest, SchemaVersion = "ciai.test-results.unrecognized" }, DateTimeOffset.UtcNow));
 
         Assert.Throws<ArgumentException>(() =>
             HeadlessAiAgentTurnRequest.Create(CreateEnvelope() with
