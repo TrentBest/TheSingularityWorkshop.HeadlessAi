@@ -162,7 +162,7 @@ public sealed class HeadlessAiAgentTurnExecutor
             // validating the model proposal; the executor reattaches the immutable host context below.
             proposal = proposal with
             {
-                AcceptedReportSchemaVersion = null,
+                AcceptedReportSchema = null,
                 AcceptedReportVerdict = null,
                 AcceptedReportIdentity = null,
                 AcceptedReportNoticeIdentitySha256 = null,
@@ -226,7 +226,7 @@ public sealed class HeadlessAiAgentTurnExecutor
             ConversationId = envelope.ConversationId,
             TaskVersion = envelope.TaskVersion,
             CorrelationId = envelope.CorrelationId,
-            EnvelopeVersion = envelope.Version,
+            EnvelopeSchema = envelope.Schema,
             Repository = envelope.Repository,
             AuthorizedBranch = envelope.AuthorizedBranch,
             BaseCommitSha = envelope.BaseCommitSha,
@@ -237,7 +237,7 @@ public sealed class HeadlessAiAgentTurnExecutor
             IssueUrl = envelope.IssueUrl,
             PullRequestUrl = envelope.PullRequestUrl,
             Evidence = envelope.Evidence.ToArray(),
-            AcceptedReportSchemaVersion = acceptedCiReport?.SchemaVersion,
+            AcceptedReportSchema = acceptedCiReport?.Schema,
             AcceptedReportIdentity = acceptedCiReport?.ReportIdentity,
             AcceptedReportNoticeIdentitySha256 = acceptedCiReport?.NoticeIdentitySha256,
             AcceptedReportSha256 = acceptedCiReport?.ReportSha256,
@@ -279,7 +279,7 @@ public sealed class HeadlessAiAgentTurnExecutor
             ConversationId = envelope.ConversationId,
             TaskVersion = envelope.TaskVersion,
             CorrelationId = envelope.CorrelationId,
-            EnvelopeVersion = envelope.Version,
+            EnvelopeSchema = envelope.Schema,
             Repository = envelope.Repository,
             AuthorizedBranch = envelope.AuthorizedBranch,
             BaseCommitSha = envelope.BaseCommitSha,
@@ -290,7 +290,7 @@ public sealed class HeadlessAiAgentTurnExecutor
             IssueUrl = envelope.IssueUrl,
             PullRequestUrl = envelope.PullRequestUrl,
             Evidence = envelope.Evidence.ToArray(),
-            AcceptedReportSchemaVersion = acceptedCiReport?.SchemaVersion,
+            AcceptedReportSchema = acceptedCiReport?.Schema,
             AcceptedReportIdentity = acceptedCiReport?.ReportIdentity,
             AcceptedReportNoticeIdentitySha256 = acceptedCiReport?.NoticeIdentitySha256,
             AcceptedReportSha256 = acceptedCiReport?.ReportSha256,
@@ -329,7 +329,7 @@ public sealed class HeadlessAiAgentTurnExecutor
         HeadlessAiAgentTurnProposal proposal, HeadlessAiAcceptedCiReportContext? acceptedCiReport)
         => proposal with
         {
-            AcceptedReportSchemaVersion = acceptedCiReport?.SchemaVersion,
+            AcceptedReportSchema = acceptedCiReport?.Schema,
             AcceptedReportIdentity = acceptedCiReport?.ReportIdentity,
             AcceptedReportNoticeIdentitySha256 = acceptedCiReport?.NoticeIdentitySha256,
             AcceptedReportSha256 = acceptedCiReport?.ReportSha256,
