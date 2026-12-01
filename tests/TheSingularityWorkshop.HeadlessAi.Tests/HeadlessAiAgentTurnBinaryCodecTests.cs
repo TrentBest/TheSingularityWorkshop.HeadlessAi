@@ -107,7 +107,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
         Assert.Equal(original.Fingerprint, restored.Fingerprint);
         Assert.Equal(report, restored.AcceptedCiReport?.CanonicalReportJson);
         Assert.Equal(digest, restored.AcceptedCiReport?.ReportSha256);
-        Assert.Equal(HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion, restored.AcceptedCiReport?.SchemaVersion);
+        Assert.Equal(HeadlessAiAcceptedCiReportContext.RequiredSchema, restored.AcceptedCiReport?.Schema);
         Assert.Equal("sha256:" + digest, restored.AcceptedCiReport?.ReportIdentity);
         Assert.Equal("100", restored.AcceptedCiReport?.WorkflowRunId);
         Assert.Equal("ActionableFailure", restored.AcceptedCiReport?.Verdict);
@@ -180,13 +180,13 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
     }
 
     [Fact]
-    public void Frame_RejectsUnsupportedVersion()
+    public void Frame_RejectsUnknownKind()
     {
         var snapshot = HeadlessAiAgentTurnRequest.Create(Envelope(), Now);
         using var stream = new MemoryBinaryStream();
         HeadlessAiAgentTurnBinaryCodec.PackRequest(snapshot, stream);
         var bytes = stream.ToArray();
-        BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(5, 2), 99);
+        bytes[4] = 99;
         using var corrupted = new MemoryBinaryStream(bytes);
 
         Assert.Throws<InvalidDataException>(() => HeadlessAiAgentTurnBinaryCodec.UnpackRequest(corrupted, Now));
@@ -495,7 +495,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
         return result with
         {
             CandidateCommitSha = Sha,
-            AcceptedReportSchemaVersion = HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion,
+            AcceptedReportSchema = HeadlessAiAcceptedCiReportContext.RequiredSchema,
             AcceptedReportIdentity = identity,
             AcceptedReportSha256 = digest,
             AcceptedReportWorkflowRunId = "123",
@@ -507,7 +507,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
             AcceptedReportAuthoritativeWorkflowEvidenceSha256 = new string('e', 64),
             Proposal = result.Proposal with
             {
-                AcceptedReportSchemaVersion = HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion,
+                AcceptedReportSchema = HeadlessAiAcceptedCiReportContext.RequiredSchema,
                 AcceptedReportIdentity = identity,
                 AcceptedReportSha256 = digest,
                 AcceptedReportWorkflowRunId = "123",
@@ -522,7 +522,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
     }
 
     [Fact]
-    public void ComparisonFrame_RejectsUnsupportedVersion()
+    public void ComparisonFrame_RejectsUnknownKind()
     {
         var bytes = PackComparisonFrame();
         BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(5, 2), 99);
