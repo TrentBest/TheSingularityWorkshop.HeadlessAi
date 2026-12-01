@@ -70,13 +70,13 @@ public sealed class HeadlessAiAgentTurnContractTests
     };
 
     [Fact]
-    public void Envelope_AcceptsVersionedBoundedEvidenceWithMatchingProvenance()
+    public void Envelope_AcceptsInitialSchemaWithBoundedEvidenceAndMatchingProvenance()
     {
         var envelope = ValidEnvelope();
 
         envelope.Validate(Now);
 
-        Assert.Equal(HeadlessAiAgentTurnEnvelope.CurrentVersion, envelope.Version);
+        Assert.Equal(HeadlessAiAgentTurnEnvelope.CurrentSchema, envelope.Schema);
         Assert.Equal("123456", envelope.Evidence[0].WorkflowRunId);
     }
 
@@ -148,11 +148,11 @@ public sealed class HeadlessAiAgentTurnContractTests
     }
 
     [Fact]
-    public void Envelope_RejectsUnsupportedVersion()
+    public void Envelope_RejectsUnknownSchema()
     {
-        var envelope = ValidEnvelope() with { Version = 99 };
+        var envelope = ValidEnvelope() with { Schema = "headlessai.agent-turn.unrecognized" };
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => envelope.Validate(Now));
+        Assert.Throws<ArgumentException>(() => envelope.Validate(Now));
     }
 
     [Fact]
@@ -774,7 +774,7 @@ public sealed class HeadlessAiAgentTurnContractTests
         var result = ValidResult() with
         {
             CandidateCommitSha = candidateSha,
-            AcceptedReportSchemaVersion = HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion,
+            AcceptedReportSchema = HeadlessAiAcceptedCiReportContext.RequiredSchema,
             AcceptedReportIdentity = "sha256:" + reportDigest,
             AcceptedReportNoticeIdentitySha256 = hostNoticeIdentity,
             AcceptedReportAuthoritativeWorkflowEvidenceSha256 = new string('f', 64),
@@ -786,7 +786,7 @@ public sealed class HeadlessAiAgentTurnContractTests
             AcceptedReportSourceArtifactIdentitySha256 = new string('b', 64),
             Proposal = new HeadlessAiAgentTurnProposal
             {
-                AcceptedReportSchemaVersion = HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion,
+                AcceptedReportSchema = HeadlessAiAcceptedCiReportContext.RequiredSchema,
                 AcceptedReportIdentity = "sha256:" + reportDigest,
                 AcceptedReportNoticeIdentitySha256 = new string('e', 64),
             AcceptedReportAuthoritativeWorkflowEvidenceSha256 = new string('f', 64),
@@ -893,7 +893,7 @@ public sealed class HeadlessAiAgentTurnContractTests
         }).Validate());
         Assert.Throws<ArgumentOutOfRangeException>(() => (ValidResult() with
         {
-            EnvelopeVersion = 99
+            EnvelopeSchema = "headlessai.agent-turn.unrecognized"
         }).Validate());
         Assert.Throws<ArgumentException>(() => (ValidResult() with
         {
