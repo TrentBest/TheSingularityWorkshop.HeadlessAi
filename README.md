@@ -119,7 +119,7 @@ Expected behavior: the program prints the response text extracted by the selecte
 
 ## 🟪 06 Documentation and theory
 
-- **[Agent turns and resumability](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/agent-turns-and-resumability.md)** — create, validate, execute, compare, and persist bounded v1 agent-turn snapshots.
+- **[Agent turns and resumability](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/agent-turns-and-resumability.md)** — create, validate, execute, compare, and persist bounded initial agent-turn snapshots.
 - **[Usage Guide](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/usage.md)** — configure the current constructor-based API, call an endpoint, and understand credentials, limits, and failure behavior.
 - **[Next release candidate](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/RELEASE_CANDIDATE.md)** — current package version, dependency, exact CI evidence, and remaining non-publishing release gates.
 - **[What is HeadlessAi?](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/WHAT_IS_HEADLESSAI.md)** — build the mental model without needing to know the implementation first.
