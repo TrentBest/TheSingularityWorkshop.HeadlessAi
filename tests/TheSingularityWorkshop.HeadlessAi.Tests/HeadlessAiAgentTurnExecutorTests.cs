@@ -829,7 +829,7 @@ public sealed class HeadlessAiAgentTurnExecutorTests
         Assert.Equal("correlation-100", result.CorrelationId);
         Assert.Equal("TrentBest/HeadlessAi.Consumer", result.Repository);
         Assert.Equal(candidateSha, result.CandidateCommitSha);
-        Assert.Equal(HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion, result.AcceptedReportSchemaVersion);
+        Assert.Equal(HeadlessAiAcceptedCiReportContext.RequiredSchema, result.AcceptedReportSchema);
         Assert.Equal("sha256:" + digest, result.AcceptedReportIdentity);
         Assert.Equal(digest, result.AcceptedReportSha256);
         Assert.Equal("41950000001", result.AcceptedReportWorkflowRunId);
@@ -838,7 +838,7 @@ public sealed class HeadlessAiAgentTurnExecutorTests
         Assert.Equal("ActionableFailure", result.AcceptedReportVerdict);
         Assert.Equal(sourceArtifact.IdentitySha256, result.AcceptedReportSourceArtifactIdentitySha256);
         Assert.Equal(new string('e', 64), result.AcceptedReportAuthoritativeWorkflowEvidenceSha256);
-        Assert.Equal(HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion, result.Proposal.AcceptedReportSchemaVersion);
+        Assert.Equal(HeadlessAiAcceptedCiReportContext.RequiredSchema, result.Proposal.AcceptedReportSchema);
         Assert.Equal("sha256:" + digest, result.Proposal.AcceptedReportIdentity);
         Assert.Equal(digest, result.Proposal.AcceptedReportSha256);
         Assert.Equal("ActionableFailure", result.Proposal.AcceptedReportVerdict);
@@ -879,7 +879,7 @@ public sealed class HeadlessAiAgentTurnExecutorTests
 
         Assert.Throws<ArgumentException>(() =>
             HeadlessAiAgentTurnRequest.Create(CreateEnvelope() with { CandidateCommitSha = candidateSha },
-                acceptedReport with { ReportSha256 = digest, SchemaVersion = "ciai.test-results.unrecognized" }, DateTimeOffset.UtcNow));
+                acceptedReport with { ReportSha256 = digest, Schema = "ciai.test-results.unrecognized" }, DateTimeOffset.UtcNow));
 
         Assert.Throws<ArgumentException>(() =>
             HeadlessAiAgentTurnRequest.Create(CreateEnvelope() with
