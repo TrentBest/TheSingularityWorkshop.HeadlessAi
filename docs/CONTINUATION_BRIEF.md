@@ -31,7 +31,7 @@ HeadlessAi is a standalone .NET HTTP-agent toolkit. It configures endpoint-speci
 - docs/: problem domain, theory, architecture, usage, provider adapter, security, performance, use cases, measurement, and roadmap documentation.
 - `.github/workflows/build.yml`: development-source checkout, restore, Release build, tests, and coverage/Codecov. Development CI does not pack or publish NuGet artifacts.
 
-## Versioned agent-turn boundary
+## Initial unnumbered agent-turn boundary
 
 - `HeadlessAiAgentTurnEnvelope` carries bounded task/conversation identity, isolated branch and commit provenance, expiry, idempotency identity, evidence references, and resource limits.
 - `HeadlessAiAgentTurnRequest` validates and snapshots canonical request JSON once; providers share the immutable request and SHA-256 fingerprint.
