@@ -7,7 +7,7 @@ using TheSingularityWorkshop.FSM_Serialization;
 namespace TheSingularityWorkshop.HeadlessAi;
 
 /// <summary>
-/// Reads and writes versioned binary frames for immutable agent-turn snapshots.
+/// Reads and writes initial binary frames for immutable agent-turn snapshots.
 /// The frame is binary; its bounded body is the snapshot's existing canonical JSON.
 /// Provider requests and their SHA-256 provenance fingerprints remain unchanged.
 /// </summary>
@@ -15,8 +15,7 @@ public static class HeadlessAiAgentTurnBinaryCodec
 {
     private const byte RequestFrameKind = 1;
     private const byte ComparisonFrameKind = 2;
-    private const ushort FrameVersion = 1;
-    private const int HeaderLength = 4 + 1 + sizeof(ushort) + sizeof(int) + 32;
+    private const int HeaderLength = 4 + 1 + sizeof(int) + 32;
     private const int MaxRequestPayloadBytes = 2_000_000;
     private const int MaxComparisonPayloadBytes = 40_000_000;
     private static ReadOnlySpan<byte> Magic => "HAIB"u8;
@@ -28,7 +27,7 @@ public static class HeadlessAiAgentTurnBinaryCodec
         MaxDepth = 32
     };
 
-    /// <summary>Writes a request snapshot as a versioned, integrity-checked binary frame.</summary>
+    /// <summary>Writes a request snapshot as an integrity-checked initial binary frame.</summary>
     public static void PackRequest(HeadlessAiAgentTurnRequest request, IBinaryStream stream)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -99,9 +98,8 @@ public static class HeadlessAiAgentTurnBinaryCodec
         Span<byte> header = stackalloc byte[HeaderLength];
         Magic.CopyTo(header);
         header[4] = kind;
-        BinaryPrimitives.WriteUInt16LittleEndian(header[5..], FrameVersion);
-        BinaryPrimitives.WriteInt32LittleEndian(header[7..], payload.Length);
-        SHA256.HashData(payload, header[11..43]);
+        BinaryPrimitives.WriteInt32LittleEndian(header[5..], payload.Length);
+        SHA256.HashData(payload, header[9..41]);
         stream.Write(header);
         stream.Write(payload);
     }
@@ -117,14 +115,11 @@ public static class HeadlessAiAgentTurnBinaryCodec
             throw new InvalidDataException("The binary frame magic is invalid.");
         if (header[4] != expectedKind)
             throw new InvalidDataException("The binary frame contains a different snapshot type.");
-        if (BinaryPrimitives.ReadUInt16LittleEndian(header[5..]) != FrameVersion)
-            throw new InvalidDataException("The binary frame version is not supported.");
-
-        var payloadLength = BinaryPrimitives.ReadInt32LittleEndian(header[7..]);
+        var payloadLength = BinaryPrimitives.ReadInt32LittleEndian(header[5..]);
         if (payloadLength <= 0 || payloadLength > maximumBytes)
             throw new InvalidDataException("The binary frame payload length is outside the supported bounds.");
 
-        var expectedDigest = header[11..43].ToArray();
+        var expectedDigest = header[9..41].ToArray();
         var payload = new byte[payloadLength];
         ReadExactly(stream, payload);
         var actualDigest = SHA256.HashData(payload);
