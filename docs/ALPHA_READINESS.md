@@ -28,7 +28,7 @@ The current package candidate includes:
 - Reusable endpoint profiles and templates with host-injected `HttpClient`.
 - Raw-text, delegate, JSON, OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters.
 - Request-time header providers, cancellation, configured timeouts, bounded successful responses, and bounded non-success excerpts.
-- Versioned agent-turn envelopes, immutable canonical requests, request fingerprints, one-shot execution, provider comparisons and assessments, and binary persistence through FSM_Serialization.
+- Initial unnumbered agent-turn envelopes, immutable canonical requests, request fingerprints, one-shot execution, provider comparisons and assessments, and binary persistence through FSM_Serialization.
 - Host-supplied accepted CiAi report context whose exact bytes, digest, identity, and candidate lineage are consistency-checked but not authenticated by HeadlessAi.
 
 ## Explicit boundaries
