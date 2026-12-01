@@ -5,9 +5,9 @@
   </a>
 </p>
 
-# Versioned agent turns and resumability
+# Initial agent turns and resumability
 
-HeadlessAi's agent-turn contracts provide a provider-neutral, versioned record for one bounded model exchange. They preserve task identity, repository and commit provenance, CI evidence references, request fingerprints, raw provider output, and normalized proposals.
+HeadlessAi's agent-turn contracts provide a provider-neutral, unnumbered initial record for one bounded model exchange. They preserve task identity, repository and commit provenance, CI evidence references, request fingerprints, raw provider output, and normalized proposals.
 
 They do **not** create an autonomous agent loop. The host remains responsible for conversation storage, scheduling, retries, provider selection, authorization, repository operations, workflow state, and every consequential action.
 
@@ -23,7 +23,7 @@ They do **not** create an autonomous agent loop. The host remains responsible fo
 | `HeadlessAiAgentOperationProposal` | A bounded structured operation request (operation name, summary, rationale, JSON arguments); it is still untrusted data and grants no authority |
 | `HeadlessAiAgentTurnComparison` | Validated collection of independent provider results and explicitly attributed assessments/relationships |
 | `HeadlessAiAgentTurnComparisonSnapshot` | Immutable canonical comparison snapshot and fingerprint |
-| `HeadlessAiAgentTurnBinaryCodec` | Versioned binary framing for request and comparison snapshots over `FSM_Serialization.IBinaryStream` |
+| `HeadlessAiAgentTurnBinaryCodec` | Unnumbered binary framing for request and comparison snapshots over `FSM_Serialization.IBinaryStream` |
 
 A model may return up to 16 structured operation proposals. Each proposal contains a bounded operation identifier, summary, rationale, and JSON-object arguments. The host must compare the operation against its own closed vocabulary and policy; unknown or unauthorized proposals are rejected or escalated. The model cannot set an approval flag, grant itself a capability, or choose its own authority.\n\nThe envelope is data, not authority. Validation requires an isolated feature branch and rejects `master` and `development` as authorized targets. CI evidence is treated as untrusted, provenance-bearing input; HeadlessAi does not independently verify a CI provider's verdict.
 
