@@ -26,7 +26,7 @@ GitHub currently reports **4 persistent branches**. The permanent target is exac
 
 ### PR #13 — reconciled resumable-agent candidate
 
-- PR: [#13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13), still draft, open, and unmerged.
+- PR: [#13 — Integrate initial resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13), still draft, open, and unmerged.
 - Exact candidate head at this audit checkpoint: `4192652601c692a87c296cb491021b9804a55b19`.
 - The merge-base comparison now reports **226 commits ahead, 0 behind**. The previous 18-commit divergence is resolved.
 - The development-side additions were reconciled without replacing the candidate's alpha.2 package version or its exact FSM_Serialization 1.0.0 package verification. The branch now includes the mandatory `AgentOnboarding.md`, static Pages portal entry point, README portal link, and a Pages workflow gated on both validation jobs.
