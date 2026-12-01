@@ -302,9 +302,9 @@ public sealed class HeadlessAiAgentTurnComparisonTests
 
 
     [Fact]
-    public void Comparison_RejectsUnsupportedVersionAndInvalidCandidateSha()
+    public void Comparison_RejectsUnknownSchemaAndInvalidCandidateSha()
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => (Comparison() with { Version = 2 }).Validate());
+        Assert.Throws<ArgumentException>(() => (Comparison() with { Schema = "headlessai.agent-turn-comparison.unrecognized" }).Validate());
         Assert.Throws<ArgumentException>(() => (Comparison() with { CandidateCommitSha = "not-a-sha" }).Validate());
     }
 
@@ -484,7 +484,7 @@ public sealed class HeadlessAiAgentTurnComparisonTests
         return result with
         {
             CandidateCommitSha = Sha,
-            AcceptedReportSchemaVersion = HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion,
+            AcceptedReportSchema = HeadlessAiAcceptedCiReportContext.RequiredSchema,
             AcceptedReportIdentity = identity,
             AcceptedReportSha256 = digest,
             AcceptedReportWorkflowRunId = "run-123",
@@ -496,7 +496,7 @@ public sealed class HeadlessAiAgentTurnComparisonTests
             AcceptedReportAuthoritativeWorkflowEvidenceSha256 = new string('e', 64),
             Proposal = result.Proposal with
             {
-                AcceptedReportSchemaVersion = HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion,
+                AcceptedReportSchema = HeadlessAiAcceptedCiReportContext.RequiredSchema,
                 AcceptedReportIdentity = identity,
                 AcceptedReportSha256 = digest,
                 AcceptedReportWorkflowRunId = "run-123",
