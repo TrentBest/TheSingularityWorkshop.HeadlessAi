@@ -6,11 +6,11 @@ namespace TheSingularityWorkshop.HeadlessAi;
 /// </summary>
 public sealed record HeadlessAiAgentTurnComparison
 {
-    /// <summary>Current comparison schema version.</summary>
-    public const int CurrentVersion = 1;
+    /// <summary>Initial comparison schema identity.</summary>
+    public const string CurrentSchema = "headlessai.agent-turn-comparison";
 
-    /// <summary>Comparison schema version.</summary>
-    public int Version { get; init; } = CurrentVersion;
+    /// <summary>Comparison schema identity.</summary>
+    public string Schema { get; init; } = CurrentSchema;
     /// <summary>Host-owned task identifier shared by every provider result.</summary>
     public required string TaskId { get; init; }
     /// <summary>Host-owned conversation identity shared by every provider result, when supplied.</summary>
@@ -38,8 +38,8 @@ public sealed record HeadlessAiAgentTurnComparison
     /// </summary>
     public void Validate()
     {
-        if (Version != CurrentVersion)
-            throw new ArgumentOutOfRangeException(nameof(Version), $"Unsupported comparison version: {Version}.");
+        if (!string.Equals(Schema, CurrentSchema, StringComparison.Ordinal))
+            throw new ArgumentException("Unsupported comparison schema.", nameof(Schema));
         Require(TaskId, nameof(TaskId), 128);
         if (ConversationId is not null) Require(ConversationId, nameof(ConversationId), 128);
         if (TaskVersion is not null) Require(TaskVersion, nameof(TaskVersion), 128);
@@ -77,7 +77,7 @@ public sealed record HeadlessAiAgentTurnComparison
                 !string.Equals(result.IdempotencyKey, firstResult.IdempotencyKey, StringComparison.Ordinal) ||
                 !string.Equals(result.IssueUrl, firstResult.IssueUrl, StringComparison.Ordinal) ||
                 !string.Equals(result.PullRequestUrl, firstResult.PullRequestUrl, StringComparison.Ordinal) ||
-                !string.Equals(result.AcceptedReportSchemaVersion, firstResult.AcceptedReportSchemaVersion, StringComparison.Ordinal) ||
+                !string.Equals(result.AcceptedReportSchema, firstResult.AcceptedReportSchema, StringComparison.Ordinal) ||
                 !string.Equals(result.AcceptedReportIdentity, firstResult.AcceptedReportIdentity, StringComparison.Ordinal) ||
                 !string.Equals(result.AcceptedReportNoticeIdentitySha256, firstResult.AcceptedReportNoticeIdentitySha256, StringComparison.Ordinal) ||
                 !string.Equals(result.AcceptedReportSha256, firstResult.AcceptedReportSha256, StringComparison.Ordinal) ||
