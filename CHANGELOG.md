@@ -11,7 +11,7 @@ All notable changes to HeadlessAi are recorded here. This repository is in early
 
 ## 0.1.0-alpha.2 — Release candidate prepared (not published)
 
-- Adds versioned, provider-neutral resumable agent-turn contracts, canonical request snapshots, provider-attributed comparisons, and bounded binary persistence through FSM_Serialization.
+- Adds initial unnumbered, provider-neutral resumable agent-turn contracts, canonical request snapshots, provider-attributed comparisons, and bounded binary persistence through FSM_Serialization.
 - Preserves host-accepted CiAi report bytes and provenance as opaque, untrusted input; digest consistency is not authentication or a CI verdict.
 - Hardens credential-bearing URL screening, persisted accepted-report identity validation, and bounded provider failure metadata.
 - Adds a non-publishing package verification gate for exact published dependencies, archive/nuspec/docs audit, and clean-consumer installation/build.
