@@ -13,12 +13,12 @@ namespace TheSingularityWorkshop.HeadlessAi;
 public sealed record HeadlessAiAcceptedCiReportContext
 {
     /// <summary>The only report schema currently accepted by this handoff contract.</summary>
-    public const string RequiredSchemaVersion = "ciai.test-results";
+    public const string RequiredSchema = "ciai.test-results";
     private const int MaximumReportBytes = 1_048_576;
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
     /// <summary>Canonical report schema identifier; CiAi owns this initial report contract.</summary>
-    public string SchemaVersion { get; init; } = RequiredSchemaVersion;
+    public string Schema { get; init; } = RequiredSchema;
 
     /// <summary>Verdict parsed and accepted by the host; HeadlessAi does not re-evaluate it.</summary>
     public required string Verdict { get; init; }
@@ -62,8 +62,8 @@ public sealed record HeadlessAiAcceptedCiReportContext
     public void Validate(HeadlessAiAgentTurnEnvelope envelope, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(envelope);
-        if (!string.Equals(SchemaVersion, RequiredSchemaVersion, StringComparison.Ordinal))
-            throw new ArgumentException("Only the canonical ciai.test-results report is accepted.", nameof(SchemaVersion));
+        if (!string.Equals(Schema, RequiredSchema, StringComparison.Ordinal))
+            throw new ArgumentException("Only the canonical ciai.test-results report is accepted.", nameof(Schema));
         if (string.IsNullOrWhiteSpace(ReportIdentity) || ReportIdentity.Length > 256)
             throw new ArgumentException("Accepted report identity is required and limited to 256 characters.", nameof(ReportIdentity));
         if (NoticeIdentitySha256 is not { Length: 64 } || !NoticeIdentitySha256.All(Uri.IsHexDigit) ||
