@@ -13,11 +13,11 @@ namespace TheSingularityWorkshop.HeadlessAi;
 public sealed record HeadlessAiAcceptedCiReportContext
 {
     /// <summary>The only report schema currently accepted by this handoff contract.</summary>
-    public const string RequiredSchemaVersion = "ciai.test-results.v1";
+    public const string RequiredSchemaVersion = "ciai.test-results";
     private const int MaximumReportBytes = 1_048_576;
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
-    /// <summary>Canonical report schema identifier; CiAi owns this versioned report surface.</summary>
+    /// <summary>Canonical report schema identifier; CiAi owns this initial report contract.</summary>
     public string SchemaVersion { get; init; } = RequiredSchemaVersion;
 
     /// <summary>Verdict parsed and accepted by the host; HeadlessAi does not re-evaluate it.</summary>
@@ -40,7 +40,7 @@ public sealed record HeadlessAiAcceptedCiReportContext
     /// <summary>Fingerprint of the authenticated outer notice, durable receipt, and report artifact identity.</summary>
     public required string NoticeIdentitySha256 { get; init; }
 
-    /// <summary>Digest of the authoritative ciai.workflow-evidence.v2 packet that gated repair.</summary>
+    /// <summary>Digest of the authoritative ciai.workflow-evidence packet that gated repair.</summary>
     public required string AuthoritativeWorkflowEvidenceSha256 { get; init; }
 
     /// <summary>Exact canonical report JSON, represented as its original UTF-8 text.</summary>
@@ -63,7 +63,7 @@ public sealed record HeadlessAiAcceptedCiReportContext
     {
         ArgumentNullException.ThrowIfNull(envelope);
         if (!string.Equals(SchemaVersion, RequiredSchemaVersion, StringComparison.Ordinal))
-            throw new ArgumentException("Only the canonical ciai.test-results.v1 report is accepted.", nameof(SchemaVersion));
+            throw new ArgumentException("Only the canonical ciai.test-results report is accepted.", nameof(SchemaVersion));
         if (string.IsNullOrWhiteSpace(ReportIdentity) || ReportIdentity.Length > 256)
             throw new ArgumentException("Accepted report identity is required and limited to 256 characters.", nameof(ReportIdentity));
         if (NoticeIdentitySha256 is not { Length: 64 } || !NoticeIdentitySha256.All(Uri.IsHexDigit) ||
