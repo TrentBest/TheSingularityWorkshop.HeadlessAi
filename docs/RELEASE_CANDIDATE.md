@@ -23,13 +23,13 @@
 | Candidate branch | `feature/resumable-agent-turn-integration` |
 | Candidate commit at review start | `5ca7b42af7bb90453f5ef4334c594a291771b36a` |
 | Current candidate SHA | Read the live head from [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13); this document is not the SHA authority. |
-| Integration PR | [#13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) |
+| Integration PR | [#13 — Integrate initial resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) |
 
 NuGet currently lists `0.1.0-alpha.1` as the published HeadlessAi version. The next package must not reuse that immutable version. The project version has therefore been advanced to `0.1.0-alpha.2` for this candidate. See the [NuGet package listing](https://www.nuget.org/packages/TheSingularityWorkshop.HeadlessAi).
 
 ## Domain delivered by this package
 
-HeadlessAi is a provider-neutral .NET library for bounded HTTP invocation against configured AI-capable endpoints, with explicit protocol adapters and versioned resumable-turn exchange contracts.
+HeadlessAi is a provider-neutral .NET library for bounded HTTP invocation against configured AI-capable endpoints, with explicit protocol adapters and initial unnumbered resumable-turn exchange contracts.
 
 - **Invocation:** immutable endpoint profiles, templates, host-injected `HttpClient`, request-time header providers, cancellation, timeout, bounded response buffering, bounded error excerpts, and explicit failure metadata.
 - **Provider protocols:** raw text, delegate, JSON, OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters. These are tested protocol slices, not a promise of universal provider feature parity.
