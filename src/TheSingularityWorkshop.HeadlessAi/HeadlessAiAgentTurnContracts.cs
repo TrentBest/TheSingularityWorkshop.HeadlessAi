@@ -4,13 +4,13 @@ using System.Text.RegularExpressions;
 namespace TheSingularityWorkshop.HeadlessAi;
 
 /// <summary>
-/// A self-describing, versioned model turn. This is a data contract only: it does not authorize
+/// A self-describing model turn with one unnumbered initial schema. This is a data contract only: it does not authorize
 /// tools, repository writes, workflow transitions, or any other operation.
 /// </summary>
 public sealed record HeadlessAiAgentTurnEnvelope
 {
-    /// <summary>Current supported turn envelope schema version.</summary>
-    public const int CurrentVersion = 1;
+    /// <summary>Initial turn-envelope schema identity.</summary>
+    public const string CurrentSchema = "headlessai.agent-turn";
 
     /// <summary>Stable task identifier owned by the host.</summary>
     public required string TaskId { get; init; }
@@ -48,8 +48,8 @@ public sealed record HeadlessAiAgentTurnEnvelope
     public string? PriorCandidateCommitSha { get; init; }
     /// <summary>Host-generated idempotency key for duplicate-delivery protection.</summary>
     public string? IdempotencyKey { get; init; }
-    /// <summary>Envelope schema version.</summary>
-    public int Version { get; init; } = CurrentVersion;
+    /// <summary>Envelope schema identity.</summary>
+    public string Schema { get; init; } = CurrentSchema;
     /// <summary>Resource, retry, concurrency, and timeout bounds.</summary>
     public HeadlessAiAgentTurnLimits Limits { get; init; } = new();
     /// <summary>Untrusted CI evidence references with preserved provenance.</summary>
@@ -64,8 +64,8 @@ public sealed record HeadlessAiAgentTurnEnvelope
         ArgumentNullException.ThrowIfNull(Evidence);
         ArgumentNullException.ThrowIfNull(ContextReferences);
         Limits.Validate();
-        if (Version != CurrentVersion)
-            throw new ArgumentOutOfRangeException(nameof(Version), $"Unsupported turn envelope version: {Version}.");
+        if (!string.Equals(Schema, CurrentSchema, StringComparison.Ordinal))
+            throw new ArgumentException("Unsupported turn envelope schema.", nameof(Schema));
         Require(TaskId, nameof(TaskId), 128);
         if (ConversationId is not null) Require(ConversationId, nameof(ConversationId), 128);
         if (TaskVersion is not null) Require(TaskVersion, nameof(TaskVersion), 128);
@@ -357,7 +357,7 @@ public sealed record HeadlessAiAgentTurnProposal
     /// <summary>Human decision or authorization requested by the model.</summary>
     public string? HumanDecisionRequired { get; init; }
     /// <summary>Canonical accepted report schema identifier attached by the host boundary.</summary>
-    public string? AcceptedReportSchemaVersion { get; init; }
+    public string? AcceptedReportSchema { get; init; }
     /// <summary>Host-bound accepted report identity attached after provider normalization; never trusted from model output.</summary>
     public string? AcceptedReportIdentity { get; init; }
     /// <summary>Fingerprint of the authenticated outer notice and durable receipt, distinct from report bytes.</summary>
@@ -399,12 +399,12 @@ public sealed record HeadlessAiAgentTurnProposal
         Check(Blocker, 4_096, nameof(Blocker));
         Check(NextExpectedUpdate, 2_048, nameof(NextExpectedUpdate));
         Check(HumanDecisionRequired, 4_096, nameof(HumanDecisionRequired));
-        if ((AcceptedReportSchemaVersion is null) != (AcceptedReportIdentity is null) ||
-            (AcceptedReportSchemaVersion is not null && AcceptedReportSchemaVersion != HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion))
-            throw new ArgumentException("Accepted report schema version is not supported.", nameof(AcceptedReportSchemaVersion));
+        if ((AcceptedReportSchema is null) != (AcceptedReportIdentity is null) ||
+            (AcceptedReportSchema is not null && AcceptedReportSchema != HeadlessAiAcceptedCiReportContext.RequiredSchema))
+            throw new ArgumentException("Accepted report schema is not supported.", nameof(AcceptedReportSchema));
         HeadlessAiAgentTurnEnvelope.ValidateAcceptedReportLineage(AcceptedReportIdentity, AcceptedReportSha256,
             AcceptedReportWorkflowRunId, AcceptedReportRunAttempt, AcceptedReportCandidateCommitSha);
-        ValidateAcceptedReportProvenance(AcceptedReportSchemaVersion, AcceptedReportVerdict,
+        ValidateAcceptedReportProvenance(AcceptedReportSchema, AcceptedReportVerdict,
             AcceptedReportSourceArtifactIdentitySha256, AcceptedReportNoticeIdentitySha256,
             AcceptedReportAuthoritativeWorkflowEvidenceSha256);
     }
@@ -455,8 +455,8 @@ public sealed record HeadlessAiAgentTurnResult
     public string? TaskVersion { get; init; }
     /// <summary>Correlation identifier shared by resumable turns.</summary>
     public required string CorrelationId { get; init; }
-    /// <summary>Version of the envelope that produced this result.</summary>
-    public int EnvelopeVersion { get; init; } = HeadlessAiAgentTurnEnvelope.CurrentVersion;
+    /// <summary>Schema identity of the envelope that produced this result.</summary>
+    public string EnvelopeSchema { get; init; } = HeadlessAiAgentTurnEnvelope.CurrentSchema;
     /// <summary>Repository identity in owner/name form.</summary>
     public required string Repository { get; init; }
     /// <summary>Authorized isolated feature branch for the exchange.</summary>
@@ -478,7 +478,7 @@ public sealed record HeadlessAiAgentTurnResult
     /// <summary>CI evidence references carried by the originating envelope.</summary>
     public IReadOnlyList<HeadlessAiEvidenceReference> Evidence { get; init; } = Array.Empty<HeadlessAiEvidenceReference>();
     /// <summary>Canonical accepted report schema identifier attached by the host boundary.</summary>
-    public string? AcceptedReportSchemaVersion { get; init; }
+    public string? AcceptedReportSchema { get; init; }
     /// <summary>Host-bound accepted report identity attached after provider normalization; never trusted from model output.</summary>
     public string? AcceptedReportIdentity { get; init; }
     /// <summary>Fingerprint of the authenticated outer notice and durable receipt, distinct from report bytes.</summary>
@@ -554,8 +554,8 @@ public sealed record HeadlessAiAgentTurnResult
             throw new ArgumentException("Conversation identity must be non-empty and limited to 128 characters.", nameof(ConversationId));
         if (TaskVersion is not null && (string.IsNullOrWhiteSpace(TaskVersion) || TaskVersion.Length > 128))
             throw new ArgumentException("Task version must be non-empty and limited to 128 characters.", nameof(TaskVersion));
-        if (EnvelopeVersion != HeadlessAiAgentTurnEnvelope.CurrentVersion)
-            throw new ArgumentOutOfRangeException(nameof(EnvelopeVersion));
+        if (!string.Equals(EnvelopeSchema, HeadlessAiAgentTurnEnvelope.CurrentSchema, StringComparison.Ordinal))
+            throw new ArgumentException("Result envelope schema is not supported.", nameof(EnvelopeSchema));
         var resultRepositorySeparator = Repository?.IndexOf('/') ?? -1;
         if (string.IsNullOrWhiteSpace(Repository) || Repository.Length > 256 || resultRepositorySeparator <= 0 ||
             resultRepositorySeparator != Repository.LastIndexOf('/') || resultRepositorySeparator == Repository.Length - 1 ||
@@ -572,13 +572,13 @@ public sealed record HeadlessAiAgentTurnResult
         if (IdempotencyKey is not null) Require(IdempotencyKey, nameof(IdempotencyKey), 256);
         if (PriorCandidateCommitSha is not null && !Regex.IsMatch(PriorCandidateCommitSha, "^[0-9a-fA-F]{40}$", RegexOptions.CultureInvariant))
             throw new ArgumentException("Prior candidate commit SHA must be a full SHA.", nameof(PriorCandidateCommitSha));
-        if ((AcceptedReportSchemaVersion is null) != (AcceptedReportIdentity is null) ||
-            (AcceptedReportSchemaVersion is not null && AcceptedReportSchemaVersion != HeadlessAiAcceptedCiReportContext.RequiredSchemaVersion))
-            throw new ArgumentException("Accepted report schema version is not supported.", nameof(AcceptedReportSchemaVersion));
+        if ((AcceptedReportSchema is null) != (AcceptedReportIdentity is null) ||
+            (AcceptedReportSchema is not null && AcceptedReportSchema != HeadlessAiAcceptedCiReportContext.RequiredSchema))
+            throw new ArgumentException("Accepted report schema version is not supported.", nameof(AcceptedReportSchema));
         HeadlessAiAgentTurnEnvelope.ValidateAcceptedReportLineage(AcceptedReportIdentity, AcceptedReportSha256,
             AcceptedReportWorkflowRunId, AcceptedReportRunAttempt, AcceptedReportCandidateCommitSha);
         HeadlessAiAgentTurnProposal.ValidateAcceptedReportProvenance(
-            AcceptedReportSchemaVersion, AcceptedReportVerdict, AcceptedReportSourceArtifactIdentitySha256,
+            AcceptedReportSchema, AcceptedReportVerdict, AcceptedReportSourceArtifactIdentitySha256,
             AcceptedReportNoticeIdentitySha256, AcceptedReportAuthoritativeWorkflowEvidenceSha256);
         if (AcceptedReportCandidateCommitSha is not null &&
             !(CandidateCommitSha is not null && string.Equals(AcceptedReportCandidateCommitSha, CandidateCommitSha, StringComparison.OrdinalIgnoreCase)) &&
@@ -605,7 +605,7 @@ public sealed record HeadlessAiAgentTurnResult
                 string.IsNullOrWhiteSpace(p.Key) || p.Key.Length > 128 || p.Value is null || p.Value.Length > 4_096))
             throw new ArgumentException("Provider metadata keys and values must be non-empty and within the allowed bounds.", nameof(ProviderMetadata));
         Proposal.Validate();
-        if (Proposal.AcceptedReportSchemaVersion != AcceptedReportSchemaVersion ||
+        if (Proposal.AcceptedReportSchema != AcceptedReportSchema ||
             Proposal.AcceptedReportIdentity != AcceptedReportIdentity ||
             Proposal.AcceptedReportSha256 != AcceptedReportSha256 ||
             Proposal.AcceptedReportWorkflowRunId != AcceptedReportWorkflowRunId ||
