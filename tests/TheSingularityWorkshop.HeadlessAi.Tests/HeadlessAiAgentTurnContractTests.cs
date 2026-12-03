@@ -891,7 +891,7 @@ public sealed class HeadlessAiAgentTurnContractTests
         {
             CompletedAt = Now.AddSeconds(-1)
         }).Validate());
-        Assert.Throws<ArgumentOutOfRangeException>(() => (ValidResult() with
+        Assert.Throws<ArgumentException>(() => (ValidResult() with
         {
             EnvelopeSchema = "headlessai.agent-turn.unrecognized"
         }).Validate());
