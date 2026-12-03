@@ -260,7 +260,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
         using var stream = new MemoryBinaryStream();
         HeadlessAiAgentTurnBinaryCodec.PackRequest(snapshot, stream);
         var bytes = stream.ToArray();
-        BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(7, 4), 2_000_001);
+        BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(5, 4), 2_000_001);
         using var corrupted = new MemoryBinaryStream(bytes);
 
         Assert.Throws<InvalidDataException>(() => HeadlessAiAgentTurnBinaryCodec.UnpackRequest(corrupted, Now));
@@ -273,8 +273,8 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
         using var stream = new MemoryBinaryStream();
         HeadlessAiAgentTurnBinaryCodec.PackRequest(snapshot, stream);
         var bytes = stream.ToArray();
-        bytes[43] = 0xff;
-        System.Security.Cryptography.SHA256.HashData(bytes.AsSpan(43), bytes.AsSpan(11, 32));
+        bytes[41] = 0xff;
+        System.Security.Cryptography.SHA256.HashData(bytes.AsSpan(41), bytes.AsSpan(9, 32));
         using var corrupted = new MemoryBinaryStream(bytes);
 
         Assert.Throws<InvalidDataException>(() => HeadlessAiAgentTurnBinaryCodec.UnpackRequest(corrupted, Now));
@@ -368,7 +368,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
     public void Frame_RejectsNonPositivePayloadLength(int length)
     {
         var bytes = PackRequestFrame();
-        BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(7, 4), length);
+        BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(5, 4), length);
         using var corrupted = new MemoryBinaryStream(bytes);
 
         Assert.Throws<InvalidDataException>(() => HeadlessAiAgentTurnBinaryCodec.UnpackRequest(corrupted, Now));
@@ -378,7 +378,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
     public void Frame_RejectsNonCanonicalJsonEvenWhenDigestMatches()
     {
         var original = PackRequestFrame();
-        var payload = original[43..].Concat(new byte[] { (byte)' ' }).ToArray();
+        var payload = original[41..].Concat(new byte[] { (byte)' ' }).ToArray();
         var framed = Reframe(original, payload);
         using var corrupted = new MemoryBinaryStream(framed);
 
@@ -421,11 +421,11 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
 
     private static byte[] Reframe(byte[] originalFrame, byte[] payload)
     {
-        var frame = new byte[43 + payload.Length];
-        originalFrame.AsSpan(0, 43).CopyTo(frame);
-        BinaryPrimitives.WriteInt32LittleEndian(frame.AsSpan(7, 4), payload.Length);
-        payload.CopyTo(frame, 43);
-        SHA256.HashData(payload, frame.AsSpan(11, 32));
+        var frame = new byte[41 + payload.Length];
+        originalFrame.AsSpan(0, 41).CopyTo(frame);
+        BinaryPrimitives.WriteInt32LittleEndian(frame.AsSpan(5, 4), payload.Length);
+        payload.CopyTo(frame, 41);
+        SHA256.HashData(payload, frame.AsSpan(9, 32));
         return frame;
     }
 
@@ -460,7 +460,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
         HeadlessAiAgentTurnBinaryCodec.PackComparison(snapshot, stream);
 
         var frame = stream.ToArray();
-        var json = Encoding.UTF8.GetString(frame, 43, frame.Length - 43);
+        var json = Encoding.UTF8.GetString(frame, 41, frame.Length - 41);
         var validIdentity = "\"acceptedReportIdentity\":\"sha256:" + digest + "\"";
         var invalidIdentity = "\"acceptedReportIdentity\":\"sha256x:" + digest + "\"";
         var alteredJson = json.Replace(validIdentity, invalidIdentity, StringComparison.Ordinal);
@@ -478,7 +478,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
         HeadlessAiAgentTurnBinaryCodec.PackComparison(snapshot, stream);
 
         var frame = stream.ToArray();
-        var json = Encoding.UTF8.GetString(frame, 43, frame.Length - 43);
+        var json = Encoding.UTF8.GetString(frame, 41, frame.Length - 41);
         const string validUrl = "\"issueUrl\":null";
         const string invalidUrl = "\"issueUrl\":\"https://user:password@example.test/issues/1\"";
         var index = json.IndexOf(validUrl, StringComparison.Ordinal);
@@ -565,8 +565,8 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
     public void ComparisonFrame_RejectsInvalidUtf8EvenWhenDigestMatches()
     {
         var bytes = PackComparisonFrame();
-        bytes[43] = 0xff;
-        SHA256.HashData(bytes.AsSpan(43), bytes.AsSpan(11, 32));
+        bytes[41] = 0xff;
+        SHA256.HashData(bytes.AsSpan(41), bytes.AsSpan(9, 32));
         using var corrupted = new MemoryBinaryStream(bytes);
 
         Assert.Throws<InvalidDataException>(() => HeadlessAiAgentTurnBinaryCodec.UnpackComparison(corrupted));
@@ -576,7 +576,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
     public void ComparisonFrame_RejectsPayloadLengthAboveTheComparisonLimitBeforeAllocating()
     {
         var bytes = PackComparisonFrame();
-        BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(7, 4), 40_000_001);
+        BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(5, 4), 40_000_001);
         using var corrupted = new MemoryBinaryStream(bytes);
 
         Assert.Throws<InvalidDataException>(() => HeadlessAiAgentTurnBinaryCodec.UnpackComparison(corrupted));
@@ -586,7 +586,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
     public void ComparisonFrame_RejectsNonCanonicalJsonEvenWhenDigestMatches()
     {
         var original = PackComparisonFrame();
-        var payload = original[43..].Concat(new byte[] { (byte)' ' }).ToArray();
+        var payload = original[41..].Concat(new byte[] { (byte)' ' }).ToArray();
         var framed = Reframe(original, payload);
         using var corrupted = new MemoryBinaryStream(framed);
 
@@ -597,7 +597,7 @@ public sealed class HeadlessAiAgentTurnBinaryCodecTests
     public void ComparisonFrame_RejectsInvalidComparisonEvenWhenFrameDigestMatches()
     {
         var original = PackComparisonFrame();
-        var json = System.Text.Encoding.UTF8.GetString(original, 43, original.Length - 43);
+        var json = System.Text.Encoding.UTF8.GetString(original, 41, original.Length - 41);
         const string originalCorrelation = "\"correlationId\":\"correlation-1\"";
         const string changedCorrelation = "\"correlationId\":\"different-correlation\"";
         var firstOccurrence = json.IndexOf(originalCorrelation, StringComparison.Ordinal);
