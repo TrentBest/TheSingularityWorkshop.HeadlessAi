@@ -57,12 +57,12 @@ HeadlessAi is a provider-neutral .NET library for bounded HTTP invocation agains
 - [ ] Confirm the isolated clean-consumer project installs the produced package and builds successfully.
 - [ ] Review the actual public API, package contents, and documented limitations before release approval.
 
-The package verification workflow has not yet been run. Its workflow file currently exists on the PR branch, not yet on a canonical branch, so GitHub cannot dispatch or reuse it from CiAi until the PR is integrated. The workflow is intentionally non-publishing. A source-verified commit is not yet a package-verified artifact.
+The non-publishing package-verification workflow has run successfully on the prior exact candidate SHA recorded above; it produced a review-only package artifact. The December 7 schema and documentation corrections are newer than that successful run, so the current PR head remains pending its own exact-head rerun. The workflow is intentionally non-publishing. A source-verified commit is not yet a package-verified artifact.
 
 ## Repository and ecosystem gates
 
 - [ ] Reconcile the long-lived feature branch and PR #13 into the permanent `development` branch through the owner's review/merge process.
-- [ ] Restore the exact two-branch Sith policy: `master` and `development`. Current inventory has seven persistent branches; no surplus branch is presently proven safe for owner deletion.
+- [ ] Restore the exact two-branch Sith policy: `master` and `development`. Current inventory has four persistent branches (`master`, `development`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`); surplus-branch disposition remains owner-controlled.
 - [ ] Keep dependency ordering explicit: FSM_Serialization `1.0.0` is the already-published dependency used for this HeadlessAi candidate. A later dependency change requires its own published package version and a clean rebuild.
 - [ ] Register HeadlessAi in CiAi's repository dependency/build graph so the release pipeline builds this package after its dependencies, records exact candidate evidence, and builds dependents only against the released package.
 - [ ] Preserve the split between NuGet library packages and MicroBundle derivatives: HeadlessAi is a NuGet library; it is not a MicroBundle derivative.
