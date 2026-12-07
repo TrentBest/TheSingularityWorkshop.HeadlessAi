@@ -13,7 +13,7 @@ namespace TheSingularityWorkshop.HeadlessAi;
 public sealed record HeadlessAiAcceptedCiReportContext
 {
     /// <summary>The only report schema currently accepted by this handoff contract.</summary>
-    public const string RequiredSchema = "ciai.test-results";
+    public const string RequiredSchema = "ciai.test-results.v1";
     private const int MaximumReportBytes = 1_048_576;
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
