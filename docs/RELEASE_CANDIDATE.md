@@ -41,7 +41,8 @@ HeadlessAi is a provider-neutral .NET library for bounded HTTP invocation agains
 ## Verification evidence
 
 - [x] Exact PR-head source build, tests, coverage upload, and non-publishing package verification succeeded on `35fdabda65af3b17e4dd1978ee286d07df14a13f`: [push run #808](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47042064699) and [pull-request run #809](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47042068997). Both ran before the December 7 CiAi wire-schema correction; they are not verification of the corrected head. The package review artifact was uploaded, not published.
-- [ ] Re-run source tests and exact-candidate package verification after the CiAi schema correction and documentation refresh.
+- [x] Corrected source candidate `eb293f9587e9d13980e7c5589eb8804d31bf21c0` passed source build, tests, coverage upload, published-dependency restore/build/test, package archive audit, clean-consumer build, and review-artifact upload in [run #822](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941293909). Review artifact `headlessai-verified-nupkg`: SHA-256 `916f7c46c9eb9bf4981a814954795e12f8f2e8f508ebade9aca88e1c57438e80` (not published).
+- [ ] Complete the current docs-only head `43808298c726949096bc1bff107f1b72478f0b55` verification in [run #826](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941431455); this rerun ensures the latest branch head is covered.
 - [ ] Resolve the independent Sith Policy failure: only `master` and `development` are canonical; surplus branch cleanup remains owner-controlled.
 - [ ] Reconcile Pages deployment authorization before any deployment. Feature-branch Pages package/deploy jobs were skipped in the cited candidate runs.
 
