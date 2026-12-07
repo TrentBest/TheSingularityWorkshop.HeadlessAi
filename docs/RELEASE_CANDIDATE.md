@@ -7,7 +7,7 @@
 
 # HeadlessAi — Next Release Candidate
 
-**Review date:** 2026-11-17 UTC  
+**Review date:** 2026-12-07 UTC  
 **Purpose:** one evidence-backed status page for the next HeadlessAi NuGet package candidate. This document is a release-preparation record, not authorization to merge or publish.
 
 ## Candidate identity
@@ -29,7 +29,7 @@ NuGet currently lists `0.1.0-alpha.1` as the published HeadlessAi version. The n
 
 ## Domain delivered by this package
 
-HeadlessAi is a provider-neutral .NET library for bounded HTTP invocation against configured AI-capable endpoints, with explicit protocol adapters and initial unnumbered resumable-turn exchange contracts.
+HeadlessAi is a provider-neutral .NET library for bounded HTTP invocation against configured AI-capable endpoints, with explicit protocol adapters and bounded v1 resumable-turn exchange contracts.
 
 - **Invocation:** immutable endpoint profiles, templates, host-injected `HttpClient`, request-time header providers, cancellation, timeout, bounded response buffering, bounded error excerpts, and explicit failure metadata.
 - **Provider protocols:** raw text, delegate, JSON, OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters. These are tested protocol slices, not a promise of universal provider feature parity.
@@ -39,6 +39,11 @@ HeadlessAi is a provider-neutral .NET library for bounded HTTP invocation agains
 - **Authority:** Foundry owns task/workflow lifecycle, authorization, durable replay/idempotency, repository operations, and human handoff. CiAi owns CI facts and accepted evidence. HeadlessAi does not retry, execute tools, mutate repositories, or publish packages.
 
 ## Verification evidence
+
+- [x] Exact PR-head source build, tests, coverage upload, and non-publishing package verification succeeded on `35fdabda65af3b17e4dd1978ee286d07df14a13f`: [push run #808](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47042064699) and [pull-request run #809](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47042068997). Both ran before the December 7 CiAi wire-schema correction; they are not verification of the corrected head. The package review artifact was uploaded, not published.
+- [ ] Re-run source tests and exact-candidate package verification after the CiAi schema correction and documentation refresh.
+- [ ] Resolve the independent Sith Policy failure: only `master` and `development` are canonical; surplus branch cleanup remains owner-controlled.
+- [ ] Reconcile Pages deployment authorization before any deployment. Feature-branch Pages package/deploy jobs were skipped in the cited candidate runs.
 
 - [x] Historical PR head `8d57d2a0f3abeec3357ac603f72ba81a31207d88` passed Development Build, Test, and Coverage: [run #43161560404](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/43161560404). This is historical evidence, not validation of the current reconciled head.
 - [x] Build succeeded; **248 tests passed, 0 failed, 0 skipped**.
