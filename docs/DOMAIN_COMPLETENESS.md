@@ -13,7 +13,7 @@
 
 ## 1. Domain definition
 
-HeadlessAi is a provider-neutral .NET library for making bounded, explicit HTTP invocations against configured AI-capable endpoints. It maps normalized input through a selected endpoint protocol and returns extracted content plus available metadata. It does not decide why to call, what the answer means, or what the application should do next.
+HeadlessAi is a provider-neutral .NET library for bounded, explicit HTTP invocations against configured AI-capable endpoints. In addition to endpoint profiles, templates, and protocol adapters, it defines a bounded one-shot agent-turn exchange: immutable provenance-bound request snapshots, one provider invocation, attributed provider results, comparison snapshots, and versioned binary framing. It does not own durable conversation state, autonomous iteration, task scheduling, policy, authorization, or consequential actions; the host decides why to call and what to do with the result.
 
 ### Core vocabulary
 
@@ -24,6 +24,9 @@ HeadlessAi is a provider-neutral .NET library for making bounded, explicit HTTP 
 | Header provider | Supplies request-time headers for rotation and host-managed credentials | Host owns secret storage and authorization |
 | Template | Reusable profile + adapter + optional header provider | Configuration, not an autonomous agent loop |
 | Agent | Sends an invocation through host-injected HTTP transport | Lightweight caller, not a thread, model, memory, or permission grant |
+| Agent turn | Bounded host-authored task envelope, immutable request snapshot, one-shot provider execution, and attributed result | Exchange contract, not a durable workflow, retry loop, or authority grant |
+| Comparison snapshot | Bounded canonical snapshot of independently attributed provider results and assessments | Records attribution; does not infer consensus or choose a winner |
+| Binary codec | Versioned, bounded framing over `FSM_Serialization` / `IBinaryStream` | Integrity framing, not authentication, encryption, or persistence |
 | Input / result | Normalized prompt/input, extracted content, and available metadata | Text-focused current contract; provider-specific features remain explicit |
 | Host | Owns task intent, policy, memory, concurrency, budgets, validation, and actions | Authority stays outside HeadlessAi |
 | Endpoint | Performs the configured remote operation | Authentication, availability, billing, quotas, and semantics remain endpoint-specific |
@@ -37,12 +40,15 @@ HeadlessAi is a provider-neutral .NET library for making bounded, explicit HTTP 
 - Raw-text, delegate, JSON, OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters.
 - Request-time headers, cancellation, configured timeouts, bounded successful response bodies, and bounded non-success excerpts.
 - Normalized response content and usage metadata where the adapter can extract it.
+- Bounded agent-turn envelopes, canonical request/comparison snapshots, one-shot execution, and host-supplied CI evidence contexts that verify byte/digest/binding consistency without authenticating evidence.
+- Versioned binary request/comparison framing over the shared `FSM_Serialization` stream contract.
+- Structured operation proposals as untrusted data; the host validates and authorizes every operation.
 - Custom adapter extension points, deterministic fixture tests, package documentation, and offline benchmarks.
 
 ### Explicitly out of scope for the core alpha
 
 - Browser/GUI automation or access to a signed-in chat website.
-- Agent planning, autonomous loops, tool execution, application permissions, memory, or workflow/state-machine orchestration.
+- Autonomous multi-turn planning/loops, retries, durable conversation or workflow state, tool execution, application permissions, memory, or host workflow/state-machine orchestration. The bounded one-shot agent-turn exchange is in scope; lifecycle and authority remain with the host.
 - Required dependencies on ProtocolAi, GrammarAi, FSM_API, FSM_COS, TheForge, or provider SDKs.
 - Claims of universal provider compatibility; full provider schemas; streaming; rich multimodal content; provider-specific tool calling; retries; global rate/cost budgets; semantic correctness.
 - Silent redirect policy or complete SSRF prevention. The host controls `HttpClient` and must enforce destination policy.
