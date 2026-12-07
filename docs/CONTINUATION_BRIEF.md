@@ -58,12 +58,13 @@ The built-in adapters currently focus on basic text requests. Streaming, rich mu
 
 ## Current branch and review posture
 
-- Active integration: [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13), from `feature/resumable-agent-turn-integration` into `development`.
-- PR #11 remains open and untouched; it is not the integration source because its history diverged substantially from current `development`.
-- The integration branch was created from current `development` and selectively ports the v1 implementation, tests, and guide while retaining current build, quickstart, consumer-verification, and AI-onboarding work.
-- Previous verified head: `5cc008c533ab704f9bbf08af47068b35f0678dc6` (Run #567). That run predates the corrected development dependency lifecycle and is not evidence for the current workflow.
-- Current development CI checks out `TrentBest/TheSingularityWorkshop.FSM_Serialization` at `development` and builds through a project reference. It does not pack, audit, or publish NuGet packages.
-- Release packaging is a separate future gate: it must use an exact already-published FSM_Serialization dependency version with `UsePublishedDependencies=true`, after all release gates pass. Publication still requires the user's explicit authorization.
+- Active integration: [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13), from `feature/resumable-agent-turn-integration` into `development`; it remains draft and unmerged.
+- Current branch inventory at the December 7 review: `master`, `development`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. Sith policy requires exactly the first two. Branch disposition is owner-controlled; do not delete branches autonomously.
+- The December 7 CiAi contract correction changes the accepted report schema to `ciai.test-results.v1`, distinct from the `ciai.test-results` capability identifier. Its source, fixtures, and guide were updated together.
+- The immediately preceding candidate `35fdabda65af3b17e4dd1978ee286d07df14a13f` passed source build/test/coverage and non-publishing exact-package verification in [push run #808](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47042064699) and [PR run #809](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47042068997). Those runs predate the schema correction and do not verify the corrected source.
+- Corrected source candidate `eb293f9587e9d13980e7c5589eb8804d31bf21c0` is under exact-head verification in [run #822](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941293909). Documentation-only follow-up advanced the live PR head to `56ccf4873dfa6961e2037babe623fa69ed25e6b0`; its own run #824 is queued. Do not mark either run passed until completion.
+- The candidate workflow restores/builds/tests against the approved published FSM_Serialization 1.0.0 dependency, packs one candidate, audits the archive, verifies a clean consumer, and uploads a review artifact. It has no NuGet publication step.
+- Pages package/deploy jobs are gated to successful pushes on `development`; feature-branch runs skip them. No deployment is included in this work. The owner must reconcile deployment authorization before any future deployment.
 - No merge, release, deployment, or write to `master` or `development` is included.
 
 ## Next logical work
