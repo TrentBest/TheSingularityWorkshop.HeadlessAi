@@ -63,7 +63,7 @@ public sealed record HeadlessAiAcceptedCiReportContext
     {
         ArgumentNullException.ThrowIfNull(envelope);
         if (!string.Equals(Schema, RequiredSchema, StringComparison.Ordinal))
-            throw new ArgumentException("Only the canonical ciai.test-results report is accepted.", nameof(Schema));
+            throw new ArgumentException("Only the canonical ciai.test-results.v1 report schema is accepted.", nameof(Schema));
         if (string.IsNullOrWhiteSpace(ReportIdentity) || ReportIdentity.Length > 256)
             throw new ArgumentException("Accepted report identity is required and limited to 256 characters.", nameof(ReportIdentity));
         if (NoticeIdentitySha256 is not { Length: 64 } || !NoticeIdentitySha256.All(Uri.IsHexDigit) ||
