@@ -31,11 +31,11 @@ HeadlessAi is a standalone .NET HTTP-agent toolkit. It configures endpoint-speci
 - docs/: problem domain, theory, architecture, usage, provider adapter, security, performance, use cases, measurement, and roadmap documentation.
 - `.github/workflows/build.yml`: development-source checkout, restore, Release build, tests, and coverage/Codecov. Development CI does not pack or publish NuGet artifacts.
 
-## Initial unnumbered agent-turn boundary
+## Bounded agent-turn exchange boundary
 
-- `HeadlessAiAgentTurnEnvelope` carries bounded task/conversation identity, isolated branch and commit provenance, expiry, idempotency identity, evidence references, and resource limits.
+- `HeadlessAiAgentTurnEnvelope` carries bounded task/conversation identity, isolated branch and commit provenance, expiry, idempotency identity, evidence references, and resource limits. It is a request contract, not a durable scheduler or an authorization token.
 - `HeadlessAiAgentTurnRequest` validates and snapshots canonical request JSON once; providers share the immutable request and SHA-256 fingerprint.
-- `HeadlessAiAgentTurnExecutor` performs one provider invocation. It does not retry, deduplicate, authorize actions, or own durable conversation state.
+- `HeadlessAiAgentTurnExecutor` performs one provider invocation. It does not retry, deduplicate, authorize actions, or own durable conversation state. Structured operation proposals remain untrusted host-reviewed suggestions.
 - `HeadlessAiAgentTurnComparison` preserves independent provider results and explicitly attributed assessments; it does not infer consensus or choose a winner.
 - `HeadlessAiAgentTurnComparisonSnapshot` captures a bounded canonical comparison payload.
 - `HeadlessAiAgentTurnBinaryCodec` frames request and comparison snapshots over the `FSM_Serialization` project reference and `IBinaryStream`.
@@ -51,8 +51,8 @@ The binary frame uses a 43-byte header (`HAIB` magic, kind, version, payload len
 - Direct HTTP adapters for OpenAI Responses, Gemini generateContent, and Anthropic Messages.
 - Request-time header resolution, cancellation, timeouts, and bounded response bodies.
 - Usage metadata extraction for supported response fields.
-- Fixture-based provider request/response tests.
-- BenchmarkDotNet project and CI coverage/pack workflow.
+- Fixture-based provider request/response and agent-turn contract/codec tests.
+- BenchmarkDotNet project and CI build/test/coverage plus non-publishing exact-candidate package verification. The candidate workflow can pack and upload a review artifact; it does not publish NuGet or deploy Pages on feature-branch pushes.
 
 The built-in adapters currently focus on basic text requests. Streaming, rich multimodal inputs, full provider tool semantics, broad error-envelope normalization, explicit redirect policy, retry policy, and host-level rate/cost budgets remain future work or host responsibilities.
 
