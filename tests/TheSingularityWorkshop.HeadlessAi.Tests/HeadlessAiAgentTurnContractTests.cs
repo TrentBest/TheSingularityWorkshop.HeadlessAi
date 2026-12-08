@@ -155,10 +155,16 @@ public sealed class HeadlessAiAgentTurnContractTests
         Assert.Throws<ArgumentException>(() => envelope.Validate(Now));
     }
 
-    [Fact]
-    public void Envelope_RejectsCanonicalBranches()
+    [Theory]
+    [InlineData("master")]
+    [InlineData("development")]
+    [InlineData("refs/heads/master")]
+    [InlineData("refs/heads/development")]
+    [InlineData("origin/master")]
+    [InlineData("refs/remotes/origin/master")]
+    public void Envelope_RejectsCanonicalBranchesAndNonLocalRefAliases(string branch)
     {
-        var envelope = ValidEnvelope() with { AuthorizedBranch = "development" };
+        var envelope = ValidEnvelope() with { AuthorizedBranch = branch };
 
         Assert.Throws<ArgumentException>(() => envelope.Validate(Now));
     }
