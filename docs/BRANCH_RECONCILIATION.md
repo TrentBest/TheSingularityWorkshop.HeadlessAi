@@ -24,19 +24,20 @@ The branch SHAs and ahead/behind counts below were observed immediately before t
 | `development` | `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | canonical | **PRESERVE** — active integration baseline. |
 | `master` | `cb3e26b06e3cfb8b5b8c5dbd00f55c7b8ac0381b` | 49 / 168 | **PRESERVE** — divergent baseline. Do not reset, replace, or delete; confirm package/release correspondence before any future branch transition. |
 | `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | 8 / 0 | **PRESERVE** — open draft PR #16; one assessment document. Refresh repository names and source evidence before merge. |
-| `feature/resumable-agent-turn-integration` | `6fdedf9339a565f91a86a558d05ab82c3ae8b1df` | 288 / 0 | **PRESERVE** — open draft PR #13. Development has been merged as a second parent after selective file-level reconciliation; the candidate tree retains the alpha.2 package identity and exact published FSM_Serialization dependency gate. |
+| `feature/resumable-agent-turn-integration` | `0d52e9115d4842401e4bc64cf521a69c1ff8eae8` (last verified checkpoint; branch has since advanced for contract hardening) | 292 / 0 | **PRESERVE** — open draft PR #13. Development has been merged as a second parent after selective file-level reconciliation; the candidate tree retains the alpha.2 package identity and exact published FSM_Serialization dependency gate. |
 
 ### PR #13 — reconciled resumable-agent candidate
 
 - PR: [#13 — Integrate initial resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13), still draft, open, and unmerged.
-- Exact candidate head at this audit checkpoint: `6fdedf9339a565f91a86a558d05ab82c3ae8b1df`.
-- The merge-base comparison now reports **288 commits ahead, 0 behind**. The previous 18-commit divergence is resolved.
+- Last exact-head verified checkpoint: `0d52e9115d4842401e4bc64cf521a69c1ff8eae8`; current branch has since advanced with short-local-branch validation and regression tests, which await fresh CI.
+- The merge-base comparison now reports **292 commits ahead, 0 behind**. The previous 18-commit divergence is resolved.
 - The development-side additions were reconciled without replacing the candidate's alpha.2 package version or its exact FSM_Serialization 1.0.0 package verification. The branch now includes the mandatory `AgentOnboarding.md`, static Pages portal entry point, README portal link, and a Pages workflow gated on both validation jobs.
-- **PASS** exact-head [Development Build, Test, and Coverage push run #873](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47954918852) and [PR run #874](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47954924810) on `6fdedf9339a565f91a86a558d05ab82c3ae8b1df`. Both passed source/package verification and Pages artifact validation; each uploaded a 7,716-byte `github-pages` artifact and a 197,611-byte review-only package artifact. Pages deployment was skipped.
-- **FAIL / owner action required** [Sith Policy run #306](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47954276463): four branches remain; no branch was deleted.
+- **PASS** exact-head [Development Build, Test, and Coverage push run #879](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47955355233) and [PR run #880](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47955364679) on `0d52e9115d4842401e4bc64cf521a69c1ff8eae8`. Both passed source/package verification and Pages artifact validation; each uploaded a 7,716-byte `github-pages` artifact and a 197,501-byte review-only package artifact. Pages deployment was skipped.
+- **FAIL / owner action required** [Sith Policy run #314](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47955354887): four branches remain; no branch was deleted.
 - **PASS** in the same exact-head run: published-dependency restore/build/test, package archive and manifest audit, clean-consumer restore/build, and review artifact upload. The artifact is named `headlessai-verified-nupkg`; it was not published.
 - The Pages artifact is now built for validated push/PR candidates, including feature branches, for review without publishing. The deploy job is restricted to a manual `workflow_dispatch` on `development` with `deploy_pages=true`; no Pages deployment is claimed here.
 - **BLOCKED** Sith Policy: 4 branches remain, while the permanent policy requires exactly `master` and `development`. The two extra branches are the open draft PR #13 and PR #16 branches; their retention/deletion remains owner-controlled.
+- The current follow-up hardens `AuthorizedBranch` validation against full refs and remote-tracking aliases; its exact-head build/test/coverage and package verification are pending. Do not carry forward the prior candidate's green status.
 - The PR remains draft. No PR merge, NuGet publication, release, deployment, master modification, or branch deletion was performed.
 
 ### PR #16 — preserve and refresh before integration
