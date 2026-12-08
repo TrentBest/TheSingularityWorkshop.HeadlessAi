@@ -40,9 +40,11 @@ See the [Security Model](security.md), [Architecture Boundaries](architecture-bo
 
 ## Evidence display
 
-At the last verified Signal Laboratory checkpoint, source commit `0d52e9115d4842401e4bc64cf521a69c1ff8eae8` passed exact-head push [run #879](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47955355233) and PR [run #880](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47955364679). Both passed source build/tests/coverage, non-publishing package archive and clean-consumer verification, and Pages artifact validation. Each uploaded a 7,716-byte `github-pages` artifact and a 197,501-byte review-only `headlessai-verified-nupkg` artifact. The run #879 Pages artifact was downloaded and inspected: it contains the Signal Laboratory entry point, three adapter selectors, proof strip, not-deployed disclosure, no-live-provider-call disclosure, and host-authority boundary.
+The current verified candidate is source commit `b0c14521778aaa4d966d652c40023492b8bde6bc`. Exact-head push [run #917](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47988004544) and PR [run #918](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47988010414) both passed. Run #917 includes source build, tests/coverage, non-publishing package verification against the published dependency allowlist, package archive audit, clean-consumer build, and Pages artifact validation. Run #918 independently passed the PR validation path.
 
-A subsequent contract-hardening follow-up rejects full Git refs and remote-tracking aliases in the isolated-branch field, with regression tests. Those new commits are not covered by runs #879/#880; the current PR head must pass fresh exact-head validation before it is treated as verified. The earlier artifact remains review evidence only. Pages deployment was skipped; a public route still requires owner authorization and independent observation.
+The uploaded package and Pages outputs are review artifacts only. The Pages deploy job was skipped, so this is not a public deployment claim. The artifact's visitor-facing disclosures continue to state that the browser makes no live provider calls and does not execute the .NET assembly.
+
+The independent Sith Policy check [run #337](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47988004218) failed because four branches remain; the policy expects only `master` and `development`. The two additional branches are associated with open draft PRs #13 and #16. Branch disposition remains owner-controlled; no branch was deleted.
 
 ## Accessibility and presentation
 
