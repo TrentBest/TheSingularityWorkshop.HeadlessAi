@@ -46,7 +46,7 @@ HeadlessAi is a provider-neutral .NET library for bounded HTTP invocation agains
 - [x] Evidence-refreshed head `b91da46f1f0ecb9479ec24e22ac68a5e64f20466` passed the same source and package verification in [run #828](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941530828). Artifact SHA-256: `b93e085f9dea1676ac0fee7d3054d1ee7d081a2fed9a887ae586c3393fc9d959` (not published).
 - [ ] Verify the latest documentation-only candidate head after this evidence refresh; its workflow run is tracked from the live PR.
 - [ ] Resolve the independent Sith Policy failure: only `master` and `development` are canonical; surplus branch cleanup remains owner-controlled.
-- [ ] Reconcile Pages deployment authorization before any deployment. Feature-branch Pages package/deploy jobs were skipped in the cited candidate runs.
+- [x] Pages deployment is explicitly approval-gated: validated push/PR candidates can upload a reviewable Pages artifact, while deployment requires manual `workflow_dispatch` on `development` with `deploy_pages=true`. No deployment is included in this candidate.
 
 - [x] Historical PR head `8d57d2a0f3abeec3357ac603f72ba81a31207d88` passed Development Build, Test, and Coverage: [run #43161560404](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/43161560404). This is historical evidence, not validation of the current reconciled head.
 - [x] Build succeeded; **248 tests passed, 0 failed, 0 skipped**.
