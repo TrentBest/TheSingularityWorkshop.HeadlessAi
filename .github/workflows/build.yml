@@ -318,7 +318,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout the fully validated commit
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Verify static portal entry point
         run: |
           set -euo pipefail
@@ -372,7 +372,7 @@ jobs:
           PY
           node --check /tmp/headlessai-site.js
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: docs/site
 
