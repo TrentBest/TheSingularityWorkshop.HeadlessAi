@@ -16,6 +16,11 @@ on:
         required: true
         default: '1.0.0'
         type: string
+      deploy_pages:
+        description: Explicitly authorize GitHub Pages deployment for this development commit
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -295,13 +300,13 @@ jobs:
           retention-days: 30
 
 # Manual dispatch and CiAi workflow_call both verify an exact immutable candidate SHA.
-# Deliberately no NuGet push, release creation, deployment, merge, or write permission.
-# Passing this workflow produces a reviewable artifact only; publication requires
-# separate, explicit authorization for that specific release.
+# Pages artifacts are reviewable on validated candidates. Deployment requires a manual
+# workflow_dispatch on development with deploy_pages=true. No automatic Pages deployment.
+# Deliberately no NuGet push, release creation, merge, or canonical-branch write permission.
 
 
   pages-package:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/development' }}
+    # Build a reviewable Pages artifact for every validated push/PR candidate; this does not deploy.
     needs: [verify, verify-package]
     runs-on: ubuntu-24.04
     steps:
@@ -318,7 +323,8 @@ jobs:
           path: docs/site
 
   pages-deploy:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/development' }}
+    # Publishing is owner-triggered only; ordinary pushes and PRs never deploy.
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy_pages == true }}
     needs: pages-package
     permissions:
       pages: write
