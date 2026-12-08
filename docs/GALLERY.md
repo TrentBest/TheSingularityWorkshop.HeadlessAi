@@ -11,6 +11,10 @@ HeadlessAi provides provider-neutral HTTP invocation primitives with explicit en
 
 ## Visual tour
 
+### Signal Laboratory Pages experience
+
+Open the [Signal Laboratory instrument](site/index.html) for the repository-specific visitor experience. Its animated signal path and selectable OpenAI Responses / Gemini / Anthropic protocol lens use deterministic, clearly labelled fixtures; the browser makes no provider calls and does not execute the .NET assembly. The [Pages experience guide](PAGES_EXPERIENCE.md) documents the source mapping, authority boundary, exact evidence checkpoint, accessibility behavior, and manual-only deployment rule.
+
 ### The endpoint invocation boundary
 
 ![HeadlessAi architecture and trust boundaries](assets/headless-ai-architecture.svg)
