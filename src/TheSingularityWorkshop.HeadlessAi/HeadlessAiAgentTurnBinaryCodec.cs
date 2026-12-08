@@ -15,7 +15,8 @@ public static class HeadlessAiAgentTurnBinaryCodec
 {
     private const byte RequestFrameKind = 1;
     private const byte ComparisonFrameKind = 2;
-    private const int HeaderLength = 4 + 1 + sizeof(int) + 32;
+    private const ushort FrameVersion = 1;
+    private const int HeaderLength = 4 + 1 + sizeof(ushort) + sizeof(int) + 32;
     private const int MaxRequestPayloadBytes = 2_000_000;
     private const int MaxComparisonPayloadBytes = 40_000_000;
     private static ReadOnlySpan<byte> Magic => "HAIB"u8;
@@ -98,8 +99,9 @@ public static class HeadlessAiAgentTurnBinaryCodec
         Span<byte> header = stackalloc byte[HeaderLength];
         Magic.CopyTo(header);
         header[4] = kind;
-        BinaryPrimitives.WriteInt32LittleEndian(header[5..], payload.Length);
-        SHA256.HashData(payload, header[9..41]);
+        BinaryPrimitives.WriteUInt16LittleEndian(header[5..], FrameVersion);
+        BinaryPrimitives.WriteInt32LittleEndian(header[7..], payload.Length);
+        SHA256.HashData(payload, header[11..43]);
         stream.Write(header);
         stream.Write(payload);
     }
@@ -115,11 +117,14 @@ public static class HeadlessAiAgentTurnBinaryCodec
             throw new InvalidDataException("The binary frame magic is invalid.");
         if (header[4] != expectedKind)
             throw new InvalidDataException("The binary frame contains a different snapshot type.");
-        var payloadLength = BinaryPrimitives.ReadInt32LittleEndian(header[5..]);
+        var frameVersion = BinaryPrimitives.ReadUInt16LittleEndian(header[5..]);
+        if (frameVersion != FrameVersion)
+            throw new InvalidDataException("The binary frame version is not supported.");
+        var payloadLength = BinaryPrimitives.ReadInt32LittleEndian(header[7..]);
         if (payloadLength <= 0 || payloadLength > maximumBytes)
             throw new InvalidDataException("The binary frame payload length is outside the supported bounds.");
 
-        var expectedDigest = header[9..41].ToArray();
+        var expectedDigest = header[11..43].ToArray();
         var payload = new byte[payloadLength];
         ReadExactly(stream, payload);
         var actualDigest = SHA256.HashData(payload);
