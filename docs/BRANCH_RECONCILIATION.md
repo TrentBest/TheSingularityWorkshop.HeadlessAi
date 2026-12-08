@@ -7,31 +7,33 @@
 
 # Branch Reconciliation Ledger
 
-**Review date:** 2026-12-07 UTC  
+**Review date:** 2026-12-08 UTC  
 **Scope:** all persistent HeadlessAi branches, compared with `development`  
 **Disposition:** Inventory and semantic reconciliation only. No merge, cherry-pick, reset, force-push, or branch deletion has been performed. NuGet publication remains unauthorized.
 
-## Live audit — 2026-12-07 UTC
+## Live audit — 2026-12-08 UTC
 
 GitHub currently reports **4 persistent branches**. The permanent target is exactly `master` and `development`. Two additional branches remain because they carry open, reviewable work in PR #13 and PR #16. No branch deletion was performed by this task.
 
-### Verified inventory
+### Verified inventory snapshot
 
-| Branch | Current SHA | Commits ahead / behind `development` | Evidence and disposition |
+The branch SHAs and ahead/behind counts below were observed immediately before this ledger refresh commit; the refresh itself advances the feature branch by one documentation commit.
+
+| Branch | SHA at pre-refresh checkpoint | Commits ahead / behind `development` | Evidence and disposition |
 |---|---|---:|---|
 | `development` | `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | canonical | **PRESERVE** — active integration baseline. |
 | `master` | `cb3e26b06e3cfb8b5b8c5dbd00f55c7b8ac0381b` | 49 / 168 | **PRESERVE** — divergent baseline. Do not reset, replace, or delete; confirm package/release correspondence before any future branch transition. |
 | `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | 8 / 0 | **PRESERVE** — open draft PR #16; one assessment document. Refresh repository names and source evidence before merge. |
-| `feature/resumable-agent-turn-integration` | `8cdde599062521fddfe0ac89ea67d4ca777affd5` | 269 / 0 | **PRESERVE** — open draft PR #13. Development has been merged as a second parent after selective file-level reconciliation; the candidate tree retains the alpha.2 package identity and exact published FSM_Serialization dependency gate. |
+| `feature/resumable-agent-turn-integration` | `1d5e3944017464ca04e63c499d2c98dfbd94495f` | 270 / 0 | **PRESERVE** — open draft PR #13. Development has been merged as a second parent after selective file-level reconciliation; the candidate tree retains the alpha.2 package identity and exact published FSM_Serialization dependency gate. |
 
 ### PR #13 — reconciled resumable-agent candidate
 
 - PR: [#13 — Integrate initial resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13), still draft, open, and unmerged.
-- Exact candidate head at this audit checkpoint: `8cdde599062521fddfe0ac89ea67d4ca777affd5`.
-- The merge-base comparison now reports **269 commits ahead, 0 behind**. The previous 18-commit divergence is resolved.
+- Exact candidate head at this audit checkpoint: `1d5e3944017464ca04e63c499d2c98dfbd94495f`.
+- The merge-base comparison now reports **270 commits ahead, 0 behind**. The previous 18-commit divergence is resolved.
 - The development-side additions were reconciled without replacing the candidate's alpha.2 package version or its exact FSM_Serialization 1.0.0 package verification. The branch now includes the mandatory `AgentOnboarding.md`, static Pages portal entry point, README portal link, and a Pages workflow gated on both validation jobs.
-- **PASS** exact-head [Development Build, Test, and Coverage run #836](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941735818) on `b28d4c0455d4c85793b89ffa5f118d8bfc484165`.
-- The subsequent binary-frame version correction is at `8cdde599062521fddfe0ac89ea67d4ca777affd5`; its exact-head Development Build/Test/Coverage and Sith Policy runs are pending as of this ledger refresh.
+- **PASS** exact-head [Development Build, Test, and Coverage run #837](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47951765935) on `1d5e3944017464ca04e63c499d2c98dfbd94495f`, including non-publishing package archive audit, clean-consumer verification, and review artifact upload.
+- **FAIL / owner action required** [Sith Policy run](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47951764019): four branches remain; no branch was deleted.
 - **PASS** in the same exact-head run: published-dependency restore/build/test, package archive and manifest audit, clean-consumer restore/build, and review artifact upload. The artifact is named `headlessai-verified-nupkg`; it was not published.
 - Pages package/deploy jobs were **skipped as expected** on this feature-branch push. They are restricted to a validated push to `development`; no Pages deployment is claimed here.
 - **BLOCKED** Sith Policy: 4 branches remain, while the permanent policy requires exactly `master` and `development`. The two extra branches are the open draft PR #13 and PR #16 branches; their retention/deletion remains owner-controlled.
