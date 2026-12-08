@@ -8,6 +8,8 @@ The HeadlessAi Pages surface introduces the repository as a **headless endpoint 
 
 The page follows StoryBuilder's shared visitor grammar: Arrival / identity, Status / trust, Demonstration, Use cases, Connections, and Departure. StoryBuilder owns the shared grammar and destination registry; HeadlessAi owns this repository's technical claims, fixtures, and implementation.
 
+The first arrival is a **silent five-beat cinematic** (20 seconds at its default pacing): Arrival → Purpose → Composition → Proof → Handoff. Visitors can advance, choose **Skip / Explore now**, or replay the opening after entering the instrument. The sequence is keyboard-operable, starts no audio, respects reduced-motion preferences by disabling timed progression, and keeps the technical instrument directly accessible. It is an authored introduction, not a live provider trace.
+
 ## What the browser instrument demonstrates
 
 The Protocol Lens switches among three deterministic request-body fixtures that mirror the current built-in adapter request shapes:
@@ -48,6 +50,7 @@ A subsequent contract-hardening follow-up rejects full Git refs and remote-track
 - The fixture output is announced through a polite live region.
 - The signal animation is decorative and respects `prefers-reduced-motion`.
 - The page does not require audio, credentials, or a live provider connection to understand the demonstration.
+- The five-beat opening can be skipped or replayed; reduced-motion visitors advance it manually or skip directly to the instrument.
 
 ## Build and deployment governance
 
