@@ -53,6 +53,6 @@ A Pages artifact build on a candidate is separate evidence. Artifact creation is
 
 The development workflow validates the page's required identity, evidence, trust-boundary markers, three adapter fixtures, and inline JavaScript syntax. It can assemble a reviewable Pages artifact for validated push/PR candidates.
 
-**Deployment is manual only.** The reusable Pages deployment job runs only for a `workflow_dispatch` against `development` with the explicit boolean input `deploy_pages=true`. Ordinary pushes and pull requests do not deploy.
+**Deployment is manual only.** The reusable Pages deployment job runs only for a `workflow_dispatch` against `development` with the explicit boolean input `deploy_pages=true`. When deployment is requested, the workflow also requires `candidate_sha` to equal the exact `github.sha` selected for that dispatch, so the verified candidate and Pages artifact cannot silently refer to different commits. Ordinary pushes and pull requests do not deploy.
 
 No deployment is implied by this document or by a successful Pages artifact build.
