@@ -338,25 +338,28 @@ jobs:
                   super().__init__()
                   self.ids = set()
                   self.adapters = set()
+                  self.cinematic_beats = 0
               def handle_starttag(self, tag, attrs):
                   values = dict(attrs)
                   if "id" in values:
                       self.ids.add(values["id"])
                   if "data-adapter" in values:
                       self.adapters.add(values["data-adapter"])
+                  if tag == "article" and "cinematic-beat" in values.get("class", "").split():
+                      self.cinematic_beats += 1
 
           page = Contract()
           page.feed(source)
-          required_ids = {"top", "proof", "instrument", "boundary", "explore", "request-body"}
+          required_ids = {"top", "proof", "instrument", "boundary", "explore", "request-body", "opening", "opening-counter", "opening-beats", "opening-next", "opening-skip", "opening-replay"}
           required_adapters = {"openai", "gemini", "anthropic"}
           missing_ids = sorted(required_ids - page.ids)
           missing_adapters = sorted(required_adapters - page.adapters)
-          if missing_ids or missing_adapters:
-              raise SystemExit(f"Missing experience contract elements: ids={missing_ids}, adapters={missing_adapters}")
-          for claim in ("Signal Laboratory", "deterministic fixture", "No request leaves this page", "NOT DEPLOYED", "The response is data"):
+          if missing_ids or missing_adapters or page.cinematic_beats != 5:
+              raise SystemExit(f"Missing experience contract elements: ids={missing_ids}, adapters={missing_adapters}, cinematic_beats={page.cinematic_beats}")
+          for claim in ("Signal Laboratory", "deterministic fixture", "No request leaves this page", "NOT DEPLOYED", "The response is data", "Skip / Explore now", "Replay opening"):
               if claim.lower() not in source.lower():
                   raise SystemExit(f"Pages experience is missing required truth/identity marker: {claim}")
-          print("PASS: Signal Laboratory identity, evidence, trust-boundary, and three-adapter fixture contract.")
+          print("PASS: Signal Laboratory identity, evidence, trust boundary, three adapter fixtures, and five-beat cinematic contract.")
           PY
           python3 - <<'PY' > /tmp/headlessai-site.js
           import re
