@@ -29,7 +29,7 @@ HeadlessAi is a standalone .NET HTTP-agent toolkit. It configures endpoint-speci
 - tests/TheSingularityWorkshop.HeadlessAi.Tests/: deterministic fixture-based tests.
 - benchmarks/TheSingularityWorkshop.HeadlessAi.Benchmarks/: local BenchmarkDotNet baselines.
 - docs/: problem domain, theory, architecture, usage, provider adapter, security, performance, use cases, measurement, and roadmap documentation.
-- `.github/workflows/build.yml`: development-source checkout, restore, Release build, tests, and coverage/Codecov. Development CI does not pack or publish NuGet artifacts.
+- `.github/workflows/build.yml`: development-source checkout, restore, Release build, tests/coverage, exact-candidate package archive audit, clean-consumer verification, and review-artifact upload. No NuGet publication is performed.
 
 ## Bounded agent-turn exchange boundary
 
@@ -59,25 +59,26 @@ The built-in adapters currently focus on basic text requests. Streaming, rich mu
 ## Current branch and review posture
 
 - Active integration: [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13), from `feature/resumable-agent-turn-integration` into `development`; it remains draft and unmerged.
-- Current branch inventory at the December 7 review: `master`, `development`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. Sith policy requires exactly the first two. Branch disposition is owner-controlled; do not delete branches autonomously.
-- The December 7 CiAi contract correction changes the accepted report schema to `ciai.test-results.v1`, distinct from the `ciai.test-results` capability identifier. Its source, fixtures, and guide were updated together.
-- The immediately preceding candidate `35fdabda65af3b17e4dd1978ee286d07df14a13f` passed source build/test/coverage and non-publishing exact-package verification in [push run #808](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47042064699) and [PR run #809](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47042068997). Those runs predate the schema correction and do not verify the corrected source.
-- Corrected source candidate `eb293f9587e9d13980e7c5589eb8804d31bf21c0` passed source build/test/coverage and non-publishing package verification, including archive audit and clean-consumer build, in [run #822](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941293909). Review artifact digest: `sha256:916f7c46c9eb9bf4981a814954795e12f8f2e8f508ebade9aca88e1c57438e80`.
-- Documentation-updated candidate `43808298c726949096bc1bff107f1b72478f0b55` also passed source build/test/coverage and non-publishing package verification in [run #826](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941431455). Review artifact digest: `sha256:b438d8a73f6332f620ac41b6f0f36f23123fdd9e2907384929f5b90975d35474`.
-- Evidence-refreshed head `b91da46f1f0ecb9479ec24e22ac68a5e64f20466` passed source build/test/coverage and non-publishing package verification in [run #828](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941530828). Review artifact digest: `sha256:b93e085f9dea1676ac0fee7d3054d1ee7d081a2fed9a887ae586c3393fc9d959`.
-- A subsequent release-evidence documentation refresh advanced the live PR head; its exact-head workflow is tracked from the live PR and must complete before claiming that newest SHA is verified.
-- The candidate workflow restores/builds/tests against the approved published FSM_Serialization 1.0.0 dependency, packs one candidate, audits the archive, verifies a clean consumer, and uploads a review artifact. It has no NuGet publication step.
-- The Pages artifact job runs after successful source/package verification on push and PR candidates, including feature branches, so the visitor experience can be reviewed without publishing it. The reusable Pages deploy job runs only on a manual `workflow_dispatch` against `development` with `deploy_pages=true`; ordinary pushes and PRs never deploy. No deployment is included in this work.
-- No merge, release, deployment, or write to `master` or `development` is included.
+- Current candidate at this review: `bbd961f14257972815313f826a9329e3734e1221`, 284 commits ahead / 0 behind `development`.
+- Current branch inventory: `master`, `development`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. Sith Policy requires exactly the first two. The two additional branches correspond to open draft PRs #13 and #16; branch disposition remains owner-controlled. No branch has been deleted.
+- **PASS** exact-head [push run #867](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47954277294) and [PR run #868](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47954285629) on `bbd961f14257972815313f826a9329e3734e1221`. Both passed source build/tests/coverage, non-publishing package verification, package archive audit, clean-consumer build, and Pages artifact validation.
+- Both exact-head runs uploaded `github-pages` (7,716 bytes) and `headlessai-verified-nupkg` (197,222 bytes). Pages deployment was skipped; no public route is claimed.
+- **BLOCKED** [Sith Policy run #306](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47954276463): four branches remain instead of exactly `master` and `development`. This is an owner-controlled branch-governance gate, not a source build/test failure.
+- The accepted CiAi report wire schema is `ciai.test-results.v1`, distinct from the `ciai.test-results` capability identifier. HeadlessAi validates exact-byte digest and task/candidate binding but cannot authenticate the host's acceptance of the report.
+- The binary frame is genuinely versioned: 43-byte header (`HAIB` magic, kind, version, payload length, SHA-256 digest), with 2,000,000-byte request and 40,000,000-byte comparison payload limits. The digest detects corruption; it is not authentication.
+- The repository's Pages surface is now the **Signal Laboratory**: animated host → adapter → endpoint signal path, deterministic OpenAI Responses / Gemini generateContent / Anthropic Messages request fixtures, explicit host authority boundary, and pinned source evidence. The browser makes no provider calls and does not execute the .NET assembly.
+- StoryBuilder issue #26 contains the shared-grammar coordination, destination proposal `headlessai-signal-laboratory`, and implementation checkpoint. HeadlessAi is not yet registered in StoryBuilder's roster/destination register; StoryBuilder owns that registration.
+- The Pages workflow builds review artifacts for validated push/PR candidates. Deployment requires manual `workflow_dispatch` on `development` with `deploy_pages=true`; the workflow requires `candidate_sha` to equal the exact dispatched `github.sha`. No deployment is included in this work.
+- No merge, release, NuGet publication, Pages deployment, or write to `master` or `development` is included.
 
 ## Next logical work
 
-1. Review the v1 contracts and binary codec for domain completeness, edge cases, and public API clarity; retain strict rejection of unsupported schema/frame versions.
+1. Continue the public API, security, and serialization edge-case review; retain strict rejection of unsupported schema/frame versions.
 2. Review generated XML docs and the agent-turn guide against the implemented public API; keep examples compiling and claims bounded.
 3. Confirm Foundry's consumption boundary: Foundry owns durable replay/idempotency, conversation history, authorization, bounded iteration, and action handoff.
 4. Keep the optional bounded artifact HTTP adapter separate until FSM_REST supplies the shared bounded streaming/binary contract tracked in FSM_REST issue #13 and HeadlessAi issue #12.
 5. Expand benchmarks only for stable, meaningful operations; make no performance claim without reproducible baselines.
-6. Keep PR #13 draft until integration review and any follow-up changes are complete; do not merge or publish without explicit user authorization.
+6. Complete StoryBuilder-owned destination registration and browser review; keep PR #13 draft until integration review is complete, and do not merge or publish without explicit user authorization.
 
 ---
 
