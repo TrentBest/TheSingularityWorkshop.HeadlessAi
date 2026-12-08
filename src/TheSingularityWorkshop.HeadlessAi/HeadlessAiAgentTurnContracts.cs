@@ -75,6 +75,9 @@ public sealed record HeadlessAiAgentTurnEnvelope
         if (repositorySeparator <= 0 || repositorySeparator != Repository.LastIndexOf('/') || repositorySeparator == Repository.Length - 1)
             throw new ArgumentException("Repository must use exactly owner/name form.", nameof(Repository));
         Require(AuthorizedBranch, nameof(AuthorizedBranch), 256);
+        if (AuthorizedBranch.StartsWith("refs/", StringComparison.OrdinalIgnoreCase) ||
+            AuthorizedBranch.StartsWith("origin/", StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("AuthorizedBranch must be a short local branch name, not a Git ref or remote-tracking name.", nameof(AuthorizedBranch));
         if (string.Equals(AuthorizedBranch, "master", StringComparison.OrdinalIgnoreCase) ||
             string.Equals(AuthorizedBranch, "development", StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("Agent turns must target an isolated feature branch, never master or development.", nameof(AuthorizedBranch));
