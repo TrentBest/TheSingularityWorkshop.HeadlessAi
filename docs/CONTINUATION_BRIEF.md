@@ -67,7 +67,7 @@ The built-in adapters currently focus on basic text requests. Streaming, rich mu
 - Evidence-refreshed head `b91da46f1f0ecb9479ec24e22ac68a5e64f20466` passed source build/test/coverage and non-publishing package verification in [run #828](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941530828). Review artifact digest: `sha256:b93e085f9dea1676ac0fee7d3054d1ee7d081a2fed9a887ae586c3393fc9d959`.
 - A subsequent release-evidence documentation refresh advanced the live PR head; its exact-head workflow is tracked from the live PR and must complete before claiming that newest SHA is verified.
 - The candidate workflow restores/builds/tests against the approved published FSM_Serialization 1.0.0 dependency, packs one candidate, audits the archive, verifies a clean consumer, and uploads a review artifact. It has no NuGet publication step.
-- Pages package/deploy jobs are gated to successful pushes on `development`; feature-branch runs skip them. No deployment is included in this work. The owner must reconcile deployment authorization before any future deployment.
+- The Pages artifact job runs after successful source/package verification on push and PR candidates, including feature branches, so the visitor experience can be reviewed without publishing it. The reusable Pages deploy job runs only on a manual `workflow_dispatch` against `development` with `deploy_pages=true`; ordinary pushes and PRs never deploy. No deployment is included in this work.
 - No merge, release, deployment, or write to `master` or `development` is included.
 
 ## Next logical work
