@@ -40,7 +40,7 @@ See the [Security Model](security.md), [Architecture Boundaries](architecture-bo
 
 ## Evidence display
 
-The current verified candidate is source commit `b0c14521778aaa4d966d652c40023492b8bde6bc`. Exact-head push [run #917](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47988004544) and PR [run #918](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47988010414) both passed. Run #917 includes source build, tests/coverage, non-publishing package verification against the published dependency allowlist, package archive audit, clean-consumer build, and Pages artifact validation. Run #918 independently passed the PR validation path.
+The current verified candidate is source commit `e807191e04f7667398d1c003a92f37f9656e8220`. Exact-head push [run #923](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48009830623) and PR [run #924](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48009834332) both passed. Run #923 includes source build, tests/coverage, non-publishing package verification against the published dependency allowlist, package archive audit, clean-consumer build, and Pages artifact validation. Run #924 independently passed the PR validation path. The preceding implementation checkpoint `b0c14521778aaa4d966d652c40023492b8bde6bc` also passed #917/#918.
 
 The uploaded package and Pages outputs are review artifacts only. The Pages deploy job was skipped, so this is not a public deployment claim. The artifact's visitor-facing disclosures continue to state that the browser makes no live provider calls and does not execute the .NET assembly.
 
