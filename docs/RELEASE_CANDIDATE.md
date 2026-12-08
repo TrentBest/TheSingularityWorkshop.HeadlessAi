@@ -7,7 +7,7 @@
 
 # HeadlessAi — Next Release Candidate
 
-**Review date:** 2026-12-07 UTC  
+**Review date:** 2026-12-08 UTC  
 **Purpose:** one evidence-backed status page for the next HeadlessAi NuGet package candidate. This document is a release-preparation record, not authorization to merge or publish.
 
 ## Candidate identity
@@ -44,8 +44,9 @@ HeadlessAi is a provider-neutral .NET library for bounded HTTP invocation agains
 - [x] Corrected source candidate `eb293f9587e9d13980e7c5589eb8804d31bf21c0` passed source build, tests, coverage upload, published-dependency restore/build/test, package archive audit, clean-consumer build, and review-artifact upload in [run #822](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941293909). Review artifact `headlessai-verified-nupkg`: SHA-256 `916f7c46c9eb9bf4981a814954795e12f8f2e8f508ebade9aca88e1c57438e80` (not published).
 - [x] Docs-updated head `43808298c726949096bc1bff107f1b72478f0b55` passed source build, tests, coverage, published-dependency package verification, archive audit, clean-consumer build, and review-artifact upload in [run #826](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941431455). Artifact SHA-256: `b438d8a73f6332f620ac41b6f0f36f23123fdd9e2907384929f5b90975d35474` (not published).
 - [x] Evidence-refreshed head `b91da46f1f0ecb9479ec24e22ac68a5e64f20466` passed the same source and package verification in [run #828](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47941530828). Artifact SHA-256: `b93e085f9dea1676ac0fee7d3054d1ee7d081a2fed9a887ae586c3393fc9d959` (not published).
-- [x] Latest candidate `6fdedf9339a565f91a86a558d05ab82c3ae8b1df` passed exact-head source build/tests/coverage, non-publishing package verification, archive audit, clean-consumer build, and Pages artifact validation in [push run #873](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47954918852) and [PR run #874](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47954924810). Both uploaded a 7,716-byte `github-pages` artifact and 197,611-byte review-only `headlessai-verified-nupkg`; deployment was skipped.
-- [ ] Resolve the independent [Sith Policy failure #306](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47954276463): four branches remain; only `master` and `development` are canonical. Surplus branch cleanup remains owner-controlled.
+- [x] Verified checkpoint `0d52e9115d4842401e4bc64cf521a69c1ff8eae8` passed exact-head source build/tests/coverage, non-publishing package verification, archive audit, clean-consumer build, and Pages artifact validation in [push run #879](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47955355233) and [PR run #880](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47955364679). Both uploaded a 7,716-byte `github-pages` artifact and 197,501-byte review-only `headlessai-verified-nupkg`; deployment was skipped. The Pages artifact from #879 was downloaded and inspected.
+- [ ] Re-run exact-head verification after the subsequent `AuthorizedBranch` short-local-name hardening and alias regression tests; the prior green runs do not verify the current branch head.
+- [ ] Resolve the independent [Sith Policy failure #314](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47955354887): four branches remain; only `master` and `development` are canonical. Surplus branch cleanup remains owner-controlled.
 - [x] Pages deployment is explicitly approval-gated: validated push/PR candidates can upload a reviewable Pages artifact, while deployment requires manual `workflow_dispatch` on `development` with `deploy_pages=true`. No deployment is included in this candidate.
 
 - [x] Historical PR head `8d57d2a0f3abeec3357ac603f72ba81a31207d88` passed Development Build, Test, and Coverage: [run #43161560404](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/43161560404). This is historical evidence, not validation of the current reconciled head.
