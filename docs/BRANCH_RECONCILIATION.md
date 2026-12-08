@@ -35,7 +35,7 @@ The branch SHAs and ahead/behind counts below were observed immediately before t
 - **PASS** exact-head [Development Build, Test, and Coverage run #837](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47951765935) on `1d5e3944017464ca04e63c499d2c98dfbd94495f`, including non-publishing package archive audit, clean-consumer verification, and review artifact upload.
 - **FAIL / owner action required** [Sith Policy run](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47951764019): four branches remain; no branch was deleted.
 - **PASS** in the same exact-head run: published-dependency restore/build/test, package archive and manifest audit, clean-consumer restore/build, and review artifact upload. The artifact is named `headlessai-verified-nupkg`; it was not published.
-- Pages package/deploy jobs were **skipped as expected** on this feature-branch push. They are restricted to a validated push to `development`; no Pages deployment is claimed here.
+- The Pages artifact is now built for validated push/PR candidates, including feature branches, for review without publishing. The deploy job is restricted to a manual `workflow_dispatch` on `development` with `deploy_pages=true`; no Pages deployment is claimed here.
 - **BLOCKED** Sith Policy: 4 branches remain, while the permanent policy requires exactly `master` and `development`. The two extra branches are the open draft PR #13 and PR #16 branches; their retention/deletion remains owner-controlled.
 - The PR remains draft. No PR merge, NuGet publication, release, deployment, master modification, or branch deletion was performed.
 
