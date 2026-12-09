@@ -74,13 +74,7 @@ public sealed record HeadlessAiAgentTurnEnvelope
         var repositorySeparator = Repository.IndexOf('/');
         if (repositorySeparator <= 0 || repositorySeparator != Repository.LastIndexOf('/') || repositorySeparator == Repository.Length - 1)
             throw new ArgumentException("Repository must use exactly owner/name form.", nameof(Repository));
-        Require(AuthorizedBranch, nameof(AuthorizedBranch), 256);
-        if (AuthorizedBranch.StartsWith("refs/", StringComparison.OrdinalIgnoreCase) ||
-            AuthorizedBranch.StartsWith("origin/", StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("AuthorizedBranch must be a short local branch name, not a Git ref or remote-tracking name.", nameof(AuthorizedBranch));
-        if (string.Equals(AuthorizedBranch, "master", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(AuthorizedBranch, "development", StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("Agent turns must target an isolated feature branch, never master or development.", nameof(AuthorizedBranch));
+        ValidateAuthorizedBranch(AuthorizedBranch, nameof(AuthorizedBranch));
         ValidateSha(BaseCommitSha, nameof(BaseCommitSha));
         if (CandidateCommitSha is not null) ValidateSha(CandidateCommitSha, nameof(CandidateCommitSha));
         if (PriorCandidateCommitSha is not null) ValidateSha(PriorCandidateCommitSha, nameof(PriorCandidateCommitSha));
@@ -138,6 +132,17 @@ public sealed record HeadlessAiAgentTurnEnvelope
             string.IsNullOrWhiteSpace(runId) || runId.Length > 128 || attempt is null or < 1 ||
             !Regex.IsMatch(candidateSha ?? string.Empty, "^[0-9a-fA-F]{40}$", RegexOptions.CultureInvariant))
             throw new ArgumentException("Accepted report lineage must be complete, bounded, and bind identity to its SHA-256 digest.");
+    }
+
+    internal static void ValidateAuthorizedBranch(string branch, string name)
+    {
+        Require(branch, name, 256);
+        if (branch.StartsWith("refs/", StringComparison.OrdinalIgnoreCase) ||
+            branch.StartsWith("origin/", StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("AuthorizedBranch must be a short local branch name, not a Git ref or remote-tracking name.", name);
+        if (string.Equals(branch, "master", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(branch, "development", StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("Agent turns must target an isolated feature branch, never master or development.", name);
     }
 
     private static void Require(string value, string name, int max)
@@ -562,11 +567,9 @@ public sealed record HeadlessAiAgentTurnResult
         var resultRepositorySeparator = Repository?.IndexOf('/') ?? -1;
         if (string.IsNullOrWhiteSpace(Repository) || Repository.Length > 256 || resultRepositorySeparator <= 0 ||
             resultRepositorySeparator != Repository.LastIndexOf('/') || resultRepositorySeparator == Repository.Length - 1 ||
-            string.IsNullOrWhiteSpace(AuthorizedBranch) || AuthorizedBranch.Length > 256 ||
-            string.Equals(AuthorizedBranch, "master", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(AuthorizedBranch, "development", StringComparison.OrdinalIgnoreCase) ||
             !Regex.IsMatch(BaseCommitSha ?? string.Empty, "^[0-9a-fA-F]{40}$", RegexOptions.CultureInvariant))
-            throw new ArgumentException("Result repository, isolated branch, and base commit provenance are required and bounded.");
+            throw new ArgumentException("Result repository and base commit provenance are required and bounded.");
+        HeadlessAiAgentTurnEnvelope.ValidateAuthorizedBranch(AuthorizedBranch, nameof(AuthorizedBranch));
         if (CandidateCommitSha is not null && !Regex.IsMatch(CandidateCommitSha, "^[0-9a-fA-F]{40}$", RegexOptions.CultureInvariant))
             throw new ArgumentException("Candidate commit SHA must be a full SHA.", nameof(CandidateCommitSha));
         if ((PriorTurnId is null) != (PriorCandidateCommitSha is null))
