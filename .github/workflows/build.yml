@@ -317,21 +317,57 @@ jobs:
     needs: [verify, verify-package]
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout the fully validated commit
+      - name: Checkout the exact validated candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Verify static portal entry point
+        with:
+          ref: ${{ github.event.inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+      - name: Stamp exact candidate evidence into the review artifact
+        env:
+          CANDIDATE_SHA: ${{ github.event.inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
           test -s docs/site/index.html
-          grep -q 'The Singularity Workshop' docs/site/index.html
+          mkdir -p _site
+          cp -a docs/site/. _site/
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          path = Path("_site/index.html")
+          source = path.read_text(encoding="utf-8")
+          replacements = {
+              "__HEADLESSAI_CANDIDATE_SHA__": os.environ["CANDIDATE_SHA"],
+              "__HEADLESSAI_RUN_ID__": os.environ["RUN_ID"],
+              "__HEADLESSAI_RUN_NUMBER__": os.environ["RUN_NUMBER"],
+          }
+          for marker, value in replacements.items():
+              if source.count(marker) != 2:
+                  raise SystemExit(f"Expected exactly two evidence markers for {marker}; found {source.count(marker)}")
+              source = source.replace(marker, value)
+          if any(marker in source for marker in replacements):
+              raise SystemExit("An unstamped evidence marker remains in the Pages artifact.")
+          if os.environ["CANDIDATE_SHA"] not in source:
+              raise SystemExit("The artifact does not display its exact validated source SHA.")
+          path.write_text(source, encoding="utf-8")
+          print(f"Stamped Signal Laboratory artifact to {os.environ['CANDIDATE_SHA']} / run #{os.environ['RUN_NUMBER']}.")
+          PY
+          test -s _site/index.html
+          grep -q 'The Singularity Workshop' _site/index.html
       - name: Validate Signal Laboratory experience contract
+        env:
+          CANDIDATE_SHA: ${{ github.event.inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
           from html.parser import HTMLParser
+          import os
           from pathlib import Path
 
-          source = Path("docs/site/index.html").read_text(encoding="utf-8")
+          source = Path("_site/index.html").read_text(encoding="utf-8")
 
           class Contract(HTMLParser):
               def __init__(self):
@@ -359,12 +395,19 @@ jobs:
           for claim in ("Signal Laboratory", "deterministic fixture", "No request leaves this page", "NOT DEPLOYED", "The response is data", "Skip / Explore now", "Replay opening"):
               if claim.lower() not in source.lower():
                   raise SystemExit(f"Pages experience is missing required truth/identity marker: {claim}")
-          print("PASS: Signal Laboratory identity, evidence, trust boundary, three adapter fixtures, and five-beat cinematic contract.")
+          expected_sha = os.environ["CANDIDATE_SHA"]
+          expected_run_id = os.environ["RUN_ID"]
+          expected_run_number = os.environ["RUN_NUMBER"]
+          if source.count(expected_sha) != 2 or source.count(f"actions/runs/{expected_run_id}") != 2:
+              raise SystemExit("Visible Pages evidence does not match this exact candidate/workflow run.")
+          if source.count(f"RUN #{expected_run_number}") != 1 or source.count(f"Run #{expected_run_number} · passed") != 1:
+              raise SystemExit("Visible Pages run number does not match this workflow run.")
+          print("PASS: Signal Laboratory identity, exact-candidate evidence, trust boundary, three adapter fixtures, and five-beat cinematic contract.")
           PY
           python3 - <<'PY' > /tmp/headlessai-site.js
           import re
           from pathlib import Path
-          source = Path("docs/site/index.html").read_text(encoding="utf-8")
+          source = Path("_site/index.html").read_text(encoding="utf-8")
           scripts = re.findall(r"<script>(.*?)</script>", source, flags=re.DOTALL | re.IGNORECASE)
           if len(scripts) != 1:
               raise SystemExit(f"Expected one inline instrument script, found {len(scripts)}")
@@ -374,7 +417,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          path: docs/site
+          path: _site
 
   pages-deploy:
     # Publishing is owner-triggered only; ordinary pushes and PRs never deploy.
