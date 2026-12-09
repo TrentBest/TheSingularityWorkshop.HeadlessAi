@@ -275,8 +275,10 @@ public sealed record HeadlessAiAgentTurnLimits
     public int MaxContextReferences { get; init; } = 128;
     /// <summary>Maximum length of each context reference.</summary>
     public int MaxReferenceCharacters { get; init; } = 2_048;
-    /// <summary>Maximum serialized envelope length before transport.</summary>
+    /// <summary>Maximum serialized envelope length in UTF-16 characters before transport.</summary>
     public int MaxSerializedEnvelopeCharacters { get; init; } = 1_500_000;
+    /// <summary>Maximum serialized envelope length in UTF-8 bytes; cannot exceed the binary request-frame limit.</summary>
+    public int MaxSerializedEnvelopeBytes { get; init; } = HeadlessAiAgentTurnBinaryCodec.MaxRequestPayloadBytes;
     /// <summary>Maximum allowed envelope lifetime from validation time.</summary>
     public TimeSpan MaxLifetime { get; init; } = TimeSpan.FromHours(2);
     /// <summary>Per-provider invocation timeout.</summary>
@@ -289,7 +291,8 @@ public sealed record HeadlessAiAgentTurnLimits
     internal void Validate()
     {
         if (MaxInstructionCharacters <= 0 || MaxPromptCharacters <= 0 || MaxEvidenceItems < 0 ||
-            MaxContextReferences < 0 || MaxReferenceCharacters <= 0 || MaxSerializedEnvelopeCharacters <= 0 || MaxLifetime <= TimeSpan.Zero ||
+            MaxContextReferences < 0 || MaxReferenceCharacters <= 0 || MaxSerializedEnvelopeCharacters <= 0 ||
+            MaxSerializedEnvelopeBytes <= 0 || MaxSerializedEnvelopeBytes > HeadlessAiAgentTurnBinaryCodec.MaxRequestPayloadBytes || MaxLifetime <= TimeSpan.Zero ||
             Timeout <= TimeSpan.Zero || Timeout > TimeSpan.FromMilliseconds(uint.MaxValue - 1d) ||
             MaxProviderAttempts < 1 || MaxConcurrentProviders < 1)
             throw new ArgumentOutOfRangeException(nameof(HeadlessAiAgentTurnLimits), "Turn limits must be positive (counts may be zero where documented).");
