@@ -40,7 +40,7 @@ See the [Security Model](security.md), [Architecture Boundaries](architecture-bo
 
 ## Evidence display
 
-The current verified candidate is source commit `e807191e04f7667398d1c003a92f37f9656e8220`. Exact-head push [run #923](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48009830623) and PR [run #924](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48009834332) both passed. Run #923 includes source build, tests/coverage, non-publishing package verification against the published dependency allowlist, package archive audit, clean-consumer build, and Pages artifact validation. Run #924 independently passed the PR validation path. The preceding implementation checkpoint `b0c14521778aaa4d966d652c40023492b8bde6bc` also passed #917/#918.
+The latest verified candidate is source commit `4ce1b2c3a3336e6e0a085cd644c852369ac30397`. Exact-head push [run #933](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48201738895) passed source build, tests/coverage, non-publishing package verification against the published FSM_Serialization 1.0.0 dependency, package archive audit, clean-consumer build, and Pages artifact validation. The Pages artifact is review-only and its deploy job was skipped; the package artifact was uploaded for review and was not published. The visible proof strip is now stamped at artifact-build time with the exact candidate SHA, workflow run number, and run URL, and the validator rejects mismatches.
 
 The uploaded package and Pages outputs are review artifacts only. The Pages deploy job was skipped, so this is not a public deployment claim. The artifact's visitor-facing disclosures continue to state that the browser makes no live provider calls and does not execute the .NET assembly.
 
@@ -56,7 +56,7 @@ The independent Sith Policy check [run #337](https://github.com/TrentBest/TheSin
 
 ## Build and deployment governance
 
-The development workflow validates the page's required identity, evidence, trust-boundary markers, three adapter fixtures, and inline JavaScript syntax. It can assemble a reviewable Pages artifact for validated push/PR candidates.
+The development workflow checks out the exact validated candidate, stamps the visible proof strip with that candidate SHA and workflow run identity, then validates the page's required identity, evidence, trust-boundary markers, three adapter fixtures, and inline JavaScript syntax. It assembles a reviewable Pages artifact for validated push/PR candidates; stale or unstamped proof markers fail validation.
 
 **Deployment is manual only.** The reusable Pages deployment job runs only for a `workflow_dispatch` against `development` with the explicit boolean input `deploy_pages=true`. When deployment is requested, the workflow also requires `candidate_sha` to equal the exact `github.sha` selected for that dispatch, so the verified candidate and Pages artifact cannot silently refer to different commits. Ordinary pushes and pull requests do not deploy.
 
