@@ -15,12 +15,15 @@ HeadlessAi gives a .NET application a direct HTTP path to an AI-capable endpoint
 |---|---|
 | Understand the problem and the boundary | [README](README.md) · [What is HeadlessAi?](docs/WHAT_IS_HEADLESSAI.md) |
 | Make a request with the current public API | [Usage guide](docs/usage.md) |
+| Create, resume, compare, and persist initial agent turns | [Agent turns and resumability](docs/agent-turns-and-resumability.md) |
+| Review the exact next package candidate and its release gates | [Next Release Candidate](docs/RELEASE_CANDIDATE.md) |
 | Choose a supported endpoint protocol | [Provider adapters](docs/provider-adapters.md) |
 | Understand response extraction and failures | [Provider failure contract](docs/provider-failure-contract.md) |
 | Handle credentials, endpoint trust, and untrusted output | [Security model](docs/security.md) |
 | Understand what the host owns | [Architecture boundaries](docs/architecture-boundaries.md) |
 | See concrete examples across the Workshop | [Ecosystem integration](docs/ecosystem-integration.md) · [CiAi integration boundary](docs/ci-ai-integration.md) |
 | Explore the system visually | [Gallery](docs/GALLERY.md) |
+| Review the diegetic Pages instrument and its evidence limits | [Signal Laboratory Pages Experience](docs/PAGES_EXPERIENCE.md) · [Open the static instrument](docs/site/index.html) |
 | Understand measured performance and its limits | [Performance](docs/performance.md) · [Benchmark methodology](docs/benchmark-methodology.md) |
 | Learn the reasoning behind the API boundary | [Theory](docs/THEORY.md) · [Problem domain](docs/problem-domain.md) |
 

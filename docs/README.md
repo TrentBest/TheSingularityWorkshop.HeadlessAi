@@ -38,7 +38,7 @@ The canonical reader map is the repository-root [Documentation Index](../DOCUMEN
 
 ## Visual architecture
 
-Browse the [Gallery](GALLERY.md) for the visual tour and explicit distinctions between explanatory artwork and executable evidence.
+Browse the [Gallery](GALLERY.md) for the visual tour and explicit distinctions between explanatory artwork and executable evidence. The repository's [Signal Laboratory Pages Experience](PAGES_EXPERIENCE.md) explains the browser instrument, its deterministic protocol fixtures, evidence provenance, and manual deployment gate.
 
 ![HeadlessAi architecture and trust boundaries](assets/headless-ai-architecture.svg)
 

@@ -1,14 +1,23 @@
-name: Build, Test, Coverage, and Pack
+name: Development Build, Test, and Coverage
 
 on:
   push:
-    branches: [master, development]
+    branches: [master, development, "feature/**"]
   pull_request:
     branches: [master, development]
   workflow_dispatch:
     inputs:
-      publish:
-        description: 'Publish the verified package to NuGet.org'
+      candidate_sha:
+        description: Exact 40-character HeadlessAi candidate commit SHA (defaults to the triggering commit)
+        required: false
+        type: string
+      fsm_serialization_version:
+        description: "Exact published FSM_Serialization version (currently allowlisted: 1.0.0)"
+        required: true
+        default: '1.0.0'
+        type: string
+      deploy_pages:
+        description: Explicitly authorize GitHub Pages deployment for this development commit
         required: true
         default: false
         type: boolean
@@ -21,16 +30,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          path: HeadlessAi
+      - name: Checkout FSM_Serialization development source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.FSM_Serialization
+          ref: development
+          path: dependencies/FSM_Serialization
+      - name: Set up .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         with:
           dotnet-version: 10.0.x
       - name: Restore
+        working-directory: HeadlessAi
         run: dotnet restore TheSingularityWorkshop.HeadlessAi.slnx
       - name: Build
+        working-directory: HeadlessAi
         run: dotnet build TheSingularityWorkshop.HeadlessAi.slnx --configuration Release --no-restore
       - name: Test with coverage
+        working-directory: HeadlessAi
         run: dotnet test TheSingularityWorkshop.HeadlessAi.slnx --configuration Release --no-build --collect:"XPlat Code Coverage;Format=cobertura" --results-directory ./TestResults
       - name: Prepare coverage report
+        working-directory: HeadlessAi
         shell: bash
         run: |
           set -euo pipefail
@@ -47,157 +69,359 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: TrentBest/TheSingularityWorkshop.HeadlessAi
-          files: ./TestResults/coverage.cobertura.xml
+          files: HeadlessAi/TestResults/coverage.cobertura.xml
           fail_ci_if_error: true
-      - name: Pack
-        run: dotnet pack src/TheSingularityWorkshop.HeadlessAi/TheSingularityWorkshop.HeadlessAi.csproj --configuration Release --no-build --output ./artifacts
-      - name: Audit packed NuGet artifact
-        shell: bash
+
+  verify-package:
+    name: Non-publishing exact-candidate package verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate immutable candidate identity
+        env:
+          CANDIDATE_SHA: ${{ github.event.inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+          DEPLOY_PAGES: ${{ inputs.deploy_pages || false }}
+          DISPATCH_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$CANDIDATE_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo "candidate_sha must be an exact 40-character Git commit SHA."
+            exit 1
+          fi
+          if [[ "$DEPLOY_PAGES" == "true" && "$CANDIDATE_SHA" != "$DISPATCH_SHA" ]]; then
+            echo "A Pages deployment must verify and package the exact development commit selected for this workflow dispatch."
+            echo "candidate_sha must equal github.sha when deploy_pages=true."
+            exit 1
+          fi
+
+      - name: Check out exact HeadlessAi candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.HeadlessAi
+          ref: ${{ github.event.inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+          path: HeadlessAi
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Validate the published dependency allowlist
+        env:
+          FSM_SERIALIZATION_VERSION: ${{ github.event.inputs.fsm_serialization_version || '1.0.0' }}
+        run: |
+          set -euo pipefail
+          if [[ "$FSM_SERIALIZATION_VERSION" != "1.0.0" ]]; then
+            echo "FSM_Serialization version '$FSM_SERIALIZATION_VERSION' is not on the approved release allowlist."
+            echo "Review and update this workflow's allowlist only after the exact dependency release is approved and published."
+            exit 1
+          fi
+          package_url="https://api.nuget.org/v3-flatcontainer/thesingularityworkshop.fsm_serialization/$FSM_SERIALIZATION_VERSION/thesingularityworkshop.fsm_serialization.$FSM_SERIALIZATION_VERSION.nupkg"
+          curl --fail --silent --show-error --location "$package_url" --output /tmp/fsm-serialization.nupkg
+          test -s /tmp/fsm-serialization.nupkg
+          echo "Approved published dependency exists: TheSingularityWorkshop.FSM_Serialization $FSM_SERIALIZATION_VERSION"
+
+      - name: Restore against published dependencies
+        working-directory: HeadlessAi
+        env:
+          FSM_SERIALIZATION_VERSION: ${{ github.event.inputs.fsm_serialization_version || '1.0.0' }}
+        run: |
+          dotnet restore TheSingularityWorkshop.HeadlessAi.slnx \
+            -p:UsePublishedDependencies=true \
+            -p:FsmSerializationPackageVersion="$FSM_SERIALIZATION_VERSION"
+
+      - name: Build candidate
+        working-directory: HeadlessAi
+        env:
+          FSM_SERIALIZATION_VERSION: ${{ github.event.inputs.fsm_serialization_version || '1.0.0' }}
+        run: |
+          dotnet build TheSingularityWorkshop.HeadlessAi.slnx \
+            --configuration Release --no-restore \
+            -p:UsePublishedDependencies=true \
+            -p:FsmSerializationPackageVersion="$FSM_SERIALIZATION_VERSION"
+
+      - name: Run tests against published dependencies
+        working-directory: HeadlessAi
+        env:
+          FSM_SERIALIZATION_VERSION: ${{ github.event.inputs.fsm_serialization_version || '1.0.0' }}
+        run: |
+          dotnet test tests/TheSingularityWorkshop.HeadlessAi.Tests/TheSingularityWorkshop.HeadlessAi.Tests.csproj \
+            --configuration Release --no-build \
+            -p:UsePublishedDependencies=true \
+            -p:FsmSerializationPackageVersion="$FSM_SERIALIZATION_VERSION"
+
+      - name: Pack exactly one candidate package
+        working-directory: HeadlessAi
+        env:
+          FSM_SERIALIZATION_VERSION: ${{ github.event.inputs.fsm_serialization_version || '1.0.0' }}
+        run: |
+          dotnet pack src/TheSingularityWorkshop.HeadlessAi/TheSingularityWorkshop.HeadlessAi.csproj \
+            --configuration Release --no-build --no-restore --output ./artifacts \
+            -p:UsePublishedDependencies=true \
+            -p:FsmSerializationPackageVersion="$FSM_SERIALIZATION_VERSION"
+          count="$(find ./artifacts -maxdepth 1 -type f -name '*.nupkg' ! -name '*.symbols.nupkg' | wc -l)"
+          if [[ "$count" -ne 1 ]]; then
+            echo "Expected exactly one .nupkg; found $count."
+            exit 1
+          fi
+
+      - name: Audit package archive, manifest, dependency allowlist, and README
+        working-directory: HeadlessAi
+        env:
+          FSM_SERIALIZATION_VERSION: ${{ github.event.inputs.fsm_serialization_version || '1.0.0' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import glob, re, zipfile
+          import glob, os, re, zipfile
           from xml.etree import ElementTree as ET
-          packages = glob.glob('artifacts/*.nupkg')
-          if len(packages) != 1:
-              raise SystemExit(f'Expected exactly one .nupkg, found {len(packages)}: {packages}')
-          package = packages[0]
-          with zipfile.ZipFile(package) as z:
-              names = z.namelist()
-              readme_names = [n for n in names if n.lower() == 'readme.md']
-              nuspec_names = [n for n in names if n.endswith('.nuspec')]
-              dlls = [n for n in names if n.startswith('lib/net10.0/') and n.endswith('.dll')]
-              xml_docs = [n for n in names if n.startswith('lib/net10.0/') and n.endswith('.xml')]
-              docs = [n for n in names if n.startswith('docs/') and n.endswith('.md')]
-              svg_docs = [n for n in names if n.startswith('docs/') and n.endswith('.svg')]
-              assert readme_names, 'Package is missing README.md'
-              assert nuspec_names, 'Package is missing its .nuspec manifest'
-              assert dlls, 'Package is missing the net10.0 assembly'
-              assert xml_docs, 'Package is missing XML API documentation'
-              assert docs, 'Package is missing Markdown documentation under docs/'
-              assert 'docs/GALLERY.md' in names, 'Package is missing docs/GALLERY.md'
-              assert svg_docs, 'Package is missing documentation SVG assets'
-              readme = z.read(readme_names[0]).decode('utf-8')
-              assert 'raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.HeadlessAi/development/docs/assets/headless-ai-architecture.svg' in readme, 'README architecture visual must use a package-safe absolute URL'
-              relative = re.findall(r'\]\((?!https?://|mailto:|#)([^)\s]+)\)', readme)
-              assert not relative, f'NuGet README contains relative links that will not resolve on nuget.org: {relative}'
-              root = ET.fromstring(z.read(nuspec_names[0]))
-              metadata = root.find('.//{*}metadata')
-              assert metadata is not None, 'Package metadata is missing'
-              def value(tag):
-                  node = metadata.find('{*}' + tag)
-                  return node.text.strip() if node is not None and node.text else ''
-              assert value('id') == 'TheSingularityWorkshop.HeadlessAi', f"Unexpected package id: {value('id')}"
-              assert value('version') == '0.1.0-alpha.1', f"Unexpected package version: {value('version')}"
-              assert value('license') or value('licenseUrl'), 'License metadata is missing'
-              assert value('readme') == 'README.md', f"Unexpected package README metadata: {value('readme')}"
-              dependency_nodes = root.findall('.//{*}dependency')
-              assert not dependency_nodes, f'HeadlessAi core must remain dependency-free; found package dependencies: {[node.attrib for node in dependency_nodes]}'
-              print(f'PASS: {package} contains assembly, XML docs, README, license metadata, expected id/version, absolute visual URL, and no relative README links.')
-          PY
-      - name: Compile quickstart against packed NuGet artifact
-        shell: bash
-        run: |
-          set -euo pipefail
-          package="$(find ./artifacts -maxdepth 1 -type f -name '*.nupkg' -print -quit)"
-          package_version="$(python3 - "$package" <<'PY'
-          import sys, zipfile
-          from xml.etree import ElementTree as ET
-          with zipfile.ZipFile(sys.argv[1]) as package:
-              nuspec = next(name for name in package.namelist() if name.endswith('.nuspec'))
-              root = ET.fromstring(package.read(nuspec))
-              metadata = root.find('.//{*}metadata')
-              version = metadata.find('{*}version') if metadata is not None else None
-              if version is None or not version.text:
-                  raise SystemExit('Package version is missing.')
-              print(version.text.strip())
-          PY
-          )"
-          sample="samples/TheSingularityWorkshop.HeadlessAi.Quickstart/TheSingularityWorkshop.HeadlessAi.Quickstart.csproj"
-          dotnet restore "$sample" --source "$PWD/artifacts" -p:UsePackedHeadlessAi=true -p:HeadlessAiPackageVersion="$package_version"
-          dotnet build "$sample" --configuration Release --no-restore -p:UsePackedHeadlessAi=true -p:HeadlessAiPackageVersion="$package_version"
 
-      - name: Verify package in a clean consumer project
-        shell: bash
+          packages = glob.glob("artifacts/*.nupkg")
+          if len(packages) != 1:
+              raise SystemExit(f"Expected exactly one package, found: {packages}")
+          package = packages[0]
+          project = ET.parse("src/TheSingularityWorkshop.HeadlessAi/TheSingularityWorkshop.HeadlessAi.csproj").getroot()
+          properties = project.find("PropertyGroup")
+          if properties is None:
+              raise SystemExit("Package project properties are missing.")
+          expected_id = properties.findtext("PackageId")
+          expected_version = properties.findtext("Version")
+          if not expected_id or not expected_version:
+              raise SystemExit("PackageId or Version is missing from the project.")
+          expected_dependency = "TheSingularityWorkshop.FSM_Serialization"
+          expected_dependency_version = os.environ["FSM_SERIALIZATION_VERSION"]
+
+          with zipfile.ZipFile(package) as archive:
+              names = archive.namelist()
+              nuspecs = [n for n in names if n.lower().endswith(".nuspec")]
+              if len(nuspecs) != 1:
+                  raise SystemExit(f"Expected one nuspec, found {nuspecs}")
+              root = ET.fromstring(archive.read(nuspecs[0]))
+              metadata = root.find(".//{*}metadata")
+              if metadata is None:
+                  raise SystemExit("Nuspec metadata is missing.")
+
+              def value(tag):
+                  node = metadata.find("{*}" + tag)
+                  return node.text.strip() if node is not None and node.text else ""
+
+              if value("id") != expected_id:
+                  raise SystemExit(f"Unexpected package id: {value('id')}")
+              if value("version") != expected_version:
+                  raise SystemExit(f"Unexpected package version: {value('version')}")
+              if not value("license") and not value("licenseUrl"):
+                  raise SystemExit("MIT license metadata is missing.")
+              if value("readme") != "README.md":
+                  raise SystemExit(f"Unexpected package README metadata: {value('readme')}")
+
+              dependency_nodes = root.findall(".//{*}dependency")
+              if len(dependency_nodes) != 1:
+                  raise SystemExit(f"Expected exactly one approved dependency, found {[n.attrib for n in dependency_nodes]}")
+              dependency = dependency_nodes[0]
+              if dependency.attrib.get("id") != expected_dependency:
+                  raise SystemExit(f"Dependency is not allowlisted: {dependency.attrib}")
+              if dependency.attrib.get("version") not in {f"[{expected_dependency_version}]", f"[{expected_dependency_version}, {expected_dependency_version}]"}:
+                  raise SystemExit(f"Dependency is not pinned to the exact approved version: {dependency.attrib}")
+
+              required = [
+                  "README.md", "LICENSE",
+                  "docs/GALLERY.md",
+              ]
+              for path in required:
+                  if path not in names:
+                      raise SystemExit(f"Package is missing {path}")
+              if "lib/net10.0/TheSingularityWorkshop.HeadlessAi.dll" not in names:
+                  raise SystemExit("Package is missing the expected HeadlessAi net10.0 assembly.")
+              if "lib/net10.0/TheSingularityWorkshop.HeadlessAi.xml" not in names:
+                  raise SystemExit("Package is missing the expected HeadlessAi XML API documentation.")
+              if not any(n.startswith("docs/") and n.endswith(".md") for n in names):
+                  raise SystemExit("Package is missing Markdown documentation.")
+              if not any(n.startswith("docs/") and n.endswith(".svg") for n in names):
+                  raise SystemExit("Package is missing SVG documentation assets.")
+
+              readme = archive.read("README.md").decode("utf-8")
+              required_visual = "https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.HeadlessAi/development/docs/assets/headless-ai-architecture.svg"
+              if required_visual not in readme:
+                  raise SystemExit("README architecture visual must use the package-safe absolute URL.")
+
+              markdown_targets = re.findall(r"!?\[[^\]]*\]\(([^)\s]+)", readme)
+              html_targets = re.findall(r"""(?:src|href)\s*=\s*["']([^"']+)["']""", readme, flags=re.I)
+              for target in markdown_targets + html_targets:
+                  if target.startswith(("https://", "http://", "mailto:", "#", "data:")):
+                      continue
+                  raise SystemExit(f"README contains unresolved relative target: {target}")
+
+              print(f"PASS: {package} has the expected identity/version, exact allowlisted dependency, assembly, XML docs, README, MIT license, Markdown/SVG docs, and package-safe README links.")
+          PY
+
+      - name: Verify the packed package in a clean consumer
+        working-directory: HeadlessAi
         run: |
           set -euo pipefail
-          package="$(find ./artifacts -maxdepth 1 -type f -name '*.nupkg' -print -quit)"
+          package="$(find ./artifacts -maxdepth 1 -type f -name '*.nupkg' ! -name '*.symbols.nupkg' -print -quit)"
           mapfile -t package_metadata < <(python3 - "$package" <<'PY'
           import sys, zipfile
           from xml.etree import ElementTree as ET
-          with zipfile.ZipFile(sys.argv[1]) as package:
-              nuspec = next(name for name in package.namelist() if name.endswith('.nuspec'))
-              root = ET.fromstring(package.read(nuspec))
-              metadata = root.find('.//{*}metadata')
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              nuspec = next(name for name in archive.namelist() if name.lower().endswith(".nuspec"))
+              root = ET.fromstring(archive.read(nuspec))
+              metadata = root.find(".//{*}metadata")
               if metadata is None:
-                  raise SystemExit('Package metadata is missing.')
-              for field in ('id', 'version'):
-                  node = metadata.find('{*}' + field)
+                  raise SystemExit("Package metadata is missing.")
+              for field in ("id", "version"):
+                  node = metadata.find("{*}" + field)
                   if node is None or not node.text:
-                      raise SystemExit(f'Package {field} is missing.')
+                      raise SystemExit(f"Package {field} is missing.")
                   print(node.text.strip())
           PY
           )
           package_id="${package_metadata[0]:-}"
           package_version="${package_metadata[1]:-}"
           if [[ -z "$package_id" || -z "$package_version" ]]; then
-            echo "Could not read package ID/version from the generated NuGet package."
+            echo "Could not read package identity from the candidate archive."
             exit 1
           fi
+
           consumer_dir="$(mktemp -d)"
           trap 'rm -rf "$consumer_dir"' EXIT
+          cat > "$consumer_dir/NuGet.Config" <<EOF
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="candidate" value="$PWD/artifacts" />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            </packageSources>
+          </configuration>
+          EOF
           dotnet new console --framework net10.0 --output "$consumer_dir" --no-restore
-          dotnet add "$consumer_dir" package "$package_id" --version "$package_version" --source "$PWD/artifacts"
-          dotnet build "$consumer_dir" --configuration Release
+          (
+            cd "$consumer_dir"
+            dotnet add package "$package_id" --version "$package_version"
+            dotnet build --configuration Release
+          )
 
-      - name: Upload package artifact
+      - name: Upload verified package for review (no publication)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: headlessai-package
-          path: artifacts/*.nupkg
+          name: headlessai-verified-nupkg
+          path: HeadlessAi/artifacts/*.nupkg
+          if-no-files-found: error
+          retention-days: 30
 
+# Manual dispatch and CiAi workflow_call both verify an exact immutable candidate SHA.
+# Pages artifacts are reviewable on validated candidates. Deployment requires a manual
+# workflow_dispatch on development with deploy_pages=true. No automatic Pages deployment.
+# Deliberately no NuGet push, release creation, merge, or canonical-branch write permission.
 
-  publish_nuget:
-    needs: verify
-    runs-on: ubuntu-latest
-    # Publication remains deliberately disabled until Trent explicitly authorizes a release.
-    if: ${{ false }}
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - name: Download NuGet package
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: headlessai-package
-          path: ./artifacts
-      - name: Authenticate with NuGet Trusted Publishing
-        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
-        id: login
-        with:
-          user: TheSingularityWorkshop
-      - name: Publish package to NuGet.org
-        run: dotnet nuget push "./artifacts/*.nupkg" --source "https://api.nuget.org/v3/index.json" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --skip-duplicate
 
   pages-package:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/development' }}
-    needs: verify
+    # Build a reviewable Pages artifact for every validated push/PR candidate; this does not deploy.
+    needs: [verify, verify-package]
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout the fully validated commit
-        uses: actions/checkout@v7
-      - name: Verify static portal entry point
+      - name: Checkout the exact validated candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+      - name: Stamp exact candidate evidence into the review artifact
+        env:
+          CANDIDATE_SHA: ${{ github.event.inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
           test -s docs/site/index.html
-          grep -q 'The Singularity Workshop' docs/site/index.html
+          mkdir -p _site
+          cp -a docs/site/. _site/
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          path = Path("_site/index.html")
+          source = path.read_text(encoding="utf-8")
+          replacements = {
+              "__HEADLESSAI_CANDIDATE_SHA__": os.environ["CANDIDATE_SHA"],
+              "__HEADLESSAI_RUN_ID__": os.environ["RUN_ID"],
+              "__HEADLESSAI_RUN_NUMBER__": os.environ["RUN_NUMBER"],
+          }
+          for marker, value in replacements.items():
+              if source.count(marker) != 2:
+                  raise SystemExit(f"Expected exactly two evidence markers for {marker}; found {source.count(marker)}")
+              source = source.replace(marker, value)
+          if any(marker in source for marker in replacements):
+              raise SystemExit("An unstamped evidence marker remains in the Pages artifact.")
+          if os.environ["CANDIDATE_SHA"] not in source:
+              raise SystemExit("The artifact does not display its exact validated source SHA.")
+          path.write_text(source, encoding="utf-8")
+          print(f"Stamped Signal Laboratory artifact to {os.environ['CANDIDATE_SHA']} / run #{os.environ['RUN_NUMBER']}.")
+          PY
+          test -s _site/index.html
+          grep -q 'The Singularity Workshop' _site/index.html
+      - name: Validate Signal Laboratory experience contract
+        env:
+          CANDIDATE_SHA: ${{ github.event.inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          import os
+          from pathlib import Path
+
+          source = Path("_site/index.html").read_text(encoding="utf-8")
+
+          class Contract(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.adapters = set()
+                  self.cinematic_beats = 0
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  if "id" in values:
+                      self.ids.add(values["id"])
+                  if "data-adapter" in values:
+                      self.adapters.add(values["data-adapter"])
+                  if tag == "article" and "cinematic-beat" in values.get("class", "").split():
+                      self.cinematic_beats += 1
+
+          page = Contract()
+          page.feed(source)
+          required_ids = {"top", "proof", "instrument", "boundary", "explore", "request-body", "opening", "opening-counter", "opening-beats", "opening-next", "opening-skip", "opening-replay"}
+          required_adapters = {"openai", "gemini", "anthropic"}
+          missing_ids = sorted(required_ids - page.ids)
+          missing_adapters = sorted(required_adapters - page.adapters)
+          if missing_ids or missing_adapters or page.cinematic_beats != 5:
+              raise SystemExit(f"Missing experience contract elements: ids={missing_ids}, adapters={missing_adapters}, cinematic_beats={page.cinematic_beats}")
+          for claim in ("Signal Laboratory", "deterministic fixture", "No request leaves this page", "NOT DEPLOYED", "The response is data", "Skip / Explore now", "Replay opening"):
+              if claim.lower() not in source.lower():
+                  raise SystemExit(f"Pages experience is missing required truth/identity marker: {claim}")
+          expected_sha = os.environ["CANDIDATE_SHA"]
+          expected_run_id = os.environ["RUN_ID"]
+          expected_run_number = os.environ["RUN_NUMBER"]
+          if source.count(expected_sha) != 2 or source.count(f"actions/runs/{expected_run_id}") != 2:
+              raise SystemExit("Visible Pages evidence does not match this exact candidate/workflow run.")
+          if source.count(f"RUN #{expected_run_number}") != 1 or source.count(f"Run #{expected_run_number} · passed") != 1:
+              raise SystemExit("Visible Pages run number does not match this workflow run.")
+          print("PASS: Signal Laboratory identity, exact-candidate evidence, trust boundary, three adapter fixtures, and five-beat cinematic contract.")
+          PY
+          python3 - <<'PY' > /tmp/headlessai-site.js
+          import re
+          from pathlib import Path
+          source = Path("_site/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", source, flags=re.DOTALL | re.IGNORECASE)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline instrument script, found {len(scripts)}")
+          print(scripts[0])
+          PY
+          node --check /tmp/headlessai-site.js
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          path: docs/site
+          path: _site
 
   pages-deploy:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/development' }}
+    # Publishing is owner-triggered only; ordinary pushes and PRs never deploy.
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy_pages == true }}
     needs: pages-package
     permissions:
       pages: write
