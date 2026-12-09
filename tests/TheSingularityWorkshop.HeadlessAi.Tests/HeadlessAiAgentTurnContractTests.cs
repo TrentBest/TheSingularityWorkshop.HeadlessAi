@@ -669,6 +669,21 @@ public sealed class HeadlessAiAgentTurnContractTests
     }
 
     [Fact]
+    public void Request_ByteLimitIsHostLocalAndDoesNotChangeCanonicalProviderPayload()
+    {
+        var envelope = ValidEnvelope();
+        var defaultLimitRequest = HeadlessAiAgentTurnRequest.Create(envelope, Now);
+        var lowerLimitRequest = HeadlessAiAgentTurnRequest.Create(envelope with
+        {
+            Limits = envelope.Limits with { MaxSerializedEnvelopeBytes = 100_000 }
+        }, Now);
+
+        Assert.Equal(defaultLimitRequest.CanonicalPayload, lowerLimitRequest.CanonicalPayload);
+        Assert.False(lowerLimitRequest.CanonicalPayload.Contains(
+            "maxSerializedEnvelopeBytes", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
     public void Request_AggregateByteLimitIncludesAcceptedCiAiReportPayload()
     {
         const string candidateSha = "abcdefabcdefabcdefabcdefabcdefabcdefabcd";
