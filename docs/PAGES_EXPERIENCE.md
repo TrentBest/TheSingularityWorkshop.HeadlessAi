@@ -55,11 +55,11 @@ See the [Security Model](security.md), [Architecture Boundaries](architecture-bo
 
 ## Evidence display
 
-Verified checkpoint at this document update: source commit `a84a9f0c0a8a8816029a6abeaca36bbec99b44a1` passed exact-head [run #963](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48237121374), including source build, tests/coverage, published-dependency package verification, archive audit, clean-consumer build, and Pages artifact validation. The downloaded artifact was inspected: its visible proof strip matches this SHA, run #963, and the workflow URL. Pages deployment was skipped and the package was not published. This is a dated verification checkpoint, not a live branch-head pointer; consult [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) for the current head and require a matching exact-head run for any later commit.
+Verified checkpoint at this document update: source commit `f3aeb3b9d5e1fdaf9f0b54dab12fea7d3b1f4b1d` passed exact-head [run #968](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48237348909), including source build, tests/coverage, published-dependency package verification, archive audit, clean-consumer build, and Pages artifact validation. The downloaded artifact was inspected: its visible proof strip matches this SHA, run #968, and the workflow URL. Pages deployment was skipped and the package was not published. This is a dated verification checkpoint, not a live branch-head pointer; consult [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) for the current head and require a matching exact-head run for any later commit.
 
 The uploaded package and Pages outputs are review artifacts only. The Pages deploy job was skipped, so this is not a public deployment claim. The artifact's visitor-facing disclosures continue to state that the browser makes no live provider calls and does not execute the .NET assembly.
 
-The latest observed Sith Policy check [run #366](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48237120802) failed because four branches remain; the policy expects only `master` and `development`. The two additional branches are associated with open draft PRs #13 and #16. Branch disposition remains owner-controlled; no branch was deleted.
+Sith Policy currently reports NON-COMPLIANT because four branches remain; the policy expects only `master` and `development`. The two additional branches are associated with open draft PRs #13 and #16. Consult the live workflow history for the latest check. Branch disposition remains owner-controlled; no branch was deleted.
 
 ## Accessibility and presentation
 
