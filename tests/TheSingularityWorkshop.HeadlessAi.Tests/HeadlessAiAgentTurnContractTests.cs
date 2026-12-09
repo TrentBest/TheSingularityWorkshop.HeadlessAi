@@ -628,6 +628,8 @@ public sealed class HeadlessAiAgentTurnContractTests
             new() { MaxContextReferences = -1 },
             new() { MaxReferenceCharacters = 0 },
             new() { MaxSerializedEnvelopeCharacters = 0 },
+            new() { MaxSerializedEnvelopeBytes = 0 },
+            new() { MaxSerializedEnvelopeBytes = 2_000_001 },
             new() { MaxLifetime = TimeSpan.Zero },
             new() { Timeout = TimeSpan.FromTicks(-1) },
             new() { Timeout = TimeSpan.FromDays(50) },
@@ -651,7 +653,23 @@ public sealed class HeadlessAiAgentTurnContractTests
     }
 
     [Fact]
-    public void Request_AggregateCharacterLimitIncludesAcceptedCiAiReportPayload()
+    public void Request_RejectsCanonicalEnvelopeAboveAggregateByteLimitBeforeTransport()
+    {
+        var envelope = ValidEnvelope() with
+        {
+            ContextReferences = [new string('x', 1_500)],
+            Limits = new HeadlessAiAgentTurnLimits
+            {
+                MaxSerializedEnvelopeCharacters = 10_000,
+                MaxSerializedEnvelopeBytes = 1_024
+            }
+        };
+
+        Assert.Throws<ArgumentException>(() => HeadlessAiAgentTurnRequest.Create(envelope, Now));
+    }
+
+    [Fact]
+    public void Request_AggregateByteLimitIncludesAcceptedCiAiReportPayload()
     {
         const string candidateSha = "abcdefabcdefabcdefabcdefabcdefabcdefabcd";
         var report = $$"""{"schema":"ciai.test-results.v1","details":"{{new string('x', 8_192)}}"}""";
@@ -677,7 +695,7 @@ public sealed class HeadlessAiAgentTurnContractTests
         var envelope = ValidEnvelope() with
         {
             CandidateCommitSha = candidateSha,
-            Limits = new HeadlessAiAgentTurnLimits { MaxSerializedEnvelopeCharacters = 4_096 }
+            Limits = new HeadlessAiAgentTurnLimits { MaxSerializedEnvelopeCharacters = 20_000, MaxSerializedEnvelopeBytes = 4_096 }
         };
 
         Assert.Throws<ArgumentException>(() =>
