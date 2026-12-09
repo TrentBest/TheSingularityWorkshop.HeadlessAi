@@ -17,7 +17,7 @@ public static class HeadlessAiAgentTurnBinaryCodec
     private const byte ComparisonFrameKind = 2;
     private const ushort FrameVersion = 1;
     private const int HeaderLength = 4 + 1 + sizeof(ushort) + sizeof(int) + 32;
-    private const int MaxRequestPayloadBytes = 2_000_000;
+    internal const int MaxRequestPayloadBytes = 2_000_000;
     private const int MaxComparisonPayloadBytes = 40_000_000;
     private static ReadOnlySpan<byte> Magic => "HAIB"u8;
 
