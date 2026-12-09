@@ -143,6 +143,22 @@ public sealed record HeadlessAiAgentTurnEnvelope
         if (string.Equals(branch, "master", StringComparison.OrdinalIgnoreCase) ||
             string.Equals(branch, "development", StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("Agent turns must target an isolated feature branch, never master or development.", name);
+
+        // Apply the structural rules from git-check-ref-format to the short local name.
+        // The host still verifies that the branch exists and is authorized for this task.
+        var components = branch.Split('/');
+        var invalid = branch.StartsWith('/') || branch.EndsWith('/') ||
+            branch.Contains("//", StringComparison.Ordinal) ||
+            branch.Contains("..", StringComparison.Ordinal) ||
+            branch.Contains("@{", StringComparison.Ordinal) ||
+            branch.EndsWith('.') ||
+            string.Equals(branch, "@", StringComparison.Ordinal) ||
+            branch.Any(character => char.IsControl(character) || char.IsWhiteSpace(character) ||
+                character is '~' or '^' or ':' or '?' or '*' or '[' or '\\') ||
+            components.Any(component => component.StartsWith('.') ||
+                component.EndsWith(".lock", StringComparison.OrdinalIgnoreCase));
+        if (invalid)
+            throw new ArgumentException("AuthorizedBranch must use valid short Git branch-name syntax.", name);
     }
 
     private static void Require(string value, string name, int max)
