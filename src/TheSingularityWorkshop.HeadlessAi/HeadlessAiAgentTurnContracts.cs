@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
+using System.Text.Json.Serialization;
 
 namespace TheSingularityWorkshop.HeadlessAi;
 
@@ -277,7 +278,8 @@ public sealed record HeadlessAiAgentTurnLimits
     public int MaxReferenceCharacters { get; init; } = 2_048;
     /// <summary>Maximum serialized envelope length in UTF-16 characters before transport.</summary>
     public int MaxSerializedEnvelopeCharacters { get; init; } = 1_500_000;
-    /// <summary>Maximum serialized envelope length in UTF-8 bytes; cannot exceed the binary request-frame limit.</summary>
+    /// <summary>Host-local maximum serialized envelope length in UTF-8 bytes; cannot exceed the binary request-frame limit.</summary>
+    [JsonIgnore]
     public int MaxSerializedEnvelopeBytes { get; init; } = HeadlessAiAgentTurnBinaryCodec.MaxRequestPayloadBytes;
     /// <summary>Maximum allowed envelope lifetime from validation time.</summary>
     public TimeSpan MaxLifetime { get; init; } = TimeSpan.FromHours(2);
