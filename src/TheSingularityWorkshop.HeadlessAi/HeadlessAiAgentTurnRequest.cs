@@ -10,6 +10,7 @@ namespace TheSingularityWorkshop.HeadlessAi;
 /// </summary>
 public sealed class HeadlessAiAgentTurnRequest
 {
+    private static readonly UTF8Encoding StrictUtf8 = new(false, true);
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         PropertyNameCaseInsensitive = true,
@@ -84,6 +85,18 @@ public sealed class HeadlessAiAgentTurnRequest
         if (canonicalPayload.Length > envelope.Limits.MaxSerializedEnvelopeCharacters)
             throw new ArgumentException("Serialized turn envelope exceeds the configured character limit.", nameof(envelope));
 
+        int serializedByteCount;
+        try
+        {
+            serializedByteCount = StrictUtf8.GetByteCount(canonicalPayload);
+        }
+        catch (EncoderFallbackException exception)
+        {
+            throw new ArgumentException("Serialized turn envelope must be valid UTF-8.", nameof(envelope), exception);
+        }
+        if (serializedByteCount > envelope.Limits.MaxSerializedEnvelopeBytes)
+            throw new ArgumentException("Serialized turn envelope exceeds the configured UTF-8 byte limit.", nameof(envelope));
+
         HeadlessAiAgentTurnEnvelope snapshot;
         HeadlessAiAcceptedCiReportContext? acceptedReportSnapshot = null;
         if (acceptedCiReport is null)
@@ -101,7 +114,7 @@ public sealed class HeadlessAiAgentTurnRequest
         snapshot.Validate(now);
         acceptedReportSnapshot?.Validate(snapshot, now);
 
-        var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonicalPayload)))
+        var fingerprint = Convert.ToHexString(SHA256.HashData(StrictUtf8.GetBytes(canonicalPayload)))
             .ToLowerInvariant();
         return new HeadlessAiAgentTurnRequest(snapshot, acceptedReportSnapshot, canonicalPayload, fingerprint);
     }
