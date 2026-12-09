@@ -933,6 +933,18 @@ public sealed class HeadlessAiAgentTurnContractTests
         }).Validate());
     }
 
+    [Theory]
+    [InlineData("refs/heads/agent/fix-ci")]
+    [InlineData("origin/agent/fix-ci")]
+    [InlineData("refs/remotes/origin/agent/fix-ci")]
+    public void Result_RejectsGitRefsAndRemoteTrackingBranchAliases(string branch)
+    {
+        Assert.Throws<ArgumentException>(() => (ValidResult() with
+        {
+            AuthorizedBranch = branch
+        }).Validate());
+    }
+
     [Fact]
     public void Result_RejectsNullEvidenceEntriesAndExcessEvidence()
     {
