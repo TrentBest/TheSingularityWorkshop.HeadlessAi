@@ -28,6 +28,21 @@ The adapter source and full limitations remain authoritative:
 - [Gemini generateContent adapter](../src/TheSingularityWorkshop.HeadlessAi/GeminiGenerateContentAdapter.cs)
 - [Anthropic Messages adapter](../src/TheSingularityWorkshop.HeadlessAi/AnthropicMessagesAdapter.cs)
 
+## World-space direction (planned; not yet implemented)
+
+The target 3D presentation is a GUI-owned semantic protocol console placed on an in-world instrument surface—not a second HeadlessAi scene engine. GUI's `development` branch now contains the immutable `GuiWorldSurface` Core descriptor, which identifies a semantic content root and a coordinate-qualified placement (position, orientation, extents). It does **not** create a mesh, attach a scene node, render a surface, hit-test, or make it interactive.
+
+The intended composition follows the Workshop boundaries:
+
+- **Visualize** owns scene geometry and spatial hierarchy.
+- **GUI.Core** owns the semantic tree and world-surface placement descriptor.
+- **Renderer** owns rendering and representation policy.
+- **FSM_UserIO** adapts physical keyboard, mouse, controller, gaze, or voice observations.
+- **The host** owns observer/viewport resolution, spatial hit testing, stable target resolution, focus/cancellation, authorization, routing, lifecycle, and domain mutation.
+- **HeadlessAi** supplies bounded provider/protocol exchange and attributed response data; model output and operation proposals remain untrusted.
+
+The first meaningful vertical slice should be one scene-anchored console, one semantic GUI tree, one observer, and one host-owned FSM_UserIO interaction path. A visitor approaches, selects a protocol/evidence control, sees a semantic acknowledgement, and can leave without losing focus or input state. Until that host/renderer integration exists, the current Pages experience remains a 2D browser review instrument with offline fixtures; it is **not** a deployed 3D experience.
+
 ## Trust and authority
 
 The experience makes the boundary explicit:
@@ -40,11 +55,11 @@ See the [Security Model](security.md), [Architecture Boundaries](architecture-bo
 
 ## Evidence display
 
-Verified checkpoint at this document update: source commit `225e6d0f4c7272611a1eca57f01446aac765a67e` passed exact-head [run #940](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48236218249), including source build, tests/coverage, published-dependency package verification, archive audit, clean-consumer build, and Pages artifact validation. The review artifact was inspected: its visible proof strip matches this SHA, run #940, and the workflow URL. Pages deployment was skipped and the package was not published. This is a dated verification checkpoint, not a live branch-head pointer; consult [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) for the current head and require a matching exact-head run for any later commit.
+Verified checkpoint at this document update: source commit `a84a9f0c0a8a8816029a6abeaca36bbec99b44a1` passed exact-head [run #963](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48237121374), including source build, tests/coverage, published-dependency package verification, archive audit, clean-consumer build, and Pages artifact validation. The downloaded artifact was inspected: its visible proof strip matches this SHA, run #963, and the workflow URL. Pages deployment was skipped and the package was not published. This is a dated verification checkpoint, not a live branch-head pointer; consult [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) for the current head and require a matching exact-head run for any later commit.
 
 The uploaded package and Pages outputs are review artifacts only. The Pages deploy job was skipped, so this is not a public deployment claim. The artifact's visitor-facing disclosures continue to state that the browser makes no live provider calls and does not execute the .NET assembly.
 
-The independent Sith Policy check [run #337](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/47988004218) failed because four branches remain; the policy expects only `master` and `development`. The two additional branches are associated with open draft PRs #13 and #16. Branch disposition remains owner-controlled; no branch was deleted.
+The latest observed Sith Policy check [run #366](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48237120802) failed because four branches remain; the policy expects only `master` and `development`. The two additional branches are associated with open draft PRs #13 and #16. Branch disposition remains owner-controlled; no branch was deleted.
 
 ## Accessibility and presentation
 
