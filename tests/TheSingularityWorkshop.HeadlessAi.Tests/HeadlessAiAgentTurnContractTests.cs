@@ -162,7 +162,19 @@ public sealed class HeadlessAiAgentTurnContractTests
     [InlineData("refs/heads/development")]
     [InlineData("origin/master")]
     [InlineData("refs/remotes/origin/master")]
-    public void Envelope_RejectsCanonicalBranchesAndNonLocalRefAliases(string branch)
+    [InlineData("feature//fix")]
+    [InlineData("feature/../main")]
+    [InlineData("feature/.hidden")]
+    [InlineData("feature/fix.lock")]
+    [InlineData("feature/trailing.")]
+    [InlineData("feature/name with spaces")]
+    [InlineData("feature/name?bad")]
+    [InlineData("feature/@{upstream}")]
+    [InlineData("feature\\name")]
+    [InlineData("feature/")]
+    [InlineData("/feature")]
+    [InlineData("@")]
+    public void Envelope_RejectsProtectedBranchesAndInvalidLocalBranchNames(string branch)
     {
         var envelope = ValidEnvelope() with { AuthorizedBranch = branch };
 
@@ -937,7 +949,19 @@ public sealed class HeadlessAiAgentTurnContractTests
     [InlineData("refs/heads/agent/fix-ci")]
     [InlineData("origin/agent/fix-ci")]
     [InlineData("refs/remotes/origin/agent/fix-ci")]
-    public void Result_RejectsGitRefsAndRemoteTrackingBranchAliases(string branch)
+    [InlineData("feature//fix")]
+    [InlineData("feature/../main")]
+    [InlineData("feature/.hidden")]
+    [InlineData("feature/fix.lock")]
+    [InlineData("feature/trailing.")]
+    [InlineData("feature/name with spaces")]
+    [InlineData("feature/name?bad")]
+    [InlineData("feature/@{upstream}")]
+    [InlineData("feature\\name")]
+    [InlineData("feature/")]
+    [InlineData("/feature")]
+    [InlineData("@")]
+    public void Result_RejectsProtectedAndInvalidLocalBranchNames(string branch)
     {
         Assert.Throws<ArgumentException>(() => (ValidResult() with
         {
