@@ -45,7 +45,14 @@ The built-in adapters currently focus on basic text requests. Streaming, rich mu
 
 ## Current branch and review posture
 
-Work is on development. PR #1 targets master and remains unmerged. Do not merge, publish, or rewrite protected branch history without explicit user direction. After every meaningful batch, verify CI against the exact branch head and report what did and did not run.
+Canonical implementation work remains on `development`; the permanent branch model is exactly `development` and `master`. The live inventory currently contains four branches: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. Sith Policy correctly reports non-compliance until the two extra branches are dispositioned by the owner. No branch has been deleted.
+
+- **PR #13** is a draft/open review candidate for the resumable agent-turn contracts and Signal Laboratory experience. It is not part of canonical `development`. As of 2026-12-12 it spans 47 changed files and compares 349 commits ahead / 1 behind current `development`; do not treat it as a routine merge or merge the entire snapshot without deliberate reconciliation.
+- **PR #16** is the draft/open ecosystem adoption assessment. Its recommendations are advisory; they do not authorize consumer dependency changes or implementation in other repositories.
+- The PR #13 candidate's exact-head build/test/coverage, non-publishing package audit, clean-consumer build, and Pages artifact validation have passed. This does not make the candidate merged, released, or deployed.
+- Canonical `development` Pages pushes may validate and upload an artifact, but they do not publish the public site. Deployment requires an explicit `workflow_dispatch` with `deploy_pages=true`; the input defaults to false. NuGet publication remains disabled by default and still requires explicit owner authorization.
+
+Do not merge, publish, deploy, delete branches, or rewrite refs without the owner's explicit authorization for that operation. After every meaningful batch, verify CI against the exact current branch head and report what did and did not run.
 
 ## Next logical work
 
@@ -59,21 +66,5 @@ Work is on development. PR #1 targets master and remains unmerged. Do not merge,
 
 ---
 
-<p align="center">
-  <a href="https://github.com/TrentBest">
-    <img src="https://github.com/TrentBest.png?size=200" alt="The Singularity Workshop on GitHub" width="200">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/TrentBest">GitHub</a> ·
-  <a href="https://coderlegion.com/">Coder Legion</a> ·
-  <a href="https://www.patreon.com/c/TheSingularityWorkshop">Patreon</a> ·
-  <a href="https://www.paypal.com/donate/?hosted_button_id=3Z7263LCQMV9J">PayPal</a>
-  <br>
-  <a href="https://github.com/TrentBest/FSM_API">FSM_API</a> ·
-  <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization">FSM_Serialization</a> ·
-  <a href="https://github.com/TrentBest/WebPage">WebPage</a>
-</p>
-
-<p align="center"><em>The Singularity Workshop — Tools for the curious, the bold, and the systemically inclined.</em><br><strong>Because state shouldn't be a mess.</strong><br><em>And because static boundaries are invitations to cause trouble.</em></p>
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
