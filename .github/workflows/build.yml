@@ -12,6 +12,11 @@ on:
         required: true
         default: false
         type: boolean
+      deploy_pages:
+        description: 'Deploy the validated Pages artifact to the public site'
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -180,7 +185,7 @@ jobs:
         run: dotnet nuget push "./artifacts/*.nupkg" --source "https://api.nuget.org/v3/index.json" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --skip-duplicate
 
   pages-package:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/development' }}
+    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/development') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development') }}
     needs: verify
     runs-on: ubuntu-24.04
     steps:
@@ -197,7 +202,8 @@ jobs:
           path: docs/site
 
   pages-deploy:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/development' }}
+    # Public deployment is an explicit owner-triggered operation, never a side effect of a push.
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy_pages == true }}
     needs: pages-package
     permissions:
       pages: write
