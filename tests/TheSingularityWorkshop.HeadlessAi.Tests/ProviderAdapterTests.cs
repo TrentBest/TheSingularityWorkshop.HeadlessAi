@@ -76,7 +76,7 @@ public sealed class ProviderAdapterTests
 
         Assert.Equal("answer", output.Content);
         Assert.Equal("12", output.Metadata!["total_tokens"]);
-        Assert.Equal("STOP", output.Metadata["finish_reason"]);
+        Assert.Equal("STOP", output.Metadata!["finish_reason"]);
     }
 
     [Fact]
