@@ -128,6 +128,8 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.8rem;color:var(--muted)
         <div class="protocol-meta"><div><small>Adapter ID</small><strong id="adapter-id">openai-responses</strong></div><div><small>Authentication</small><strong id="adapter-auth">Host request-time header provider</strong></div><div><small>Endpoint</small><strong id="adapter-endpoint">Host-configured Responses endpoint</strong></div><div><small>Extraction</small><strong id="adapter-extract">completed output_text only</strong></div></div>
         <div class="code-label"><span>Request body shape</span><span>JSON · illustrative values</span></div>
         <div class="fixture"><pre id="request-body" aria-live="polite"></pre></div>
+        <div class="code-label"><span>Accepted response envelope</span><span>JSON · deterministic fixture</span></div>
+        <div class="fixture"><pre id="response-body" aria-live="polite"></pre></div>
         <p class="fixture-note" id="fixture-note">Fixture only. The host injects the actual endpoint, credential provider, and canonical input at runtime. No request leaves this page.</p>
       </div>
     </div>
@@ -173,21 +175,27 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.8rem;color:var(--muted)
       endpoint: "Host-configured Responses endpoint",
       auth: "Authorization header via host provider",
       extract: "completed output_text only; refusals and action calls rejected",
-      body: { model: "configured-model", input }
+      body: { model: "configured-model", input },
+      response: { status: "completed", output: [{ type: "message", status: "completed", content: [{ type: "output_text", text: "<provider text>" }] }], usage: { input_tokens: 18, output_tokens: 42, total_tokens: 60 } },
+      acceptance: "Gate: response and message status must be completed. Refusal and action-call items are rejected; no tool is executed."
     },
     gemini: {
       id: "gemini-generate-content",
       endpoint: "Host-configured model-specific URL",
       auth: "x-goog-api-key via host provider",
       extract: "candidate text; STOP accepted and exposed as finish_reason",
-      body: { contents: [{ parts: [{ text: input }] }] }
+      body: { contents: [{ parts: [{ text: input }] }] },
+      response: { candidates: [{ content: { parts: [{ text: "<provider text>" }] }, finishReason: "STOP" }], usageMetadata: { promptTokenCount: 18, candidatesTokenCount: 42, totalTokenCount: 60 } },
+      acceptance: "Gate: finishReason must be STOP when supplied. Function-call parts and non-final outcomes are rejected."
     },
     anthropic: {
       id: "anthropic-messages",
       endpoint: "Host-configured Messages endpoint",
       auth: "x-api-key + anthropic-version",
       extract: "text blocks; only end_turn or stop_sequence accepted",
-      body: { model: "configured-model", max_tokens: 1024, messages: [{ role: "user", content: input }] }
+      body: { model: "configured-model", max_tokens: 1024, messages: [{ role: "user", content: input }] },
+      response: { stop_reason: "end_turn", content: [{ type: "text", text: "<provider text>" }], usage: { input_tokens: 18, output_tokens: 42 } },
+      acceptance: "Gate: stop_reason must be end_turn or stop_sequence when supplied. Refusal and tool-use blocks are rejected."
     }
   };
   const id = document.getElementById("adapter-id");
@@ -195,6 +203,8 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.8rem;color:var(--muted)
   const auth = document.getElementById("adapter-auth");
   const extract = document.getElementById("adapter-extract");
   const body = document.getElementById("request-body");
+  const responseBody = document.getElementById("response-body");
+  const fixtureNote = document.getElementById("fixture-note");
   const tabs = Array.from(document.querySelectorAll("[data-adapter]"));
   function selectAdapter(key) {
     const item = fixtures[key];
@@ -204,6 +214,8 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.8rem;color:var(--muted)
     auth.textContent = item.auth;
     extract.textContent = item.extract;
     body.textContent = JSON.stringify(item.body, null, 2);
+    responseBody.textContent = JSON.stringify(item.response, null, 2);
+    fixtureNote.textContent = item.acceptance + " Fixture only: no live provider request, credential, or tool execution occurs in this page.";
     tabs.forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.adapter === key)));
   }
   tabs.forEach(tab => tab.addEventListener("click", () => selectAdapter(tab.dataset.adapter)));
