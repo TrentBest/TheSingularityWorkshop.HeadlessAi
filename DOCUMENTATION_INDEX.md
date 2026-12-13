@@ -20,7 +20,7 @@ HeadlessAi gives a .NET application a direct HTTP path to an AI-capable endpoint
 | Handle credentials, endpoint trust, and untrusted output | [Security model](docs/security.md) |
 | Understand what the host owns | [Architecture boundaries](docs/architecture-boundaries.md) |
 | See concrete examples across the Workshop | [Ecosystem integration](docs/ecosystem-integration.md) · [CiAi integration boundary](docs/ci-ai-integration.md) |
-| Explore the system visually | [Gallery](docs/GALLERY.md) |
+| Explore the Signal Laboratory, cinematic entry, and artifact evidence | [Gallery and Pages experience](docs/GALLERY.md) |
 | Understand measured performance and its limits | [Performance](docs/performance.md) · [Benchmark methodology](docs/benchmark-methodology.md) |
 | Learn the reasoning behind the API boundary | [Theory](docs/THEORY.md) · [Problem domain](docs/problem-domain.md) |
 
