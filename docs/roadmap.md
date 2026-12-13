@@ -33,6 +33,22 @@ The target is a **useful first release with honest boundaries**: implement the c
 - [ ] Add end-to-end fake-server examples showing the library from profile creation through normalized result and failure diagnosis.
 - [ ] Verify package contents, XML docs, examples, provider setup instructions, and clean-install experience.
 
+## CiAi ADP — bounded provider turns
+
+CiAi is the authority overseeing the Workshop Autonomous Development Pipeline. HeadlessAi's assigned capability is the provider-neutral, bounded LLM exchange used by an authenticated host during an explicitly assigned development task.
+
+The intended HeadlessAi turn contract is deliberately smaller than the pipeline around it:
+
+- Accept a bounded host-authored envelope with task/correlation identity, repository and candidate lineage, expiry, limits, and evidence references.
+- Snapshot the canonical request immutably and expose a deterministic fingerprint so multiple provider calls can be compared against identical input.
+- Execute one provider invocation and return an attributed, bounded, untrusted result.
+- Support explicit later turns linked to prior turn/candidate provenance; do not hide an autonomous loop or retry policy inside the library.
+- Carry host-accepted CI context only as opaque, bounded data. CiAi/host authenticate and accept evidence; HeadlessAi does not issue a CI verdict.
+- Keep generic operation proposals in CommandAi. HeadlessAi must not create a parallel proposal vocabulary or codec.
+- Keep durable task/conversation lifecycle, retry/cost budgets, scheduling, authorization, repository operations, and execution in the authenticated host/FSM_Execution.
+
+**Status:** these turn contracts are proposed in [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13), not yet part of canonical `development`. Reconcile them in small independently tested slices. In particular, resolve CommandAi proposal ownership and verify the FSM_Serialization dependency/publication contract before adopting the candidate's binary codec. No end-to-end CODE RED repair loop is claimed; CiAi tracks the coordinated acceptance path in [issue #27](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/27).
+
 ## Broader domain assessment
 
 Review each capability by asking: Does it materially help a developer build a useful headless AI integration? Does it belong in this package, or should it remain an adapter/host concern? Can we define and test its contract now?
