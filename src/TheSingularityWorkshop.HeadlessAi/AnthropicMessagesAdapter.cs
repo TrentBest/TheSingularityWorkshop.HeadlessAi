@@ -67,9 +67,11 @@ public sealed class AnthropicMessagesAdapter : IHeadlessAiAdapter
                     throw new InvalidDataException("Anthropic Messages API returned a malformed content block.");
 
                 var partType = JsonProviderAdapterHelpers.ReadString(part, "type");
-                if (partType is "tool_use" or "tool_result" or "server_tool_use" or
-                    "web_search_tool_result" or "code_execution_tool_result" or "mcp_tool_use" or "mcp_tool_result")
-                    throw new InvalidDataException("Anthropic Messages API returned a tool call; this text adapter does not execute tools.");
+                if (partType is not null &&
+                    (partType is "tool_use" or "tool_result" ||
+                     partType.EndsWith("_tool_use", StringComparison.Ordinal) ||
+                     partType.EndsWith("_tool_result", StringComparison.Ordinal)))
+                    throw new InvalidDataException("Anthropic Messages API returned a tool block; this text adapter does not execute tools.");
 
                 if (string.Equals(partType, "text", StringComparison.Ordinal) &&
                     part.TryGetProperty("text", out var value) && value.ValueKind == JsonValueKind.String)
