@@ -80,7 +80,7 @@ The candidate's historical passing checks do not verify current development and 
 - **Publication:** NuGet publication and public Pages deployment were skipped.
 - **Sith Policy:** [run #441](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922363) failed because four branches remain; the permanent branch pair is still `development` + `master`.
 - **Package state:** this verifies the source and packaged artifact at `2c0a774...`, including provider completion-state fixtures, normalized Gemini finish-reason metadata, and the request/response Signal Laboratory portal; it is not a published NuGet release.
-- **Documentation state:** this checkpoint refresh is being committed after the verified baseline. The resulting documentation head must receive its own exact-head CI; run #1009 must not be represented as verifying later edits.
+- **Documentation state:** run #1039 verifies the implementation baseline only, not subsequent documentation commits. Each documentation batch must receive its own exact-head CI; the latest development-head workflow is authoritative for the current docs.
 
 After every meaningful source or documentation batch, verify CI against the exact resulting development head. Do not report a queued run as passing.
 
