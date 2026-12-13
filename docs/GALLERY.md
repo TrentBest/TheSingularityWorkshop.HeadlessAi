@@ -15,6 +15,10 @@ The repository Pages entrypoint is designed as a short cinematic arrival into th
 
 The Signal Laboratory is an interactive teaching instrument, not a live provider console or a trace of an actual request.
 
+The page carries the shared Workshop **👐 JAZZ HANDS** signature, linking visitors back to the StoryBuilder experience and respecting reduced-motion preferences. The Pages packaging workflow validates the visible marker, return link, and reduced-motion support. It also stamps the artifact with a `build.json` manifest containing the repository, source ref and SHA, workflow, run ID/attempt, and exact run URL. The page reads that manifest to display its artifact provenance. This identifies the source and workflow that produced an artifact; it does not prove public deployment or live runtime behavior.
+
+The current Pages artifact remains deliberately offline. The three protocol panels are deterministic examples; no provider credentials or live network calls are used. Pages deployment remains a separate, explicit owner-triggered action.
+
 ## Visual tour
 
 ### The endpoint invocation boundary
@@ -81,3 +85,7 @@ Start with [Usage](usage.md), then read [Provider Adapters](provider-adapters.md
 ## Phone-first release review
 
 Start with the [Usage Guide](usage.md) to configure a profile and adapter, send a request, and handle the response. Use [What is HeadlessAi?](WHAT_IS_HEADLESSAI.md) for the core idea and [Architecture Boundaries](architecture-boundaries.md) for the host-owned responsibilities.
+
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
