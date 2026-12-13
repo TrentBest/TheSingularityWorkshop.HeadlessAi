@@ -70,7 +70,7 @@ In plain language, the profile records where and how to call; the adapter speaks
 
 ## Fluent configuration API
 
-The fluent facade composes the same validated profile and template contracts while making the endpoint and protocol explicit. It does not create an HTTP transport or store credentials.
+The fluent facade composes the same validated profile and template contracts while making the endpoint and protocol explicit. It does not create an HTTP transport or store credentials. The snippet reuses the `EnvironmentBearerHeaderProvider` implementation shown in the constructor-based example above.
 
 ```csharp
 using var httpClient = new HttpClient();
