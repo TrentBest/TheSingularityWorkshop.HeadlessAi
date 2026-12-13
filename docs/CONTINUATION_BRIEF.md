@@ -75,7 +75,7 @@ The candidate's historical passing checks do not verify current development and 
 
 ## Exact canonical verification checkpoint
 
-- **Verified implementation baseline:** `5802005dd7cbfb3f6d138118ce37777b40889285`.
+- **Verified implementation baseline:** `2c0a7746c05aa5ce3ef3cbe9334a5f60d38bc3d4`.
 - **Build/Test/Coverage/Pack:** [exact-head run #1039](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922628) passed, including package audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging.
 - **Publication:** NuGet publication and public Pages deployment were skipped.
 - **Sith Policy:** [run #441](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922363) failed because four branches remain; the permanent branch pair is still `development` + `master`.
