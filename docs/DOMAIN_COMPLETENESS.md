@@ -42,7 +42,7 @@ For the Workshop ADP, HeadlessAi's intended extension is a **bounded, provenance
 
 ## 2. Implementation status — canonical development
 
-The current canonical source is `development`; do not treat the separate resumable-turn PR as merged implementation.
+The current canonical source is `development`; do not treat the separate resumable-turn PR as merged implementation. The built-in direct-HTTP adapters are deliberately text-only and reject incomplete/refusal/tool-action outcomes rather than returning partial text as a completed answer.
 
 | Capability | Canonical status | Evidence / limitation |
 |---|---|---|
@@ -97,10 +97,10 @@ The candidate's previous successful CI evidence does not verify canonical develo
 
 ## 5. Exact verification checkpoint
 
-- **Canonical development implementation baseline:** `414ea8b37fc705296cb8de388e5ed344e1290e17`.
-- **Exact-head Build/Test/Coverage/Pack:** [run #1009](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49079265890) passed on that exact SHA, including restore/build, tests with coverage, package audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging.
+- **Canonical development implementation baseline:** `5802005dd7cbfb3f6d138118ce37777b40889285`.
+- **Exact-head Build/Test/Coverage/Pack:** [run #1030](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149584380) passed on that exact SHA, including restore/build, tests with coverage, Codecov upload, package audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging. This head includes regression fixtures for non-completed OpenAI/Gemini/Anthropic responses, refusal and tool/action-call blocks, and malformed response structures.
 - **Publication:** NuGet publication and public Pages deployment were skipped. This is a verified package and Pages artifact, not a published package or public site.
-- **Sith Policy:** [run #411](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49079265646) failed because the inventory contains four branches: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. The permanent branch model remains `development` + `master`; surplus branches are preserved for owner review and were not deleted.
+- **Sith Policy:** [run #432](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149583959) failed because the inventory contains four branches: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. The permanent branch model remains `development` + `master`; surplus branches are preserved for owner review and were not deleted.
 - **Documentation refresh in progress:** this document and the continuation brief are being reconciled against the verified implementation baseline. Their resulting commit(s) still require exact-head CI; run #1009 verifies `414ea8b...`, not later documentation commits.
 
 Every meaningful batch must be verified against the exact resulting development SHA. A green run for an earlier commit does not verify a later candidate.
@@ -111,7 +111,7 @@ The repository-owned public experience is the **Signal Laboratory**: an offline,
 
 The experience carries the shared 👐 JAZZ HANDS signature and StoryBuilder return link, respects reduced-motion preferences, and displays exact artifact provenance from the Pages build manifest. Pages packaging is not public deployment.
 
-StoryBuilder's current development destination register contains `headlessai-signal-laboratory` at [registry commit 10cee553](https://github.com/TrentBest/StoryBuilder/commit/10cee5534e170af7a48e2c872250feee582ea5d0), checked against StoryBuilder development `4ed952367e92b3ef9089d1537b5c5e7aa4ba5ec0`. The destination points to HeadlessAi implementation `414ea8b...` and exact-head run #1009; readiness remains `partial` and `canonicalRoute: null`. StoryBuilder Pages run [#951](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012809) and .NET run [#2216](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012737) both completed successfully; the canonical-branch deployment gate and deploy job were skipped. Do not promote readiness or invent a public route without an independently verified deployment.
+StoryBuilder's current development destination register contains `headlessai-signal-laboratory` at [registry commit 10cee553](https://github.com/TrentBest/StoryBuilder/commit/10cee5534e170af7a48e2c872250feee582ea5d0), checked against StoryBuilder development `4ed952367e92b3ef9089d1537b5c5e7aa4ba5ec0`. The destination currently still points to the earlier HeadlessAi implementation `414ea8b...` and run #1009; StoryBuilder issue #26 has been updated to request a refresh to `5802005...` / run #1030 after verification. Readiness remains `partial` and `canonicalRoute: null`. StoryBuilder Pages run [#951](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012809) and .NET run [#2216](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012737) both completed successfully; the canonical-branch deployment gate and deploy job were skipped. Do not promote readiness or invent a public route without an independently verified deployment.
 
 - [StoryBuilder shared Pages experience contract — issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
 - [HeadlessAi experience coordination — issue #19](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/19)
@@ -124,7 +124,7 @@ StoryBuilder owns shared narrative continuity and navigation. HeadlessAi owns it
 - [x] Maintain a root-level CiAi `AgentOnboarding.md` and align local agent instructions with CiAi's ADP authority.
 - [x] Align the continuation brief and CiAi integration guide with canonical implementation and current ownership boundaries.
 - [x] Repair README badge/Pages-link line breaks so Markdown renders correctly.
-- [ ] Complete exact-head CI on the latest documentation candidate.
+- [ ] Complete exact-head CI on this documentation refresh (the implementation baseline `5802005...` passed run #1030).
 - [ ] Refresh StoryBuilder's destination evidence only after the latest candidate is verified.
 
 ### P1 — Reconcile bounded agent turns
