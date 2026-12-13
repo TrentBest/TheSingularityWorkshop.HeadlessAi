@@ -60,16 +60,28 @@ public sealed class GeminiGenerateContentAdapter : IHeadlessAiAdapter
 
     private static string ExtractText(JsonElement root)
     {
+        if (root.ValueKind != JsonValueKind.Object)
+            throw new InvalidDataException("Gemini generateContent returned an invalid response envelope.");
+
         if (root.TryGetProperty("candidates", out var candidates) && candidates.ValueKind == JsonValueKind.Array)
         {
-            var text = new StringBuilder();
             foreach (var candidate in candidates.EnumerateArray())
             {
+                if (candidate.TryGetProperty("finishReason", out var finishReason) &&
+                    (finishReason.ValueKind != JsonValueKind.String ||
+                     !string.Equals(finishReason.GetString(), "STOP", StringComparison.Ordinal)))
+                    throw new InvalidDataException("Gemini generateContent did not finish with a normal stop reason.");
+
                 if (!candidate.TryGetProperty("content", out var content) ||
                     !content.TryGetProperty("parts", out var parts) || parts.ValueKind != JsonValueKind.Array)
                     continue;
+
+                var text = new StringBuilder();
                 foreach (var part in parts.EnumerateArray())
                 {
+                    if (part.ValueKind == JsonValueKind.Object && part.TryGetProperty("functionCall", out _))
+                        throw new InvalidDataException("Gemini generateContent returned a function call; this text adapter does not execute tools.");
+
                     if (part.TryGetProperty("text", out var value) && value.ValueKind == JsonValueKind.String)
                     {
                         if (text.Length > 0)
@@ -77,14 +89,16 @@ public sealed class GeminiGenerateContentAdapter : IHeadlessAiAdapter
                         text.Append(value.GetString());
                     }
                 }
+
                 if (text.Length > 0)
                     return text.ToString();
             }
         }
+
         var blockReason = JsonProviderAdapterHelpers.ReadString(root, "promptFeedback", "blockReason");
         throw new InvalidDataException(blockReason is null
-            ? "Gemini generateContent returned no candidate text."
-            : $"Gemini generateContent returned no candidate text (block reason: {blockReason}).");
+            ? "Gemini generateContent returned no complete candidate text."
+            : "Gemini generateContent returned no candidate text because the prompt was blocked.");
     }
 
     private static IReadOnlyDictionary<string, string>? ExtractMetadata(JsonElement root)
