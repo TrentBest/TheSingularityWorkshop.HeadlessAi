@@ -24,7 +24,7 @@ The target is a **useful first release with honest boundaries**: implement the c
 
 ## Core usability and contract hardening
 
-- [ ] Complete official-schema fixture coverage for provider success variants, error envelopes, and missing fields. Minimum malformed-JSON, empty-body, and valid-JSON-without-usable-text cases are now covered for all three built-in adapters; see [Provider Failure Contract](provider-failure-contract.md).
+- [ ] Complete official-schema fixture coverage for provider success variants, error envelopes, and missing fields. Deterministic fixtures now cover malformed/empty/unusable JSON plus non-completed OpenAI, Gemini, and Anthropic stop outcomes, refusal blocks, and tool-call responses; see [Provider Failure Contract](provider-failure-contract.md).
 - [x] Document redirect behavior, credential-forwarding risk, and host-owned outbound endpoint validation; see [Security](security.md).
 - [ ] Define a stable adapter parse-error taxonomy that callers can handle without depending on provider-specific parser internals.
 - [ ] Add safe diagnostics and correlation identifiers without content or credential logging.
