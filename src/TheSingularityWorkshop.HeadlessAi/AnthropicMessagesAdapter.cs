@@ -50,12 +50,24 @@ public sealed class AnthropicMessagesAdapter : IHeadlessAiAdapter
 
     private static string ExtractText(JsonElement root)
     {
+        if (root.ValueKind != JsonValueKind.Object)
+            throw new InvalidDataException("Anthropic Messages API returned an invalid response envelope.");
+
+        var stopReason = JsonProviderAdapterHelpers.ReadString(root, "stop_reason");
+        if (stopReason is not null &&
+            stopReason is not ("end_turn" or "stop_sequence"))
+            throw new InvalidDataException("Anthropic Messages API did not finish with a plain-text completion.");
+
         if (root.TryGetProperty("content", out var content) && content.ValueKind == JsonValueKind.Array)
         {
             var text = new StringBuilder();
             foreach (var part in content.EnumerateArray())
             {
-                if (JsonProviderAdapterHelpers.ReadString(part, "type") == "text" &&
+                var partType = JsonProviderAdapterHelpers.ReadString(part, "type");
+                if (partType is "tool_use" or "server_tool_use")
+                    throw new InvalidDataException("Anthropic Messages API returned a tool call; this text adapter does not execute tools.");
+
+                if (string.Equals(partType, "text", StringComparison.Ordinal) &&
                     part.TryGetProperty("text", out var value) && value.ValueKind == JsonValueKind.String)
                 {
                     if (text.Length > 0)
@@ -66,7 +78,7 @@ public sealed class AnthropicMessagesAdapter : IHeadlessAiAdapter
             if (text.Length > 0)
                 return text.ToString();
         }
-        throw new InvalidDataException("Anthropic Messages API returned no text content block.");
+        throw new InvalidDataException("Anthropic Messages API returned no completed text content block.");
     }
 
     private static IReadOnlyDictionary<string, string>? ExtractMetadata(JsonElement root)
