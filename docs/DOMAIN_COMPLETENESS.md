@@ -44,7 +44,7 @@ HeadlessAi is a provider-neutral .NET library for making bounded, explicit HTTP 
 - Required dependencies on ProtocolAi, GrammarAi, FSM_API, FSM_COS, TheForge, or provider SDKs.
 - Claims of universal provider compatibility; full provider schemas; streaming; rich multimodal content; provider-specific tool calling; retries; global rate/cost budgets; semantic correctness.
 - Silent redirect policy or complete SSRF prevention. The host controls `HttpClient` and must enforce destination policy.
-- A fluent builder as a shipped API: current public configuration is constructor-based.
+- A configuration facade that owns transport, credentials, or orchestration: the shipped `HeadlessAi.Configure(...)` builder composes the existing validated profile/template contracts but leaves transport and request-time secrets host-owned.
 
 ## 2. Definition of done by domain outcome
 
