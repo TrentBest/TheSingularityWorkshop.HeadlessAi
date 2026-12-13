@@ -24,6 +24,7 @@ The canonical reader map is the repository-root [Documentation Index](../DOCUMEN
 - [Usage](usage.md) — constructor and fluent configuration, profiles, templates, agents, and custom adapters.
 - [Fluent Configuration](fluent-configuration-design.md) — the additive `HeadlessAi.Configure(...)` facade and its ownership boundaries.
 - [Provider Adapters](provider-adapters.md) — built-in endpoint schemas and limitations.
+- [Provider Failure Contract](provider-failure-contract.md) — normalized behavior for incomplete, malformed, refused, and non-text provider responses.
 - [Use Cases](use-cases.md) — scenarios and fit boundaries.
 - [Ecosystem Integration](ecosystem-integration.md) — concrete ways HeadlessAi may fit AnyApp, semantic packages, state workflows, MicroBundles, Experiences, WebApp, Ontology, Renderer, and other Workshop domains. Implemented behavior is distinguished from future opportunities.
 - [Security](security.md) — credentials, trust, and bounded responses.
