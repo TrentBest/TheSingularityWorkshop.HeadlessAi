@@ -13,12 +13,17 @@
 
 ## Current development checkpoint — 2026-12-13 UTC
 
-The last verified pre-fluent baseline was `a9c2011772b90f7bcfc3823948d7556018c350f6`, validated by [workflow run #48948641850](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48948641850). That run passed build, tests, coverage, package audit, clean-consumer verification, and Pages artifact packaging. Public Pages deployment and NuGet publication were skipped.
+The verified canonical development head is `2c0a7746c05aa5ce3ef3cbe9334a5f60d38bc3d4`, validated by exact-head [Build, Test, Coverage, and Pack run #1039](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922628). Restore, .NET 10 Release build, tests with coverage, Codecov upload, package pack/audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging all passed.
 
-The fluent configuration facade and its deterministic tests have since been added to `development`. They are **not yet an exact-head verified candidate** until CI completes for the new commit. Do not reuse the earlier green run as evidence for the newer source. The Pages workflow requires an owner-triggered `workflow_dispatch` with `deploy_pages=true`; package publication remains disabled.
+The same run packaged a `github-pages` artifact; it did **not** deploy the public site. NuGet publication remains deliberately disabled by the workflow. The Pages deployment gate and deploy job were skipped. The packed package is a verification artifact, not a published release.
 
-Human API/contract/security/package review remains required. A green CI run is not release approval, and no release or deployment is implied by this readiness document.
+[Sith Policy run #441](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922363) failed because four branches remain: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. The permanent branch pair remains `development` + `master`; surplus branches were preserved for owner review.
 
+The built-in OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters now reject non-completed/refusal/tool-action outcomes and malformed response shapes rather than treating partial text as a successful answer. Gemini's accepted `finish_reason` is exposed as normalized metadata. The Signal Laboratory shows each protocol's illustrative request and accepted response envelope, with its completion gate. The browser experience remains deterministic and offline; it does not call live providers or execute tools.
+
+Human API/contract/security/package review remains required. PR #13 is still a separate draft candidate, 349 commits ahead / 64 behind development, and is not suitable for wholesale integration. StoryBuilder's destination remains `readiness: partial` and `canonicalRoute: null`; its registry evidence must be refreshed to this verified source before any deployment readiness claim.
+
+A green CI run is not release approval. No NuGet publication, public Pages deployment, PR merge, or branch deletion was performed.
 ## Release ambition
 
 HeadlessAi addresses a major integration limitation: developers should be able to add AI capabilities to applications and services without adopting a heavyweight framework, GUI, application runtime, or single-provider architecture. The first release should deliver as much of that useful domain as can be implemented coherently and supported by tests and documentation.
@@ -65,19 +70,19 @@ Use this checklist against the exact candidate commit. Do not infer readiness fr
 
 ### 1. Build and package
 
-- [x] Restore and Release build succeed with warnings treated as errors (run #218).
+- [x] Restore and Release build succeed with warnings treated as errors (run #1039).
 - [x] Unit tests pass without live provider calls or credentials (run #218).
 - [x] Coverage report is produced and uploaded successfully (run #218).
 - [x] Package is packed and the workflow's packed-package audit succeeds (run #218).
 - [x] CI audit checks the assembly, XML docs, README, license, package ID/version, README portability, architecture visual, and internal README links inside the packed `.nupkg`; manually confirm any packaging details not covered by the audit.
-- [x] Candidate SHA recorded and package artifact retained: `a05f19a4d24d9ab22228a482df5f440d61ae8758`, artifact `headlessai-package` from run #218.
+- [x] Verified candidate SHA recorded and package artifact retained: `2c0a7746c05aa5ce3ef3cbe9334a5f60d38bc3d4`, artifact `headlessai-package` from run #1039.
 
 ### 2. Contract and failure-path tests
 
 - [ ] Profile validation covers absolute URI, HTTPS-by-default, explicit local HTTP opt-in, positive response limit, and timeout rules.
 - [ ] Transport tests cover caller cancellation, configured timeout, non-success HTTP status, oversized success body, and bounded error excerpts.
 - [ ] Header tests cover request-time resolution and dynamic override behavior without leaking values.
-- [ ] Adapter tests cover valid response variants, missing/malformed required fields, empty text, provider error responses, and usage metadata when present.
+- [x] Deterministic adapter fixtures cover valid completion states, refusal/tool-action outcomes, malformed response shapes, malformed/empty JSON, missing text, request mapping, and usage metadata; full provider-version/option matrices remain open.
 - [ ] Tests use deterministic fixtures and fake HTTP handlers; CI does not depend on paid endpoints.
 - [ ] Any newly added capability has explicit tests for cancellation, disposal, errors, and partial results where applicable.
 
@@ -94,7 +99,7 @@ Use this checklist against the exact candidate commit. Do not infer readiness fr
 ### 4. Version and release control
 
 - [ ] Confirm package ID, version, license, repository URL, package README, and dependency list.
-- [ ] Confirm no unsupported compatibility promise is implied. The current project targets .NET 8.
+- [ ] Confirm no unsupported compatibility promise is implied. The current project targets .NET 10.
 - [x] Confirmed the current workflow uses `if: ${{ false }}`; the publication job is deliberately disabled regardless of manual-dispatch inputs.
 - [ ] Do not publish until the repository owner explicitly approves the release. Re-enabling publication must be a separate, deliberate change after approval; do not weaken the gate as part of ordinary CI or documentation work.
 
@@ -102,7 +107,7 @@ Use this checklist against the exact candidate commit. Do not infer readiness fr
 
 The following are known boundaries of the current foundation and should be reassessed as implementation evolves:
 
-- Built-in provider adapters implement an initial text-focused subset of their APIs, not every provider feature.
+- Built-in provider adapters implement a text-focused subset of their APIs, not every provider feature; they reject incomplete/refusal/tool-action outcomes and do not execute tools or automatically continue paused/truncated turns.
 - Streaming, rich multimodal payloads, provider-specific tool semantics, orchestration, retries, and global budgets are not promised by the current implementation.
 - Direct HTTP does not bypass provider authentication, billing, quotas, rate limits, or access policies.
 - A syntactically valid or successful response is not proof of semantic correctness or permission to act.
