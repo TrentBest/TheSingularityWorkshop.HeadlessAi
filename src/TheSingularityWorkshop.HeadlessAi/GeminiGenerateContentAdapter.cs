@@ -67,19 +67,25 @@ public sealed class GeminiGenerateContentAdapter : IHeadlessAiAdapter
         {
             foreach (var candidate in candidates.EnumerateArray())
             {
+                if (candidate.ValueKind != JsonValueKind.Object)
+                    throw new InvalidDataException("Gemini generateContent returned a malformed candidate.");
+
                 if (candidate.TryGetProperty("finishReason", out var finishReason) &&
                     (finishReason.ValueKind != JsonValueKind.String ||
                      !string.Equals(finishReason.GetString(), "STOP", StringComparison.Ordinal)))
                     throw new InvalidDataException("Gemini generateContent did not finish with a normal stop reason.");
 
-                if (!candidate.TryGetProperty("content", out var content) ||
+                if (!candidate.TryGetProperty("content", out var content) || content.ValueKind != JsonValueKind.Object ||
                     !content.TryGetProperty("parts", out var parts) || parts.ValueKind != JsonValueKind.Array)
                     continue;
 
                 var text = new StringBuilder();
                 foreach (var part in parts.EnumerateArray())
                 {
-                    if (part.ValueKind == JsonValueKind.Object && part.TryGetProperty("functionCall", out _))
+                    if (part.ValueKind != JsonValueKind.Object)
+                        throw new InvalidDataException("Gemini generateContent returned a malformed content part.");
+
+                    if (part.TryGetProperty("functionCall", out _))
                         throw new InvalidDataException("Gemini generateContent returned a function call; this text adapter does not execute tools.");
 
                     if (part.TryGetProperty("text", out var value) && value.ValueKind == JsonValueKind.String)
