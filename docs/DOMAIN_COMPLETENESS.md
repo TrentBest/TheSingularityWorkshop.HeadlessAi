@@ -64,7 +64,7 @@ The current canonical source is `development`; do not treat the separate resumab
 
 ## 3. PR #13 selective reconciliation
 
-[PR #13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. The current candidate contains 47 changed files (+7,448 / -363) and is based on an older development commit. It must not be merged wholesale.
+[PR #13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. The current candidate contains 47 changed files and is substantially divergent from canonical development: GitHub compare reports 349 commits ahead and 35 behind, with merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The PR description's earlier divergence figures are stale. It must not be merged wholesale.
 
 The candidate contains useful work to review in independently testable slices:
 
@@ -97,11 +97,11 @@ The candidate's previous successful CI evidence does not verify canonical develo
 
 ## 5. Exact verification checkpoint
 
-- **Canonical development baseline:** `b5e45df6e513405c0c36af700d6ca0f8971b902a`.
-- **Exact-head Build/Test/Coverage/Pack:** [run #1001](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49078017424) passed, including package audit, quickstart compilation, clean-consumer build, and Pages artifact packaging.
-- **Publication:** NuGet publication and public Pages deployment were skipped.
-- **Sith Policy:** [run #403](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49078017103) failed because four persistent branches remain; only `development` and `master` are the permanent target. The two surplus branches remain owner-controlled.
-- **Subsequent documentation commits:** README formatting, continuation brief, ADP instructions, CiAi integration guide, and documentation index have changed after that baseline. Their exact-head verification is pending; do not reuse run #1001 as evidence for those later commits.
+- **Canonical development implementation baseline:** `414ea8b37fc705296cb8de388e5ed344e1290e17`.
+- **Exact-head Build/Test/Coverage/Pack:** [run #1009](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49079265890) passed on that exact SHA, including restore/build, tests with coverage, package audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging.
+- **Publication:** NuGet publication and public Pages deployment were skipped. This is a verified package and Pages artifact, not a published package or public site.
+- **Sith Policy:** [run #411](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49079265646) failed because the inventory contains four branches: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. The permanent branch model remains `development` + `master`; surplus branches are preserved for owner review and were not deleted.
+- **Documentation refresh in progress:** this document and the continuation brief are being reconciled against the verified implementation baseline. Their resulting commit(s) still require exact-head CI; run #1009 verifies `414ea8b...`, not later documentation commits.
 
 Every meaningful batch must be verified against the exact resulting development SHA. A green run for an earlier commit does not verify a later candidate.
 
@@ -111,7 +111,7 @@ The repository-owned public experience is the **Signal Laboratory**: an offline,
 
 The experience carries the shared 👐 JAZZ HANDS signature and StoryBuilder return link, respects reduced-motion preferences, and displays exact artifact provenance from the Pages build manifest. Pages packaging is not public deployment.
 
-StoryBuilder's development destination register contains `headlessai-signal-laboratory` from [register commit beeaf632](https://github.com/TrentBest/StoryBuilder/commit/beeaf6321b4c09f77b278469c65a2b6fe7f9600f). Its readiness remains `partial` and `canonicalRoute: null` until a separately authorized deployment succeeds and the public route is independently checked.
+StoryBuilder's current development destination register contains `headlessai-signal-laboratory` at [registry commit 10cee553](https://github.com/TrentBest/StoryBuilder/commit/10cee5534e170af7a48e2c872250feee582ea5d0), checked against StoryBuilder development `4ed952367e92b3ef9089d1537b5c5e7aa4ba5ec0`. The destination points to HeadlessAi implementation `414ea8b...` and exact-head run #1009; readiness remains `partial` and `canonicalRoute: null`. StoryBuilder Pages run [#951](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012809) and .NET run [#2216](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012737) both completed successfully; the canonical-branch deployment gate and deploy job were skipped. Do not promote readiness or invent a public route without an independently verified deployment.
 
 - [StoryBuilder shared Pages experience contract — issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
 - [HeadlessAi experience coordination — issue #19](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/19)
