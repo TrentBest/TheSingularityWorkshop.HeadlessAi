@@ -192,14 +192,6 @@ jobs:
       - name: Checkout the fully validated commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Stamp exact source provenance
-        env:
-          GITHUB_SERVER_URL: ${{ github.server_url }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_REF: ${{ github.ref }}
-          GITHUB_SHA: ${{ github.sha }}
-          GITHUB_WORKFLOW: ${{ github.workflow }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
-          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -219,10 +211,6 @@ jobs:
           Path("docs/site/build.json").write_text(json.dumps(manifest, indent=2) + chr(10), encoding="utf-8")
           PY
       - name: Verify static portal and shared Workshop contract
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_SHA: ${{ github.sha }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
           test -s docs/site/index.html
