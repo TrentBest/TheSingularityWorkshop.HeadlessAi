@@ -32,7 +32,7 @@ Reference: [OpenAI Responses API](https://platform.openai.com/docs/api-reference
 - Endpoint: configure the full model-specific URL, such as https://generativelanguage.googleapis.com/v1beta/models/MODEL:generateContent
 - Optional settings: system_instruction, temperature, top_p, max_output_tokens
 - Authentication: provide x-goog-api-key through a request-time header provider. Keep secret values out of source-controlled profile settings.
-- Extracts candidate text and usage metadata. If a candidate supplies `finishReason`, only `STOP` is accepted for this text-only adapter; other finish reasons and function-call parts are rejected. Blocked/no-text responses fail rather than becoming empty success.
+- Extracts candidate text, the accepted finish reason, and usage metadata. If a candidate supplies `finishReason`, only `STOP` is accepted for this text-only adapter; other finish reasons and function-call parts are rejected. Blocked/no-text responses fail rather than becoming empty success.
 
 Reference: [Gemini generateContent REST API](https://ai.google.dev/api/generate-content).
 
