@@ -45,18 +45,43 @@ public sealed class OpenAiResponsesAdapter : IHeadlessAiAdapter
 
     private static string ExtractText(JsonElement root)
     {
+        if (root.ValueKind != JsonValueKind.Object)
+            throw new InvalidDataException("OpenAI Responses API returned an invalid response envelope.");
+
+        if (root.TryGetProperty("status", out var responseStatus) &&
+            (responseStatus.ValueKind != JsonValueKind.String ||
+             !string.Equals(responseStatus.GetString(), "completed", StringComparison.Ordinal)))
+            throw new InvalidDataException("OpenAI Responses API did not complete the response.");
+
         if (root.TryGetProperty("output", out var output) && output.ValueKind == JsonValueKind.Array)
         {
             var text = new StringBuilder();
             foreach (var item in output.EnumerateArray())
             {
-                if (JsonProviderAdapterHelpers.ReadString(item, "type") != "message" ||
-                    !item.TryGetProperty("content", out var content) || content.ValueKind != JsonValueKind.Array)
+                var itemType = JsonProviderAdapterHelpers.ReadString(item, "type");
+                if (string.Equals(itemType, "function_call", StringComparison.Ordinal))
+                    throw new InvalidDataException("OpenAI Responses API returned a function call; this text adapter does not execute tools.");
+
+                if (!string.Equals(itemType, "message", StringComparison.Ordinal))
                     continue;
+
+                if (item.TryGetProperty("status", out var messageStatus) &&
+                    (messageStatus.ValueKind != JsonValueKind.String ||
+                     !string.Equals(messageStatus.GetString(), "completed", StringComparison.Ordinal)))
+                    throw new InvalidDataException("OpenAI Responses API returned an incomplete message.");
+
+                if (!item.TryGetProperty("content", out var content) || content.ValueKind != JsonValueKind.Array)
+                    continue;
+
                 foreach (var part in content.EnumerateArray())
                 {
-                    if (JsonProviderAdapterHelpers.ReadString(part, "type") == "output_text" &&
-                        part.TryGetProperty("text", out var value) && value.ValueKind == JsonValueKind.String)
+                    var partType = JsonProviderAdapterHelpers.ReadString(part, "type");
+                    if (string.Equals(partType, "refusal", StringComparison.Ordinal))
+                        throw new InvalidDataException("OpenAI Responses API returned a refusal; no text answer was accepted.");
+                    if (!string.Equals(partType, "output_text", StringComparison.Ordinal))
+                        continue;
+
+                    if (part.TryGetProperty("text", out var value) && value.ValueKind == JsonValueKind.String)
                     {
                         if (text.Length > 0)
                             text.AppendLine();
@@ -64,10 +89,11 @@ public sealed class OpenAiResponsesAdapter : IHeadlessAiAdapter
                     }
                 }
             }
+
             if (text.Length > 0)
                 return text.ToString();
         }
-        throw new InvalidDataException("OpenAI Responses API returned no output_text content.");
+        throw new InvalidDataException("OpenAI Responses API returned no completed output_text content.");
     }
 
     private static IReadOnlyDictionary<string, string>? ExtractMetadata(JsonElement root)
