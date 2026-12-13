@@ -11,7 +11,7 @@
 
 HeadlessAi is a standalone .NET 10 library for bounded, explicit HTTP invocation against configured AI-capable endpoints. It separates provider protocol mapping and transport safeguards from application policy.
 
-The canonical development implementation currently includes:
+The canonical development implementation currently includes the following capabilities (the request-snapshot addition is awaiting exact-head CI for this change):
 
 - Immutable endpoint profiles and reusable agent templates.
 - Constructor-based composition and the additive `HeadlessAi.Configure(...)` fluent facade.
@@ -19,6 +19,7 @@ The canonical development implementation currently includes:
 - Raw-text, delegate, JSON, OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters.
 - Request cancellation, configured timeouts, bounded successful response buffering, and bounded non-success response excerpts.
 - Normalized response content and supported provider usage metadata.
+- `HeadlessAiRequestSnapshot` v1: immutable provider-neutral input snapshot, canonical UTF-8 JSON, ordinal metadata ordering, and a defensive-copy SHA-256 fingerprint. This is not a task envelope, provider-specific wire payload, execution receipt, or authority grant; see [Canonical request snapshots](request-snapshots.md).
 - Deterministic provider fixture tests, package verification, quickstart compilation, and clean-consumer verification.
 - Built-in provider adapters accept only completed plain-text outcomes: OpenAI rejects non-completed status, refusals, malformed response shapes, and action-call items; Gemini rejects non-`STOP` finish reasons, function calls, and malformed structures; Anthropic rejects non-`end_turn`/`stop_sequence` outcomes, refusal/tool-use blocks, and malformed structures. These adapters do not execute tools or resume truncated/paused turns.
 
@@ -54,7 +55,7 @@ Sith Policy is expected to remain non-compliant while the two surplus branches e
 
 [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. Its head is `c8d4002d17754f9c68331d4c8042c08109a97168`; GitHub compare last checked 2026-12-13 reports 349 commits ahead and a divergent history against canonical `development`; see the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration) for the current behind count. Merge base: `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The PR is not mergeable. Its description's earlier 319/0 comparison is stale. The candidate changes 47 files (+7,448 / -363).
 
-The candidate introduces a substantial, separately testable domain:
+The candidate introduces a substantial, separately testable domain. A narrow provider-neutral request snapshot now exists on canonical development; the remaining envelope, executor, attributed result, evidence contexts, comparison, and binary framing are still candidate-only:
 
 - Bounded agent-turn envelopes and immutable canonical request snapshots.
 - SHA-256 request/comparison fingerprints.
@@ -72,6 +73,14 @@ The candidate's historical passing checks do not verify current development and 
 ### PR #16 — ecosystem adoption assessment
 
 [PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) is a draft/open documentation candidate. Its recommendations are advisory. It does not authorize changes to consumer repositories or new package dependencies.
+
+## Latest source change awaiting verification
+
+- `HeadlessAiRequestSnapshot.cs` and deterministic tests were added on `development`.
+- Canonical JSON fixes schema/version/property order and sorts metadata keys ordinally; `sha256:` fingerprints the exact canonical UTF-8 bytes. Returned bytes are defensive copies.
+- The fingerprint excludes endpoint profiles, provider-specific wire bodies, headers, credentials, and responses. It proves neither execution nor authority.
+- The updated domain-completeness plan and this brief distinguish the implemented input snapshot from the still-proposed full agent-turn envelope.
+- The current head's exact-head Build/Test/Coverage/Pack run must pass before this addition is reported verified.
 
 ## Exact canonical verification checkpoint
 
