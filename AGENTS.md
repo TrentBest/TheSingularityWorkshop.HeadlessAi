@@ -33,7 +33,7 @@ Work directly on `development`. Do not create persistent feature or handoff bran
 
 ## HeadlessAi-specific boundary
 
-HeadlessAi is the configured endpoint invocation and provider-protocol adapter layer. Preserve the host-owned boundary: the host supplies task intent and credentials and decides what returned content means and what happens next. Do not add a conversation store, workflow scheduler, retry loop, tool execution, repository mutation, permission system, or action executor unless the owner explicitly changes the architecture and the implementation is designed and verified accordingly.
+HeadlessAi is the configured endpoint invocation and provider-protocol adapter layer. In the Workshop Autonomous Development Pipeline (ADP), CiAi is the development-pipeline authority and assigns/oversees repository work; HeadlessAi supplies the bounded LLM invocation and, when implemented, resumable one-shot turn contracts. The authenticated host and FSM_Execution retain task lifecycle, evidence acceptance, scheduling, authorization, repository operations, and consequential execution. Preserve the host-owned boundary: the host supplies task intent and credentials and decides what returned content means and what happens next. Do not add a durable conversation store, workflow scheduler, autonomous retry loop, tool execution, repository mutation, permission system, or action executor unless the owner explicitly changes the architecture and the implementation is designed and verified accordingly.
 
 Treat provider responses, metadata, error bodies, and model-produced content as untrusted input. Keep request/response bounds, cancellation, timeout, credential handling, diagnostic redaction, and provider-specific protocol behavior explicit. Do not claim exactly-once invocation or durable idempotency: those policies belong to the host/orchestrator unless a verified contract says otherwise.
 
@@ -41,8 +41,8 @@ Treat provider responses, metadata, error bodies, and model-produced content as 
 
 - ProtocolAi owns application-defined vocabulary and symbol identity.
 - GrammarAi owns grammar structure and composition over externally owned protocol references.
-- CommandAi owns versioned command-proposal representation and its codec.
-- HeadlessAi owns configured AI endpoint request/response communication.
+- CommandAi owns the generic versioned command-proposal representation and its codec; HeadlessAi must not create a competing operation-proposal schema or codec.
+- HeadlessAi owns configured AI endpoint request/response communication and bounded provider-turn invocation contracts when those contracts are implemented and verified.
 - The consuming host owns interpretation, trust decisions, policy, authorization, approval, memory/state, and execution.
 
 Do not add sibling package dependencies merely because capabilities compose. Verify the actual public contracts and dependency direction first. Never imply that a valid identity, grammar, proposal, or model response grants authority or executes an action.
@@ -53,7 +53,7 @@ Do not add sibling package dependencies merely because capabilities compose. Ver
 - Report exact commit, commands/workflows, pass/fail outcomes, and remaining coverage gaps.
 - A build is not proof of release readiness; a green badge is not an explanation of test scope.
 - Do not claim live-provider interoperability unless it was actually exercised with the relevant provider and safe test credentials.
-- CiAi is outside the scope of these repositories unless the owner explicitly expands the task.
+- CiAi is the authority overseeing the Workshop ADP. Coordinate HeadlessAi's assigned LLM-turn capability with CiAi's current acceptance criteria and CommandAi's proposal contract. Do not implement CiAi policy, provider-evidence acceptance, host authorization, or workflow lifecycle inside HeadlessAi. Report exact-source evidence to CiAi; a successful provider call is not an ADP acceptance verdict.
 
 ---
 
