@@ -36,6 +36,7 @@ These source-checked pages explain the public core and provider-adapter contract
 | HeadlessAiAgentTemplate | [Type guide](docs/types/HeadlessAiAgentTemplate.md) | [UML](docs/UML/HeadlessAiAgentTemplateUML.md) |
 | HeadlessAiProfile | [Type guide](docs/types/HeadlessAiProfile.md) | [UML](docs/UML/HeadlessAiProfileUML.md) |
 | HeadlessAiInput | [Type guide](docs/types/HeadlessAiInput.md) | [UML](docs/UML/HeadlessAiInputUML.md) |
+| HeadlessAiRequestSnapshot | [Type guide](docs/types/HeadlessAiRequestSnapshot.md) | [UML](docs/UML/HeadlessAiRequestSnapshotUML.md) |
 | HeadlessAiOutput | [Type guide](docs/types/HeadlessAiOutput.md) | [UML](docs/UML/HeadlessAiOutputUML.md) |
 | HeadlessAiHttpException | [Type guide](docs/types/HeadlessAiHttpException.md) | [UML](docs/UML/HeadlessAiHttpExceptionUML.md) |
 | IHeadlessAiAdapter | [Type guide](docs/types/IHeadlessAiAdapter.md) | [UML](docs/UML/IHeadlessAiAdapterUML.md) |
