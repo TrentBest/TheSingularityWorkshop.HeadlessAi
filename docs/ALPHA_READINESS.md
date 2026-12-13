@@ -11,24 +11,13 @@
 
 
 
-## Phone-first release review — 2026-10-22 UTC
+## Current development checkpoint — 2026-12-13 UTC
 
-Start with the [Release Review Brief](RELEASE_REVIEW_BRIEF.md) for the concise current contract, package boundaries, top remaining risks, and a guided reading order. It is a review aid, not a substitute for the checks below and not authorization to publish.
+The last verified pre-fluent baseline was `a9c2011772b90f7bcfc3823948d7556018c350f6`, validated by [workflow run #48948641850](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48948641850). That run passed build, tests, coverage, package audit, clean-consumer verification, and Pages artifact packaging. Public Pages deployment and NuGet publication were skipped.
 
-Latest candidate checkpoint: [a6e910b5ea6df2e5c85357fc92c176633b2da34e](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/a6e910b5ea6df2e5c85357fc92c176633b2da34e). CI evidence: [workflow run #39725666027](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/39725666027). Current readiness estimate: **65%** (qualitative working estimate, not a test metric). Recheck CI on the exact final candidate after all changes.
+The fluent configuration facade and its deterministic tests have since been added to `development`. They are **not yet an exact-head verified candidate** until CI completes for the new commit. Do not reuse the earlier green run as evidence for the newer source. The Pages workflow requires an owner-triggered `workflow_dispatch` with `deploy_pages=true`; package publication remains disabled.
 
-## Latest verified CI baseline — 2026-10-22 UTC
-
-**Latest green `development` commit:** `708c8ed34f318e32362165eb8d1fb3fa01a865e1`. This supersedes the older candidate recorded below in prior audit history.
-
-- [x] GitHub Actions run [#39724307272](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/39724307272) passed for this exact commit.
-- [x] The workflow verifies restore, Release build, automated tests/coverage, package creation, packed-artifact audit, and artifact upload.
-- [x] The packed-artifact audit checks the assembly, XML docs, README, license metadata, package ID/version, internal documentation, gallery, and SVG assets.
-- [x] Publication remains hard-disabled by `if: ${{ false }}`; manual dispatch cannot publish the package.
-- [x] GitHub Actions references are pinned to immutable commit SHAs.
-- [ ] Human API/contract/security/package review remains required; a green CI run is not release approval.
-
-**Assessment:** this is the latest verified green baseline, not yet a publication-approved release candidate. Any subsequent commit—including this readiness-document update—must pass CI before its new head is treated as verified. Keep HeadlessAi independently releasable; do not hold its core alpha for streaming, multimodal support, orchestration, or the optional ProtocolAi/GrammarAi bridge.
+Human API/contract/security/package review remains required. A green CI run is not release approval, and no release or deployment is implied by this readiness document.
 
 ## Release ambition
 
