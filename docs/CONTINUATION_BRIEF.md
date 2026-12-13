@@ -7,81 +7,106 @@
 
 # Continuation Brief — HeadlessAi
 
-## Purpose
+## Mission and domain
 
-HeadlessAi is a standalone .NET HTTP-agent toolkit. It configures endpoint-specific HTTP requests and responses and lets hosts create lightweight agent instances from reusable profiles/templates. It is not itself a model, workflow engine, permission system, memory store, or execution loop.
+HeadlessAi is a standalone .NET 10 library for bounded, explicit HTTP invocation against configured AI-capable endpoints. It separates provider protocol mapping and transport safeguards from application policy.
 
-## Architecture invariants
+The canonical development implementation currently includes:
 
-- Keep endpoint-specific schemas explicit; do not force all providers into one JSON body.
-- Share an injected HttpClient; agent instances must not own independent connection pools.
-- Keep ProtocolAi and GrammarAi optional. HeadlessAi must work without them and must not depend on TheForge, FSM_COS, or FSM_API.
-- The host owns roles, memory, scheduling, permissions, budgets, validation, tool mediation, and consequential actions.
-- Treat model output as untrusted data, never as permission to execute.
-- Use request-time header providers for rotating secrets; avoid secret-bearing diagnostics.
-- Bound response bodies, timeouts, and cancellation behavior.
-- Never claim token savings, accuracy, hallucination reduction, or performance improvement without reproducible measurements.
-- Never publish to NuGet without explicit user approval. CI publication must remain disabled by default.
+- Immutable endpoint profiles and reusable agent templates.
+- Constructor-based composition and the additive `HeadlessAi.Configure(...)` fluent facade.
+- Host-injected, reusable `HttpClient`; optional request-time header provider for host-managed credentials.
+- Raw-text, delegate, JSON, OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters.
+- Request cancellation, configured timeouts, bounded successful response buffering, and bounded non-success response excerpts.
+- Normalized response content and supported provider usage metadata.
+- Deterministic provider fixture tests, package verification, quickstart compilation, and clean-consumer verification.
 
-## Current repository structure
+The current provider adapters are text-oriented. Streaming, rich multimodal exchanges, full provider tool semantics, automatic retries, durable conversations, and autonomous multi-turn loops are not implemented in canonical development.
 
-- src/TheSingularityWorkshop.HeadlessAi/: library contracts and provider adapters.
-- tests/TheSingularityWorkshop.HeadlessAi.Tests/: deterministic fixture-based tests.
-- benchmarks/TheSingularityWorkshop.HeadlessAi.Benchmarks/: local BenchmarkDotNet baselines.
-- docs/: problem domain, theory, architecture, usage, provider adapter, security, performance, use cases, measurement, and roadmap documentation.
-- .github/workflows/build.yml: restore, Release build, tests, coverage/Codecov, package pack, and artifact upload; no publish step enabled.
+## Authority and ownership invariants
 
-## Current implementation slice
+- HeadlessAi owns endpoint profiles, adapter protocol mapping, one HTTP invocation, transport bounds, and normalized response extraction.
+- The host owns endpoint trust/allowlists, credentials, task intent, concurrency, budgets, memory, semantic validation, authorization, tool mediation, audit, and consequential actions.
+- Model output is untrusted data, never an approval or capability grant.
+- The host supplies and owns `HttpClient`; redirect behavior and outbound destination policy must be explicitly controlled by the host.
+- ProtocolAi and GrammarAi remain optional; HeadlessAi must remain independently usable without them.
+- Do not add a package dependency merely because two capabilities compose at the application layer.
+- No automatic retry of potentially billable POST requests.
+- Never publish NuGet, deploy Pages, merge PRs, delete branches, or rewrite canonical refs without explicit owner authorization for that operation.
 
-- Endpoint profiles and reusable agent templates.
-- Additive `HeadlessAi.Configure(...)` fluent facade; `BuildTemplate()` and `Build(HttpClient)` compose the same validated profile/template contracts. The host still owns and injects `HttpClient`; request-time secrets remain behind `IHeadlessAiRequestHeaderProvider`.
-- Raw text, delegate-based, and JSON adapter extension points.
-- Direct HTTP adapters for OpenAI Responses, Gemini generateContent, and Anthropic Messages.
-- Request-time header resolution, cancellation, timeouts, and bounded response bodies.
-- Usage metadata extraction for supported response fields.
-- Fixture-based provider request/response tests.
-- BenchmarkDotNet project and CI coverage/pack workflow.
+## Repository and branch posture
 
-The built-in adapters currently focus on basic text requests. Streaming, rich multimodal inputs, full provider tool semantics, broad error-envelope normalization, explicit redirect policy, retry policy, and host-level rate/cost budgets remain future work or host responsibilities.
+Canonical implementation work is on `development`. The permanent branch model is exactly `development` and `master`.
 
-## Current branch and review posture
+Current observed inventory:
 
-Canonical implementation work remains on `development`; the permanent branch model is exactly `development` and `master`. The live inventory currently contains four branches: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. Sith Policy correctly reports non-compliance until the two extra branches are dispositioned by the owner. No branch has been deleted.
+- `development`: `b5e45df6e513405c0c36af700d6ca0f8971b902a`
+- `master`: `0427d4d9040d739c8d1b22cf0a5dd27940ba61a1`
+- `feature/resumable-agent-turn-integration`: `c8d4002d17754f9c68331d4c8042c08109a97168`
+- `docs/headlessai-ecosystem-adoption-assessment`: `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1`
 
-- **PR #13** is a draft/open review candidate for the resumable agent-turn contracts and Signal Laboratory experience. It is not part of canonical `development`. As of 2026-12-12 it spans 47 changed files and compares 349 commits ahead / 1 behind current `development`; do not treat it as a routine merge or merge the entire snapshot without deliberate reconciliation.
-- **PR #16** is the draft/open ecosystem adoption assessment. Its recommendations are advisory; they do not authorize consumer dependency changes or implementation in other repositories.
-- The PR #13 candidate's exact-head build/test/coverage, non-publishing package audit, clean-consumer build, and Pages artifact validation have passed. This does not make the candidate merged, released, or deployed.
-- The canonical `development` Pages entrypoint now uses the Signal Laboratory experience: cinematic opening, animated signal path, deterministic interactive protocol fixtures, trust-boundary explanation, and links to the actual implementation. The page is self-contained and explicitly makes no live provider calls or credential use. Its content was selectively adapted from the draft PR experience; agent-turn/provenance/binary-frame claims were removed because those contracts are not canonical `development` implementation. StoryBuilder coordination is tracked in [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21).
+Sith Policy is expected to remain non-compliant while the two surplus branches exist. Preserve them for owner review; do not delete or merge them autonomously.
 
-Canonical `development` Pages pushes may validate and upload an artifact, but they do not publish the public site. Deployment requires an explicit `workflow_dispatch` with `deploy_pages=true`; the input defaults to false. NuGet publication remains disabled by default and still requires explicit owner authorization.
+## Open review candidates
 
-Latest code + Pages implementation checkpoint (before this continuation-brief-only follow-up): `aaa2b329c5e8dd0be6e90af87c0b458f467d6f9a`. Build/test/coverage/pack run [#49075933940](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49075933940) is queued; the prior verified baseline is `a9c2011772b90f7bcfc3823948d7556018c350f6` / [run #48948641850](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48948641850). Do not mark the fluent API or new Pages artifact verified until the exact latest head completes CI.
+### PR #13 — resumable agent-turn contracts
 
-Do not merge, publish, deploy, delete branches, or rewrite refs without the owner's explicit authorization for that operation. After every meaningful batch, verify CI against the exact current branch head and report what did and did not run.
+[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. Its head is `c8d4002d17754f9c68331d4c8042c08109a97168`; its base is an older development commit and GitHub currently reports the PR as not mergeable. It changes 47 files (+7,448 / -363).
 
-## Next logical work
+The candidate introduces a substantial, separately testable domain:
 
-1. Run CI on exact latest head `aaa2b329c5e8dd0be6e90af87c0b458f467d6f9a` and fix all warnings/errors; confirm `pages-deploy` remains skipped.
-2. Audit provider adapters against current official endpoint schemas and add malformed/error-envelope fixtures.
-3. Audit package metadata, XML docs, license, changelog, repository links, and packed package contents.
-4. Expand benchmark cases and capture a baseline; do not convert intended performance into claims.
-5. Design optional ProtocolAi/GrammarAi evaluation harness and collect reproducible token/quality results.
-6. Decide and document retry, redirect, concurrency, and budget boundaries before implementation.
-7. Keep NuGet publication disabled until the user explicitly approves a release.
+- Bounded agent-turn envelopes and immutable canonical request snapshots.
+- SHA-256 request/comparison fingerprints.
+- One-shot provider turn execution and attributed result contracts.
+- Untrusted structured operation proposals.
+- Host-accepted CiAi report and source-artifact provenance contexts.
+- Comparison snapshots and binary framing over `FSM_Serialization.IBinaryStream`.
+- Provider failure handling and expanded deterministic tests.
+- A candidate Signal Laboratory Pages experience.
+
+**Do not merge the PR wholesale.** Review each contract and its tests against the current core. In particular, the binary codec introduces a compile-time `FSM_Serialization` dependency and the candidate workflow uses a separate development-source checkout plus an exact published-package verification path. Confirm that the dependency is approved, correctly versioned, and consistent with the Workshop package publication cascade before integrating it. The host must remain the authority for accepting CI evidence; a HeadlessAi value object can validate structure and binding but cannot authenticate the provider's verdict.
+
+The candidate's historical passing checks do not verify current development and do not authorize integration.
+
+### PR #16 — ecosystem adoption assessment
+
+[PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) is a draft/open documentation candidate. Its recommendations are advisory. It does not authorize changes to consumer repositories or new package dependencies.
+
+## Exact canonical verification checkpoint
+
+- **Development HEAD:** `b5e45df6e513405c0c36af700d6ca0f8971b902a`.
+- **Build/Test/Coverage/Pack:** [run #1001](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49078017424) passed, including package audit, quickstart, clean-consumer build, and Pages artifact packaging.
+- **Publication:** NuGet publication and public Pages deployment were skipped.
+- **Sith Policy:** [run #403](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49078017103) failed because four branches remain.
+- **Package state:** a successful pack is a verification artifact, not a published NuGet release.
+
+After every meaningful source or documentation batch, verify CI against the exact resulting development head. Do not report a queued run as passing.
+
+## StoryBuilder and Pages coordination
+
+HeadlessAi's repository-owned visitor experience is the **Signal Laboratory**: a deterministic, offline teaching instrument for endpoint invocation, provider protocol adaptation, normalized response handling, and the host trust boundary. It does not call live providers, use credentials, or execute the .NET assembly in the browser.
+
+The canonical Pages workflow validates and packages the static artifact. The artifact includes a build provenance manifest and a page surface that displays its source SHA and workflow run. Packaging is not public deployment.
+
+StoryBuilder's development destination register contains `headlessai-signal-laboratory`; the latest register evidence refresh is [StoryBuilder commit beeaf632](https://github.com/TrentBest/StoryBuilder/commit/beeaf6321b4c09f77b278469c65a2b6fe7f9600f). The destination remains `readiness: partial` with `canonicalRoute: null` until deployment is explicitly authorized and independently verified.
+
+- [StoryBuilder shared Pages experience contract — issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
+- [HeadlessAi experience coordination — issue #19](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/19)
+
+StoryBuilder owns shared narrative continuity, roster registration, and navigation. HeadlessAi owns its source-grounded content and artifact evidence. Do not claim a public deployment or live behavior from an uploaded artifact.
+
+## Next engineering sequence
+
+1. Keep the public API and source documentation synchronized; validate every example against current signatures.
+2. Audit provider protocol success and failure envelopes, malformed content, usage metadata, and cancellation with deterministic fixtures.
+3. Review endpoint/redirect and outbound-network trust boundaries; keep transport policy host-owned and explicit.
+4. Audit package metadata, README rendering, XML docs, changelog, license, and packed contents.
+5. Reconcile PR #13 in small reviewed slices, beginning with the one-shot turn contracts; defer binary serialization until the dependency/publication contract is proven.
+6. Expand reproducible offline benchmarks; make no performance or token-savings claims without measurements.
+7. Keep CiAi's evidence acceptance, authorization, and autonomous workflow lifecycle outside HeadlessAi.
+8. Obtain explicit owner approval before merge, branch deletion, release, NuGet publication, or Pages deployment.
 
 ---
 
-## Latest canonical checkpoint — 2026-12-13 UTC
-
-- **Canonical development HEAD:** `107e7fef68bded67d8280651799a6e553b3b84f2`, commit message: `Clarify fluent example credential provider reuse`.
-- **Exact-head verification:** [Build, Test, Coverage, and Pack run #993](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49076195877) completed successfully. The verification and Pages artifact packaging jobs passed; NuGet publication and public Pages deployment were skipped. The clean .NET 10 consumer build completed with zero warnings and zero errors. The uploaded package is a review artifact, not a published release.
-- **Sith Policy:** [run #395](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49076195741) failed because four persistent branches remain. The current inventory and owner-controlled dispositions are recorded in [BRANCH_RECONCILIATION.md](BRANCH_RECONCILIATION.md). No branch was deleted.
-- **PR #13:** draft/open, head `c8d4002d17754f9c68331d4c8042c08109a97168`; currently 349 commits ahead / 19 behind canonical development. Its earlier exact-head evidence does not verify the current canonical development head. The branch is divergent and must not be merged wholesale.
-- **PR #16:** draft/open, head `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1`; currently 8 commits ahead / 19 behind development. Its ecosystem recommendations remain advisory.
-- **StoryBuilder coordination:** HeadlessAi's public identity remains the Signal Laboratory: a repository-owned instrument for explaining provider invocation, protocol adaptation, trust boundaries, and failure behavior. The shared Workshop Pages grammar is tracked in [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26); HeadlessAi's role-specific request is [issue #19](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/19). StoryBuilder owns shared navigation and roster registration; HeadlessAi owns its source-grounded content and evidence. The current workflow only validates and packages the static Pages artifact. Do not claim a new public deployment or canonical visitor-map registration until those actions are separately verified.
-- **Next engineering focus:** keep the provider invocation boundary small and provider-neutral; audit adapter protocol/error edge cases and security constraints against source and deterministic fixtures; then reconcile any useful PR #13 contracts in small reviewed slices. Durable workflow lifecycle, independent evidence acceptance, authorization, budgets, idempotency, repository operations, and consequential actions remain host / FSM_Execution responsibilities.
-
-No merge, release, NuGet publication, Pages deployment, branch deletion, or canonical-ref rewrite has been performed.
-  
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
