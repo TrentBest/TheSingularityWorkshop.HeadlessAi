@@ -68,6 +68,33 @@ In plain language, the profile records where and how to call; the adapter speaks
 
 **Changing providers means changing the protocol configuration, not just swapping the URL.** Use a matching adapter when available, or provide a custom adapter for the endpoint's documented HTTP contract. HeadlessAi's core contracts do not need to know which model a service runs. A provider-specific adapter may need a model identifier as endpoint configuration, but that identifier remains data—not a HeadlessAi model type.
 
+## Fluent configuration API
+
+The fluent facade composes the same validated profile and template contracts while making the endpoint and protocol explicit. It does not create an HTTP transport or store credentials.
+
+```csharp
+using var httpClient = new HttpClient();
+
+var agent = HeadlessAi.Configure(
+        "research",
+        new Uri("https://api.openai.com/v1/responses"),
+        new OpenAiResponsesAdapter())
+    .WithSetting("model", "your-model")
+    .WithSetting("instructions", "Answer in one concise paragraph.")
+    .WithSetting("max_output_tokens", "256")
+    .WithHeaderProvider(new EnvironmentBearerHeaderProvider())
+    .WithTimeout(TimeSpan.FromSeconds(30))
+    .WithMaxResponseBytes(1_000_000)
+    .Build(httpClient);
+
+var result = await agent.SendAsync(new HeadlessAiInput("Explain an HTTP endpoint."));
+Console.WriteLine(result.Content);
+```
+
+`BuildTemplate()` is available when you want to reuse the composed configuration to create multiple lightweight callers. `Build(httpClient)` is shorthand for building a template and creating one caller. The supplied `HttpClient` remains host-owned and should be reused. `WithDefaultHeader` is intended for non-secret defaults; use `WithHeaderProvider` for credentials or rotating values. HTTP endpoints are rejected unless `AllowInsecureHttp()` is explicitly selected, which is intended for trusted local/test services.
+
+The original constructor-based API shown above remains supported; the fluent facade is additive.
+
 ## Built-in direct-HTTP adapters
 
 - `OpenAiResponsesAdapter` targets the OpenAI Responses API and reads model and optional generation settings from the profile.
