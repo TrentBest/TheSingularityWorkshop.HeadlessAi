@@ -62,8 +62,10 @@ public sealed class OpenAiResponsesAdapter : IHeadlessAiAdapter
                     throw new InvalidDataException("OpenAI Responses API returned a malformed output item.");
 
                 var itemType = JsonProviderAdapterHelpers.ReadString(item, "type");
-                if (itemType is "function_call" or "function_call_output")
-                    throw new InvalidDataException("OpenAI Responses API returned a function call; this text adapter does not execute tools.");
+                if (itemType is not null &&
+                    (itemType.EndsWith("_call", StringComparison.Ordinal) ||
+                     itemType.EndsWith("_call_output", StringComparison.Ordinal)))
+                    throw new InvalidDataException("OpenAI Responses API returned a tool/action call; this text adapter does not execute tools.");
 
                 if (!string.Equals(itemType, "message", StringComparison.Ordinal))
                     continue;
