@@ -197,6 +197,16 @@ public sealed class ProviderAdapterTests
     }
 
     [Fact]
+    public async Task OpenAiResponsesAdapter_RejectsWebSearchCallMixedWithText()
+    {
+        await AssertRejectedAsync(
+            new OpenAiResponsesAdapter(),
+            "https://api.openai.com/v1/responses",
+            """{"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":"partial"}]},{"type":"web_search_call","id":"search-1","status":"completed"}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test" });
+    }
+
+    [Fact]
     public async Task GeminiAdapter_RejectsMaxTokenPartialCandidate()
     {
         await AssertRejectedAsync(
@@ -212,6 +222,16 @@ public sealed class ProviderAdapterTests
             new GeminiGenerateContentAdapter(),
             "https://generativelanguage.googleapis.com/v1beta/models/model-test:generateContent",
             """{"candidates":[{"content":{"parts":[{"text":"partial"},{"functionCall":{"name":"run","args":{}}}]},"finishReason":"STOP"}]}""");
+    }
+
+    [Fact]
+    public async Task AnthropicAdapter_RejectsWebSearchToolUseMixedWithText()
+    {
+        await AssertRejectedAsync(
+            new AnthropicMessagesAdapter(),
+            "https://api.anthropic.com/v1/messages",
+            """{"stop_reason":"tool_use","content":[{"type":"text","text":"partial"},{"type":"web_search_tool_use","id":"search-1","name":"web_search","input":{}}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
     }
 
     [Fact]
