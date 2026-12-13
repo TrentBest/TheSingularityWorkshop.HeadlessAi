@@ -21,7 +21,8 @@ These adapters use documented HTTP JSON contracts directly and add no provider S
 - Optional settings: instructions, max_output_tokens, temperature, top_p, store
 - Optional per-input metadata: previous_response_id
 - Authentication: provide Authorization: Bearer ... through a request-time header provider. Keep secret values out of source-controlled profile settings.
-- Extracts output_text content and response/model/status/token-usage metadata.
+- Extracts `output_text` content and response/model/status/token-usage metadata.
+- Accepts a response only when any supplied top-level/message status is `completed`; refusal blocks and function-call output are rejected rather than exposed as plain text.
 
 Reference: [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses/create).
 
@@ -31,7 +32,7 @@ Reference: [OpenAI Responses API](https://platform.openai.com/docs/api-reference
 - Endpoint: configure the full model-specific URL, such as https://generativelanguage.googleapis.com/v1beta/models/MODEL:generateContent
 - Optional settings: system_instruction, temperature, top_p, max_output_tokens
 - Authentication: provide x-goog-api-key through a request-time header provider. Keep secret values out of source-controlled profile settings.
-- Extracts candidate text and usage metadata. If no candidate text is returned, it reports a blocked/no-text condition instead of inventing an empty success.
+- Extracts candidate text and usage metadata. If a candidate supplies `finishReason`, only `STOP` is accepted for this text-only adapter; other finish reasons and function-call parts are rejected. Blocked/no-text responses fail rather than becoming empty success.
 
 Reference: [Gemini generateContent REST API](https://ai.google.dev/api/generate-content).
 
@@ -43,6 +44,7 @@ Reference: [Gemini generateContent REST API](https://ai.google.dev/api/generate-
 - Optional settings: system, temperature, top_p, top_k
 - Headers: configure x-api-key and anthropic-version (for example, 2023-06-01); use a request-time header provider for the secret API key and keep it out of source-controlled profile settings.
 - Extracts text blocks and message/model/stop-reason/token-usage metadata.
+- Accepts only `end_turn` or `stop_sequence` when `stop_reason` is supplied; truncation, refusal, pause, and tool-use outcomes are rejected by the plain-text adapter.
 
 Some current Claude model families reject sampling parameters such as temperature or top_p. Leave them unset unless supported by the selected model.
 
@@ -55,7 +57,7 @@ Reference: [Anthropic Messages API](https://platform.claude.com/docs/en/api/http
 - JsonHeadlessAiAdapter handles UTF-8 JSON serialization/parsing while leaving request shape, response extraction, and optional metadata extraction explicit.
 - A dedicated adapter type is preferable when an endpoint protocol becomes stable, has multiple options, or needs extensive fixture tests.
 
-The agent applies the profile endpoint and method after request construction, so the profile remains the authority for where the request is sent. These built-in adapters cover simple text requests only; multi-turn histories, images/audio/video, streaming, tools, and provider-specific structured-output features remain explicit future work or custom-adapter responsibilities.
+The agent applies the profile endpoint and method after request construction, so the profile remains the authority for where the request is sent. These built-in adapters cover simple text requests only. They do not execute provider tools or automatically continue truncated/paused responses; the host must decide what to do with those outcomes. Multi-turn histories, images/audio/video, streaming, and provider-specific structured-output features remain explicit future work or custom-adapter responsibilities.
 
 ## Design rule
 
