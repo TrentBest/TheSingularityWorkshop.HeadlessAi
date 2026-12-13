@@ -58,8 +58,11 @@ public sealed class OpenAiResponsesAdapter : IHeadlessAiAdapter
             var text = new StringBuilder();
             foreach (var item in output.EnumerateArray())
             {
+                if (item.ValueKind != JsonValueKind.Object)
+                    throw new InvalidDataException("OpenAI Responses API returned a malformed output item.");
+
                 var itemType = JsonProviderAdapterHelpers.ReadString(item, "type");
-                if (string.Equals(itemType, "function_call", StringComparison.Ordinal))
+                if (itemType is "function_call" or "function_call_output")
                     throw new InvalidDataException("OpenAI Responses API returned a function call; this text adapter does not execute tools.");
 
                 if (!string.Equals(itemType, "message", StringComparison.Ordinal))
@@ -75,6 +78,9 @@ public sealed class OpenAiResponsesAdapter : IHeadlessAiAdapter
 
                 foreach (var part in content.EnumerateArray())
                 {
+                    if (part.ValueKind != JsonValueKind.Object)
+                        throw new InvalidDataException("OpenAI Responses API returned a malformed message content part.");
+
                     var partType = JsonProviderAdapterHelpers.ReadString(part, "type");
                     if (string.Equals(partType, "refusal", StringComparison.Ordinal))
                         throw new InvalidDataException("OpenAI Responses API returned a refusal; no text answer was accepted.");
