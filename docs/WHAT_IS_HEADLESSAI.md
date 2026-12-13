@@ -52,6 +52,16 @@ FSM_REST can support endpoint-recipe authoring, but it is not required to send a
 
 ProtocolAi and GrammarAi are optional companions for applications that need known semantic identities or constrained structures. They are not prerequisites for basic endpoint communication and must not become core dependencies. A parseable or grammar-valid answer can still be false or unsafe.
 
+## HeadlessAi's role in CiAi ADP
+
+CiAi is the authority overseeing the Workshop Autonomous Development Pipeline. HeadlessAi supplies the bounded provider invocation used by an authenticated host; it is not the pipeline controller.
+
+The intended next capability is a resumable sequence of explicit, provenance-linked one-shot model turns. Each turn receives a host-authored bounded request and returns an attributed response. The host decides whether another turn is appropriate and supplies fresh context. HeadlessAi does not own durable conversation state, automatic retries, task scheduling, CI evidence acceptance, repository writes, authorization, or execution.
+
+CommandAi owns the generic command-proposal contract. A model response returned by HeadlessAi remains untrusted until the host validates it against CommandAi and its own policy. CiAi independently evaluates exact-SHA CI evidence; FSM_Execution and the authenticated host own lifecycle and consequential actions.
+
+**Implementation status:** the direct HTTP invocation path is implemented. The resumable turn contracts are under review in [PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) and are not yet canonical development implementation. See [CiAi integration boundaries](ci-ai-integration.md) and the [domain completeness plan](DOMAIN_COMPLETENESS.md).
+
 ## Where to go next
 
 - [Usage guide](usage.md) — use the current constructor-based API.
@@ -61,11 +71,7 @@ ProtocolAi and GrammarAi are optional companions for applications that need know
 
 ---
 
-<p align="center">
-  <a href="https://github.com/TrentBest">
-    <img src="https://github.com/TrentBest.png?size=200" alt="The Singularity Workshop on GitHub" width="200">
-  </a>
-</p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
 
 <p align="center">
   <a href="https://github.com/TrentBest">GitHub</a> ·
