@@ -9,6 +9,12 @@
 
 HeadlessAi provides provider-neutral HTTP invocation primitives with explicit endpoint-specific adapters. This gallery separates the explanatory architecture picture from deterministic fixtures that verify request mapping and failure behavior.
 
+## Pages experience — Signal Laboratory
+
+The repository Pages entrypoint is designed as a short cinematic arrival into the **Signal Laboratory**. It presents an animated host → protocol adapter → endpoint path, an interactive three-adapter fixture viewer, the trust/authority boundary, and links to implementation evidence. The instrument is intentionally offline: no provider credentials, no live network request, and no .NET assembly execution occur in the browser. Public deployment is owner-triggered; CI packaging is not publication.
+
+The Signal Laboratory is an interactive teaching instrument, not a live provider console or a trace of an actual request.
+
 ## Visual tour
 
 ### The endpoint invocation boundary
