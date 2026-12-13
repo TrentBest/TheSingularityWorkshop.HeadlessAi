@@ -244,6 +244,35 @@ public sealed class ProviderAdapterTests
             new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
     }
 
+    [Fact]
+    public async Task OpenAiResponsesAdapter_RejectsMalformedOutputItemShape()
+    {
+        await AssertRejectedAsync(
+            new OpenAiResponsesAdapter(),
+            "https://api.openai.com/v1/responses",
+            """{"status":"completed","output":["not-an-object"]}""",
+            new Dictionary<string, string> { ["model"] = "model-test" });
+    }
+
+    [Fact]
+    public async Task GeminiAdapter_RejectsMalformedCandidateShape()
+    {
+        await AssertRejectedAsync(
+            new GeminiGenerateContentAdapter(),
+            "https://generativelanguage.googleapis.com/v1beta/models/model-test:generateContent",
+            """{"candidates":["not-an-object"]}""");
+    }
+
+    [Fact]
+    public async Task AnthropicAdapter_RejectsMalformedContentBlockShape()
+    {
+        await AssertRejectedAsync(
+            new AnthropicMessagesAdapter(),
+            "https://api.anthropic.com/v1/messages",
+            """{"stop_reason":"end_turn","content":["not-an-object"]}""",
+            new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
+    }
+
     private static async Task AssertRejectedAsync(
         IHeadlessAiAdapter adapter,
         string endpoint,
