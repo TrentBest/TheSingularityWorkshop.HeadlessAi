@@ -164,21 +164,21 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.8rem;color:var(--muted)
       id: "openai-responses",
       endpoint: "Host-configured Responses endpoint",
       auth: "Authorization header via host provider",
-      extract: "completed output_text only",
+      extract: "output_text blocks; status remains metadata",
       body: { model: "configured-model", input }
     },
     gemini: {
       id: "gemini-generate-content",
       endpoint: "Host-configured model-specific URL",
       auth: "x-goog-api-key via host provider",
-      extract: "candidate text; normal STOP finish",
+      extract: "candidate text; finish reason is not gated",
       body: { contents: [{ parts: [{ text: input }] }] }
     },
     anthropic: {
       id: "anthropic-messages",
       endpoint: "Host-configured Messages endpoint",
       auth: "x-api-key + anthropic-version",
-      extract: "text blocks; completed stop reason",
+      extract: "text blocks; stop reason remains metadata",
       body: { model: "configured-model", max_tokens: 1024, messages: [{ role: "user", content: input }] }
     }
   };
