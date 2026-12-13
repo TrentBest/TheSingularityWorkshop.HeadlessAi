@@ -11,7 +11,7 @@ HeadlessAi provides provider-neutral HTTP invocation primitives with explicit en
 
 ## Pages experience — Signal Laboratory
 
-The repository Pages entrypoint is designed as a short cinematic arrival into the **Signal Laboratory**. It presents an animated host → protocol adapter → endpoint path, an interactive three-adapter fixture viewer, the trust/authority boundary, and links to implementation evidence. The instrument is intentionally offline: no provider credentials, no live network request, and no .NET assembly execution occur in the browser. Public deployment is owner-triggered; CI packaging is not publication.
+The repository Pages entrypoint is designed as a short cinematic arrival into the **Signal Laboratory**. It presents an animated host → protocol adapter → endpoint path, an interactive three-adapter fixture viewer that pairs illustrative request bodies with accepted response envelopes and provider-specific completion gates, the trust/authority boundary, and links to implementation evidence. The instrument is intentionally offline: no provider credentials, no live network request, and no .NET assembly execution occur in the browser. Public deployment is owner-triggered; CI packaging is not publication.
 
 The Signal Laboratory is an interactive teaching instrument, not a live provider console or a trace of an actual request.
 
@@ -55,7 +55,7 @@ dotnet test tests/TheSingularityWorkshop.HeadlessAi.Tests/TheSingularityWorkshop
 dotnet pack src/TheSingularityWorkshop.HeadlessAi/TheSingularityWorkshop.HeadlessAi.csproj --configuration Release
 ```
 
-The tests use deterministic HTTP fixtures; they do not require paid live-provider calls. They cover adapter request/response behavior, malformed and empty responses, timeout and response-size boundaries, and invalid settings. A successful fixture test is not proof of compatibility with every provider API variant.
+The tests use deterministic HTTP fixtures; they do not require paid live-provider calls. They cover adapter request/response behavior, completed versus incomplete provider outcomes, refusal and tool-action rejection, malformed response shapes and JSON, empty responses, timeout and response-size boundaries, and invalid settings. A successful fixture test is not proof of compatibility with every provider API variant.
 
 ## Detailed recipe
 
