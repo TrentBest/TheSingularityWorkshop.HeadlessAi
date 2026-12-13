@@ -15,13 +15,13 @@
 
 The verified canonical development head is `2c0a7746c05aa5ce3ef3cbe9334a5f60d38bc3d4`, validated by exact-head [Build, Test, Coverage, and Pack run #1039](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922628). Restore, .NET 10 Release build, tests with coverage, Codecov upload, package pack/audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging all passed.
 
-The same run packaged a `github-pages` artifact; it did **not** deploy the public site. NuGet publication remains deliberately disabled by the workflow. The Pages deployment gate and deploy job were skipped. The packed package is a verification artifact, not a published release.
+The same run packaged a `github-pages` artifact; it did **not** deploy the public site. The preceding documentation candidate was also verified by [run #1044](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49150086462); this readiness refresh will receive its own exact-head CI. NuGet publication remains deliberately disabled by the workflow. The Pages deployment gate and deploy job were skipped. The packed package is a verification artifact, not a published release.
 
 [Sith Policy run #441](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922363) failed because four branches remain: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. The permanent branch pair remains `development` + `master`; surplus branches were preserved for owner review.
 
 The built-in OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters now reject non-completed/refusal/tool-action outcomes and malformed response shapes rather than treating partial text as a successful answer. Gemini's accepted `finish_reason` is exposed as normalized metadata. The Signal Laboratory shows each protocol's illustrative request and accepted response envelope, with its completion gate. The browser experience remains deterministic and offline; it does not call live providers or execute tools.
 
-Human API/contract/security/package review remains required. PR #13 is still a separate draft candidate, 349 commits ahead / 64 behind development, and is not suitable for wholesale integration. StoryBuilder's destination remains `readiness: partial` and `canonicalRoute: null`; its registry evidence must be refreshed to this verified source before any deployment readiness claim.
+Human API/contract/security/package review remains required. PR #13 is still a separate draft candidate. GitHub compare last checked 2026-12-13 reports it 349 commits ahead / 70 behind development; the behind count changes as development advances. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). It is not suitable for wholesale integration. StoryBuilder's destination remains `readiness: partial` and `canonicalRoute: null`; its registry evidence must be refreshed to this verified source before any deployment readiness claim.
 
 A green CI run is not release approval. No NuGet publication, public Pages deployment, PR merge, or branch deletion was performed.
 ## Release ambition
@@ -71,9 +71,9 @@ Use this checklist against the exact candidate commit. Do not infer readiness fr
 ### 1. Build and package
 
 - [x] Restore and Release build succeed with warnings treated as errors (run #1039).
-- [x] Unit tests pass without live provider calls or credentials (run #218).
-- [x] Coverage report is produced and uploaded successfully (run #218).
-- [x] Package is packed and the workflow's packed-package audit succeeds (run #218).
+- [x] Unit tests pass without live provider calls or credentials (run #1039).
+- [x] Coverage report is produced and uploaded successfully (run #1039).
+- [x] Package is packed and the workflow's packed-package audit succeeds (run #1039).
 - [x] CI audit checks the assembly, XML docs, README, license, package ID/version, README portability, architecture visual, and internal README links inside the packed `.nupkg`; manually confirm any packaging details not covered by the audit.
 - [x] Verified candidate SHA recorded and package artifact retained: `2c0a7746c05aa5ce3ef3cbe9334a5f60d38bc3d4`, artifact `headlessai-package` from run #1039.
 
