@@ -48,7 +48,7 @@ These source-checked pages explain the public core and provider-adapter contract
 
 ## AI agent onboarding
 
-Before changing this repository, read [AGENTS.md](AGENTS.md) and the [shared FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md). The agent guide records HeadlessAi's provider-communication boundary, host-owned authority, branch policy, and verification expectations.
+Before changing this repository, read the root-level [CiAi ADP Agent Onboarding contract](AgentOnboarding.md), then [AGENTS.md](AGENTS.md) and the [shared FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md). CiAi requires the onboarding file at the exact target commit before admitting a repository to ADP; it does not grant credentials, approval, or authority. The agent guide records HeadlessAi's provider-communication boundary, CiAi coordination, host-owned authority, branch policy, and verification expectations.
 
 ## Related Workshop tools
 
