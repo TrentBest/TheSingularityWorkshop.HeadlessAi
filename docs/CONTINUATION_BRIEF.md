@@ -52,7 +52,7 @@ Sith Policy is expected to remain non-compliant while the two surplus branches e
 
 ### PR #13 — resumable agent-turn contracts
 
-[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. Its head is `c8d4002d17754f9c68331d4c8042c08109a97168`; GitHub compare last checked 2026-12-13 reports 349 commits ahead and a divergent history against canonical `development`; the behind count changes as development advances. Merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`, and the PR is not mergeable. The behind count changes as development advances; see the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). Its description's earlier 319/0 comparison is stale. The candidate changes 47 files (+7,448 / -363).
+[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. Its head is `c8d4002d17754f9c68331d4c8042c08109a97168`; GitHub compare last checked 2026-12-13 reports 349 commits ahead and a divergent history against canonical `development`; see the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration) for the current behind count. Merge base: `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The PR is not mergeable. Its description's earlier 319/0 comparison is stale. The candidate changes 47 files (+7,448 / -363).
 
 The candidate introduces a substantial, separately testable domain:
 
