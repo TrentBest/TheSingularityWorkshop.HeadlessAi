@@ -101,7 +101,7 @@ The candidate's previous successful CI evidence does not verify canonical develo
 - **Exact-head Build/Test/Coverage/Pack:** [run #1039](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922628) passed on that exact SHA, including restore/build, tests with coverage, Codecov upload, package audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging. This head includes regression fixtures for non-completed OpenAI/Gemini/Anthropic responses, refusal and tool/action-call blocks, malformed response structures, accepted Gemini `STOP`/Anthropic `stop_sequence` completion states, and normalized Gemini `finish_reason` metadata.
 - **Publication:** NuGet publication and public Pages deployment were skipped. This is a verified package and Pages artifact, not a published package or public site.
 - **Sith Policy:** [run #441](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922363) failed because the inventory contains four branches: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. The permanent branch model remains `development` + `master`; surplus branches are preserved for owner review and were not deleted.
-- **Documentation refresh in progress:** this document and the continuation brief are being reconciled against the verified implementation baseline. Their resulting commit(s) still require exact-head CI; run #1009 verifies `414ea8b...`, not later documentation commits.
+- **Documentation refresh in progress:** this document and the continuation brief are being reconciled against the verified implementation baseline. Their resulting commit(s) require exact-head CI. Run #1039 verifies implementation baseline `2c0a774...`, not later documentation commits; every documentation batch must pass its own exact-head workflow before it is reported verified.
 
 Every meaningful batch must be verified against the exact resulting development SHA. A green run for an earlier commit does not verify a later candidate.
 
@@ -124,7 +124,7 @@ StoryBuilder owns shared narrative continuity and navigation. HeadlessAi owns it
 - [x] Maintain a root-level CiAi `AgentOnboarding.md` and align local agent instructions with CiAi's ADP authority.
 - [x] Align the continuation brief and CiAi integration guide with canonical implementation and current ownership boundaries.
 - [x] Repair README badge/Pages-link line breaks so Markdown renders correctly.
-- [ ] Complete exact-head CI on this documentation refresh (the implementation baseline `5802005...` passed run #1030).
+- [ ] Complete exact-head CI on this documentation refresh (the implementation baseline `2c0a774...` passed run #1039; this later documentation head has its own push-triggered verification).
 - [ ] Refresh StoryBuilder's destination evidence only after the latest candidate is verified.
 
 ### P1 — Reconcile bounded agent turns
