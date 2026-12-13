@@ -20,8 +20,9 @@ The canonical development implementation currently includes:
 - Request cancellation, configured timeouts, bounded successful response buffering, and bounded non-success response excerpts.
 - Normalized response content and supported provider usage metadata.
 - Deterministic provider fixture tests, package verification, quickstart compilation, and clean-consumer verification.
+- Built-in provider adapters accept only completed plain-text outcomes: OpenAI rejects non-completed status, refusals, malformed response shapes, and action-call items; Gemini rejects non-`STOP` finish reasons, function calls, and malformed structures; Anthropic rejects non-`end_turn`/`stop_sequence` outcomes, refusal/tool-use blocks, and malformed structures. These adapters do not execute tools or resume truncated/paused turns.
 
-The current provider adapters are text-oriented. Streaming, rich multimodal exchanges, full provider tool semantics, automatic retries, durable conversations, and autonomous multi-turn loops are not implemented in canonical development.
+The current provider adapters are text-oriented and fail closed on incomplete/refusal/tool-call outcomes. They do not execute provider tools or automatically continue truncated/paused turns. Streaming, rich multimodal exchanges, full provider tool semantics, automatic retries, durable conversations, and autonomous multi-turn loops are not implemented in canonical development.
 
 ## Authority and ownership invariants
 
@@ -40,7 +41,7 @@ Canonical implementation work is on `development`. The permanent branch model is
 
 Current observed inventory:
 
-- `development`: canonical implementation baseline `414ea8b37fc705296cb8de388e5ed344e1290e17` (see exact-head CI checkpoint below; documentation reconciliation will produce a newer head).
+- `development`: verified implementation baseline `5802005dd7cbfb3f6d138118ce37777b40889285` (see exact-head CI checkpoint below; documentation reconciliation will produce a newer head).
 - `master`: last recorded immutable package branch head `0427d4d9040d739c8d1b22cf0a5dd27940ba61a1`.
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus branch; current head not revalidated in this checkpoint.
@@ -74,11 +75,11 @@ The candidate's historical passing checks do not verify current development and 
 
 ## Exact canonical verification checkpoint
 
-- **Verified implementation baseline:** `414ea8b37fc705296cb8de388e5ed344e1290e17`.
-- **Build/Test/Coverage/Pack:** [exact-head run #1009](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49079265890) passed, including package audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging.
+- **Verified implementation baseline:** `5802005dd7cbfb3f6d138118ce37777b40889285`.
+- **Build/Test/Coverage/Pack:** [exact-head run #1030](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149584380) passed, including package audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging.
 - **Publication:** NuGet publication and public Pages deployment were skipped.
-- **Sith Policy:** [run #411](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49079265646) failed because four branches remain; the permanent branch pair is still `development` + `master`.
-- **Package state:** this verifies the source and packaged artifact at `414ea8b...`; it is not a published NuGet release.
+- **Sith Policy:** [run #432](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149583959) failed because four branches remain; the permanent branch pair is still `development` + `master`.
+- **Package state:** this verifies the source and packaged artifact at `5802005...`, including the provider completion-state regression suite; it is not a published NuGet release.
 - **Documentation state:** this checkpoint refresh is being committed after the verified baseline. The resulting documentation head must receive its own exact-head CI; run #1009 must not be represented as verifying later edits.
 
 After every meaningful source or documentation batch, verify CI against the exact resulting development head. Do not report a queued run as passing.
@@ -89,7 +90,7 @@ HeadlessAi's repository-owned visitor experience is the **Signal Laboratory**: a
 
 The canonical Pages workflow validates and packages the static artifact. The artifact includes a build provenance manifest and a page surface that displays its source SHA and workflow run. Packaging is not public deployment.
 
-StoryBuilder's current development destination register contains `headlessai-signal-laboratory` at [registry commit 10cee553](https://github.com/TrentBest/StoryBuilder/commit/10cee5534e170af7a48e2c872250feee582ea5d0), aligned to HeadlessAi source `414ea8b...` and run #1009. StoryBuilder development is `4ed952367e92b3ef9089d1537b5c5e7aa4ba5ec0`; Pages run [#951](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012809) and .NET run [#2216](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012737) both completed successfully. The deployment gate and deploy job were skipped. The destination remains `readiness: partial` with `canonicalRoute: null`; the static experience is packaged, not publicly deployed.
+StoryBuilder's current development destination register contains `headlessai-signal-laboratory` at [registry commit 10cee553](https://github.com/TrentBest/StoryBuilder/commit/10cee5534e170af7a48e2c872250feee582ea5d0), still aligned to HeadlessAi source `414ea8b...` and run #1009. StoryBuilder issue #26 has been updated with the verified newer source `5802005...` and run #1030 and requests an evidence refresh. StoryBuilder development is `4ed952367e92b3ef9089d1537b5c5e7aa4ba5ec0`; Pages run [#951](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012809) and .NET run [#2216](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012737) both completed successfully. The deployment gate and deploy job were skipped. The destination remains `readiness: partial` with `canonicalRoute: null`; the static experience is packaged, not publicly deployed.
 
 - [StoryBuilder shared Pages experience contract — issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
 - [HeadlessAi experience coordination — issue #19](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/19)
