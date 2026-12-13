@@ -43,6 +43,13 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.8rem;color:var(--muted)
 @media(max-width:620px){header{height:auto;min-height:68px;align-items:flex-start;padding:1rem 0;flex-direction:column}.nav{gap:.8rem}.hero{min-height:0}.proof{grid-template-columns:1fr}.proof article:first-child{grid-column:auto}.section-head{display:block}.section-head p{margin-top:.8rem}.boundary{grid-template-columns:1fr}.boundary .not-equal{text-align:center}.cards,.links{grid-template-columns:1fr}.protocol-meta{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="singularity-jazz-hands-style">
+#singularity-jazz-hands{position:fixed;left:12px;bottom:12px;z-index:1000;display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #f4cf78;border-radius:999px;background:rgba(10,14,25,.94);color:#ffe6a3;text-decoration:none;box-shadow:0 0 22px #f4cf7833;font:800 10px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.14em}
+#singularity-jazz-hands .hands{display:inline-block;font:normal 22px/1 system-ui,sans-serif;transform-origin:50% 70%;animation:singularity-jazz 1.8s ease-in-out infinite}
+@keyframes singularity-jazz{0%,100%{transform:rotate(-9deg) scale(1)}50%{transform:rotate(9deg) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){#singularity-jazz-hands .hands{animation:none}}
+@media(max-width:520px){#singularity-jazz-hands{left:7px;bottom:7px}}
+</style>
 </head>
 <body>
 <div class="cinematic" id="opening" hidden role="region" aria-label="HeadlessAi five-beat introduction">
@@ -74,6 +81,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.8rem;color:var(--muted)
       <p class="lead">One host-defined input. One explicit protocol. One bounded invocation. Response data returns to the host—never with authority attached.</p>
       <div class="pills"><span class="pill">PROTOCOL ADAPTERS</span><span class="pill">HOST-OWNED TRANSPORT</span><span class="pill">BOUNDED RESPONSE</span><span class="pill">NO EXECUTION AUTHORITY</span></div>
       <div class="hero-proof"><small>PORTAL MODE</small><strong>DETERMINISTIC FIXTURES</strong><span class="not-live">/ NO LIVE PROVIDER CALLS</span></div>
+      <div class="hero-proof" id="artifact-provenance" aria-live="polite"><small>BUILD PROVENANCE</small><strong id="build-status">Exact artifact evidence loads from the Pages package.</strong><code id="build-source">Source SHA pending artifact manifest.</code><a id="build-run" href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions">Inspect CI evidence ↗</a></div>
       <p class="hero-note">HeadlessAi is a .NET HTTP integration layer for configured AI-capable endpoints. It is not a browser agent, model, workflow engine, memory store, or autonomous execution loop.</p>
       <div class="hero-actions"><a class="button primary" href="#instrument">Enter the instrument ↓</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi">Inspect source ↗</a><button class="button" id="opening-replay" type="button" hidden>Replay opening</button></div>
     </div>
@@ -269,5 +277,33 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.8rem;color:var(--muted)
   startOpening();
 })();
 </script>
+<script>
+(async () => {
+  const status = document.getElementById("build-status");
+  const source = document.getElementById("build-source");
+  const run = document.getElementById("build-run");
+  if (!status || !source || !run) return;
+  try {
+    const response = await fetch("./build.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Build manifest unavailable");
+    const evidence = await response.json();
+    if (evidence.repository !== "TrentBest/TheSingularityWorkshop.HeadlessAi" ||
+        !/^[0-9a-f]{40}$/i.test(evidence.source_sha || "") ||
+        !Number.isInteger(evidence.run_id) ||
+        typeof evidence.run_url !== "string" ||
+        !evidence.run_url.startsWith("https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/")) {
+      throw new Error("Build manifest failed the page's basic integrity checks");
+    }
+    status.textContent = "ARTIFACT BUILT · RUN " + evidence.run_id + " / ATTEMPT " + evidence.run_attempt;
+    source.textContent = "SOURCE " + evidence.source_sha;
+    run.href = evidence.run_url;
+  } catch {
+    status.textContent = "BUILD PROVENANCE UNAVAILABLE";
+    source.textContent = "No validated build.json is available in this artifact.";
+    run.href = "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions";
+  }
+})();
+</script>
+<a id="singularity-jazz-hands" href="https://trentbest.github.io/StoryBuilder/" aria-label="Return to the StoryBuilder experience and explore connected Workshop destinations"><span class="hands" aria-hidden="true">👐</span><span>JAZZ HANDS</span></a>
 </body>
 </html>
