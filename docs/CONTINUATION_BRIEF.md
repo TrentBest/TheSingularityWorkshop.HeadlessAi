@@ -71,5 +71,17 @@ Do not merge, publish, deploy, delete branches, or rewrite refs without the owne
 
 ---
 
+## Latest canonical checkpoint — 2026-12-13 UTC
+
+- **Canonical development HEAD:** `107e7fef68bded67d8280651799a6e553b3b84f2`, commit message: `Clarify fluent example credential provider reuse`.
+- **Exact-head verification:** [Build, Test, Coverage, and Pack run #993](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49076195877) completed successfully. The verification and Pages artifact packaging jobs passed; NuGet publication and public Pages deployment were skipped. The clean .NET 10 consumer build completed with zero warnings and zero errors. The uploaded package is a review artifact, not a published release.
+- **Sith Policy:** [run #395](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49076195741) failed because four persistent branches remain. The current inventory and owner-controlled dispositions are recorded in [BRANCH_RECONCILIATION.md](BRANCH_RECONCILIATION.md). No branch was deleted.
+- **PR #13:** draft/open, head `c8d4002d17754f9c68331d4c8042c08109a97168`; currently 349 commits ahead / 19 behind canonical development. Its earlier exact-head evidence does not verify the current canonical development head. The branch is divergent and must not be merged wholesale.
+- **PR #16:** draft/open, head `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1`; currently 8 commits ahead / 19 behind development. Its ecosystem recommendations remain advisory.
+- **StoryBuilder coordination:** HeadlessAi's public identity remains the Signal Laboratory: a repository-owned instrument for explaining provider invocation, protocol adaptation, trust boundaries, and failure behavior. The shared Workshop Pages grammar is tracked in [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26); HeadlessAi's role-specific request is [issue #19](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/19). StoryBuilder owns shared navigation and roster registration; HeadlessAi owns its source-grounded content and evidence. The current workflow only validates and packages the static Pages artifact. Do not claim a new public deployment or canonical visitor-map registration until those actions are separately verified.
+- **Next engineering focus:** keep the provider invocation boundary small and provider-neutral; audit adapter protocol/error edge cases and security constraints against source and deterministic fixtures; then reconcile any useful PR #13 contracts in small reviewed slices. Durable workflow lifecycle, independent evidence acceptance, authorization, budgets, idempotency, repository operations, and consequential actions remain host / FSM_Execution responsibilities.
+
+No merge, release, NuGet publication, Pages deployment, branch deletion, or canonical-ref rewrite has been performed.
+  
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
