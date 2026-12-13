@@ -55,7 +55,7 @@ Canonical implementation work remains on `development`; the permanent branch mod
 
 Canonical `development` Pages pushes may validate and upload an artifact, but they do not publish the public site. Deployment requires an explicit `workflow_dispatch` with `deploy_pages=true`; the input defaults to false. NuGet publication remains disabled by default and still requires explicit owner authorization.
 
-Latest candidate head: `aaa2b329c5e8dd0be6e90af87c0b458f467d6f9a`. Build/test/coverage/pack run [#49075933940](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49075933940) is queued; the prior verified baseline is `a9c2011772b90f7bcfc3823948d7556018c350f6` / [run #48948641850](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48948641850). Do not mark the fluent API or new Pages artifact verified until the exact latest head completes CI.
+Latest code + Pages implementation checkpoint (before this continuation-brief-only follow-up): `aaa2b329c5e8dd0be6e90af87c0b458f467d6f9a`. Build/test/coverage/pack run [#49075933940](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49075933940) is queued; the prior verified baseline is `a9c2011772b90f7bcfc3823948d7556018c350f6` / [run #48948641850](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48948641850). Do not mark the fluent API or new Pages artifact verified until the exact latest head completes CI.
 
 Do not merge, publish, deploy, delete branches, or rewrite refs without the owner's explicit authorization for that operation. After every meaningful batch, verify CI against the exact current branch head and report what did and did not run.
 
