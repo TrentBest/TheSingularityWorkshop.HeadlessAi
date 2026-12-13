@@ -179,7 +179,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.8rem;color:var(--muted)
       id: "gemini-generate-content",
       endpoint: "Host-configured model-specific URL",
       auth: "x-goog-api-key via host provider",
-      extract: "candidate text only; only STOP is accepted",
+      extract: "candidate text; STOP accepted and exposed as finish_reason",
       body: { contents: [{ parts: [{ text: input }] }] }
     },
     anthropic: {
