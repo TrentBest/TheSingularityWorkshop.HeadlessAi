@@ -11,7 +11,7 @@
 
 HeadlessAi is a standalone .NET 10 library for bounded, explicit HTTP invocation against configured AI-capable endpoints. It separates provider protocol mapping and transport safeguards from application policy.
 
-The canonical development implementation currently includes the following capabilities (the request-snapshot addition is awaiting exact-head CI for this change):
+The canonical development implementation currently includes the following capabilities (including the request-snapshot addition, verified at exact head `d06c1ca0a74e3c5a499f0de82d17e890ec274d13` in run #1063):
 
 - Immutable endpoint profiles and reusable agent templates.
 - Constructor-based composition and the additive `HeadlessAi.Configure(...)` fluent facade.
@@ -42,7 +42,7 @@ Canonical implementation work is on `development`. The permanent branch model is
 
 Current observed inventory:
 
-- `development`: verified implementation baseline `2c0a7746c05aa5ce3ef3cbe9334a5f60d38bc3d4` (see exact-head CI checkpoint below; documentation reconciliation will produce a newer head).
+- `development`: verified implementation and documentation head `d06c1ca0a74e3c5a499f0de82d17e890ec274d13` (exact-head run #1063 passed).
 - `master`: last recorded immutable package branch head `0427d4d9040d739c8d1b22cf0a5dd27940ba61a1`.
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus branch; current head not revalidated in this checkpoint.
@@ -74,22 +74,23 @@ The candidate's historical passing checks do not verify current development and 
 
 [PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) is a draft/open documentation candidate. Its recommendations are advisory. It does not authorize changes to consumer repositories or new package dependencies.
 
-## Latest source change awaiting verification
+## Latest verified source change
 
 - `HeadlessAiRequestSnapshot.cs` and deterministic tests were added on `development`.
 - Canonical JSON fixes schema/version/property order and sorts metadata keys ordinally; `sha256:` fingerprints the exact canonical UTF-8 bytes. Returned bytes are defensive copies.
 - The fingerprint excludes endpoint profiles, provider-specific wire bodies, headers, credentials, and responses. It proves neither execution nor authority.
 - The updated domain-completeness plan and this brief distinguish the implemented input snapshot from the still-proposed full agent-turn envelope.
-- The current head's exact-head Build/Test/Coverage/Pack run must pass before this addition is reported verified.
+- Exact-head Build/Test/Coverage/Pack run #1063 passed on `d06c1ca0a74e3c5a499f0de82d17e890ec274d13`; the Pages artifact was also packaged successfully.
 
 ## Exact canonical verification checkpoint
 
-- **Verified implementation baseline:** `2c0a7746c05aa5ce3ef3cbe9334a5f60d38bc3d4`.
-- **Build/Test/Coverage/Pack:** [exact-head run #1039](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922628) passed, including package audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging.
-- **Publication:** NuGet publication and public Pages deployment were skipped.
-- **Sith Policy:** [run #441](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922363) failed because four branches remain; the permanent branch pair is still `development` + `master`.
-- **Package state:** this verifies the source and packaged artifact at `2c0a774...`, including provider completion-state fixtures, normalized Gemini finish-reason metadata, and the request/response Signal Laboratory portal; it is not a published NuGet release.
-- **Documentation state:** run #1039 verifies the implementation baseline only, not subsequent documentation commits. Each documentation batch must receive its own exact-head CI; the latest development-head workflow is authoritative for the current docs.
+- **Verified implementation and documentation head:** `d06c1ca0a74e3c5a499f0de82d17e890ec274d13`.
+- **Build/Test/Coverage/Pack:** [exact-head run #1063](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49179910557) completed successfully. The `verify` job passed restore, .NET 10 Release build, tests with coverage, Codecov upload, pack, package audit, quickstart compilation against the packed artifact, clean-consumer verification, and package artifact upload.
+- **Pages packaging:** the `pages-package` job passed on the same exact SHA. Artifact `github-pages` ID `16703463912`, 10,678 bytes, SHA-256 `c9a3b7de1881a275f8b3bd8fcbd8b08061355cc753ee24178fb47926c11beb37`. The artifact is packaged, not publicly deployed.
+- **NuGet package artifact:** `headlessai-package` ID `16703189275`, 147,843 bytes, SHA-256 `8998ff3caa6550c113e380d90239b66053c8be4bcb14b915641c632a5163809b`. This is not a published NuGet release.
+- **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped.
+- **Sith Policy:** [run #466](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49179910291) failed because four branches remain. The permanent branch pair is still `development` + `master`; surplus branches remain preserved for owner review.
+- **Documentation state:** this exact-head run verifies the request-snapshot implementation and the docs committed with it. Any subsequent documentation change must receive its own exact-head CI.
 
 After every meaningful source or documentation batch, verify CI against the exact resulting development head. Do not report a queued run as passing.
 
