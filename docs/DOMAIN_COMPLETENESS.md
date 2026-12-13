@@ -26,7 +26,7 @@ For the Workshop ADP, HeadlessAi's intended extension is a **bounded, provenance
 | Agent | Sends one invocation through host-injected HTTP transport | Not a thread, model, memory, or permission grant |
 | Input/output | Bounded normalized request and immutable response data | Provider content remains untrusted |
 | Agent-turn envelope (target) | Bounded task, repository/candidate lineage, correlation, expiry, limits, and evidence references | Host authors and authorizes the task |
-| Canonical turn request (target) | Immutable serialized snapshot and deterministic fingerprint shared across provider attempts | Fingerprint identifies bytes; it is not authentication or authorization |
+| Provider-neutral request snapshot | Implemented (`HeadlessAiRequestSnapshot` v1) | Canonical UTF-8 JSON and deterministic SHA-256 fingerprint over bounded `HeadlessAiInput`; excludes endpoint/provider payloads and grants no authority |
 | Turn executor/result (target) | Exactly one provider invocation and an attributed, bounded result | No durable lifecycle, retry loop, or action execution |
 | Accepted CI context (target) | Carries opaque host-accepted report bytes and provenance bindings when supplied by the host | CiAi/host independently authenticate and accept CI evidence |
 | Comparison snapshot (candidate) | Preserves provider attribution and assessments without inferring consensus | Does not select a winner or grant authority |
@@ -42,7 +42,7 @@ For the Workshop ADP, HeadlessAi's intended extension is a **bounded, provenance
 
 ## 2. Implementation status — canonical development
 
-The current canonical source is `development`; do not treat the separate resumable-turn PR as merged implementation. The built-in direct-HTTP adapters are deliberately text-only and reject incomplete/refusal/tool-action outcomes rather than returning partial text as a completed answer.
+The current canonical source is `development`; do not treat the separate resumable-turn PR as merged implementation. `HeadlessAiRequestSnapshot` now supplies the first narrow resumable-turn building block: deterministic identity for an immutable provider-neutral input snapshot. It is not the full task envelope or provider-specific wire request. The built-in direct-HTTP adapters are deliberately text-only and reject incomplete/refusal/tool-action outcomes rather than returning partial text as a completed answer.
 
 | Capability | Canonical status | Evidence / limitation |
 |---|---|---|
@@ -54,7 +54,8 @@ The current canonical source is `development`; do not treat the separate resumab
 | Request-time header provider | Implemented | Host supplies secrets; headers are bounded and validated |
 | Cancellation, configured timeout, response bounds | Implemented | Deterministic transport tests |
 | Normalized content and supported usage metadata | Implemented | Adapter-specific extraction only |
-| Bounded agent-turn envelope and immutable request snapshot | Proposed in PR #13 | Not part of canonical `development` |
+| Provider-neutral immutable request snapshot and deterministic fingerprint | Implemented on canonical `development` | `HeadlessAiRequestSnapshot` v1; exact-head verification is pending for the current change |
+| Bounded agent-turn envelope, candidate lineage, expiry, and evidence references | Proposed in PR #13 | Not part of canonical `development` |
 | One-shot turn executor and attributed result | Proposed in PR #13 | Not part of canonical `development` |
 | Host-accepted CiAi report/source-artifact context | Proposed in PR #13 | HeadlessAi must not authenticate the report or independently attest provider evidence |
 | Multi-provider comparison snapshot | Proposed in PR #13 | Must preserve attribution and uncertainty; no automatic consensus |
@@ -69,7 +70,7 @@ The current canonical source is `development`; do not treat the separate resumab
 The candidate contains useful work to review in independently testable slices:
 
 1. Bounded turn envelope, expiry, branch/commit lineage, resource limits, and evidence references.
-2. Immutable canonical request snapshots and SHA-256 fingerprints.
+2. Provider-neutral canonical input snapshot and SHA-256 fingerprint (a narrow v1 implementation now exists on `development`); compare its semantics with the candidate before extending the schema.
 3. One-shot provider execution, timeout/cancellation handling, provider attribution, and result validation.
 4. Opaque host-accepted CiAi report and source-artifact context.
 5. Provider comparison snapshots and bounded binary framing.
