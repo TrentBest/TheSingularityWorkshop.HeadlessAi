@@ -7,122 +7,153 @@
 
 # HeadlessAi Domain Completeness Plan
 
-**Purpose:** define the smallest coherent domain HeadlessAi owns, verify it against implementation and tests, and make every public promise traceable to evidence. This is the working plan for alpha release hardening—not a claim that every item is already complete.
+**Purpose:** define the full domain HeadlessAi should own inside the Workshop, distinguish implemented behavior from proposed capability, and make every public promise traceable to source, tests, and exact-head CI evidence. This is an engineering plan, not a claim that every target capability is complete.
 
 ## 1. Domain definition
 
-HeadlessAi is a provider-neutral .NET library for making bounded, explicit HTTP invocations against configured AI-capable endpoints. It maps normalized input through a selected endpoint protocol and returns extracted content plus available metadata. It does not decide why to call, what the answer means, or what the application should do next.
+HeadlessAi is the provider-neutral .NET capability for bounded AI endpoint communication. It owns explicit endpoint profiles, provider-specific HTTP protocol adaptation, one bounded invocation through host-owned transport, and normalized provider response extraction.
 
-### Core vocabulary
+For the Workshop ADP, HeadlessAi's intended extension is a **bounded, provenance-aware, resumable model-turn exchange**: accept a host-authored task envelope, create an immutable canonical request snapshot, perform one provider invocation, and return an attributed untrusted result that the host can correlate with a later turn. Resumability means the host can explicitly create a later request linked to prior turn/candidate provenance. It does not mean HeadlessAi owns a durable conversation, scheduler, autonomous loop, or retry policy.
 
-| Concept | Responsibility | Boundary |
+### Owned concepts
+
+| Concept | HeadlessAi responsibility | Boundary |
 |---|---|---|
-| Profile | Immutable endpoint URI, method, headers, timeout, response bound, and non-secret protocol settings | Configuration, not a secret vault or trust decision |
-| Adapter | Maps normalized input to a protocol-specific request and parses a protocol-specific response | Explicit protocol slice, not universal provider equivalence |
-| Header provider | Supplies request-time headers for rotation and host-managed credentials | Host owns secret storage and authorization |
-| Template | Reusable profile + adapter + optional header provider | Configuration, not an autonomous agent loop |
-| Agent | Sends an invocation through host-injected HTTP transport | Lightweight caller, not a thread, model, memory, or permission grant |
-| Input / result | Normalized prompt/input, extracted content, and available metadata | Text-focused current contract; provider-specific features remain explicit |
-| Host | Owns task intent, policy, memory, concurrency, budgets, validation, and actions | Authority stays outside HeadlessAi |
-| Endpoint | Performs the configured remote operation | Authentication, availability, billing, quotas, and semantics remain endpoint-specific |
+| Profile | Immutable endpoint URI, HTTP method, headers, timeout, response bound, non-secret protocol settings | Not a secret vault, endpoint allowlist, or trust decision |
+| Adapter | Maps normalized input to one explicit endpoint protocol and extracts normalized response content/metadata | Not universal provider equivalence |
+| Header provider | Resolves request-time headers through a host-supplied provider | Host owns secret storage, rotation authority, and authorization |
+| Template | Reusable profile + adapter + optional header provider | Configuration, not a running autonomous agent |
+| Agent | Sends one invocation through host-injected HTTP transport | Not a thread, model, memory, or permission grant |
+| Input/output | Bounded normalized request and immutable response data | Provider content remains untrusted |
+| Agent-turn envelope (target) | Bounded task, repository/candidate lineage, correlation, expiry, limits, and evidence references | Host authors and authorizes the task |
+| Canonical turn request (target) | Immutable serialized snapshot and deterministic fingerprint shared across provider attempts | Fingerprint identifies bytes; it is not authentication or authorization |
+| Turn executor/result (target) | Exactly one provider invocation and an attributed, bounded result | No durable lifecycle, retry loop, or action execution |
+| Accepted CI context (target) | Carries opaque host-accepted report bytes and provenance bindings when supplied by the host | CiAi/host independently authenticate and accept CI evidence |
+| Comparison snapshot (candidate) | Preserves provider attribution and assessments without inferring consensus | Does not select a winner or grant authority |
 
-### In scope today
+### Responsibilities that remain outside HeadlessAi
 
-- Invocation input is snapshotted into immutable metadata and bounded to 1,048,576 UTF-16 content characters, 128 metadata entries, 256-character keys, and 8,192-character values. These are input representation bounds, not a token-budget guarantee.
+- **CiAi:** ADP admission, assignment, pipeline policy, required evidence, exact-SHA CI verdicts, and governed feedback triggers.
+- **CommandAi:** generic versioned command-proposal representation and codec. HeadlessAi must not define a competing generic operation-proposal vocabulary.
+- **ProtocolAi / GrammarAi:** application-owned vocabulary identity and grammar structure; neither grants authority.
+- **Authenticated host / FSM_Execution:** durable task and conversation lifecycle, scheduling, retries, idempotency policy, concurrency/cost budgets, evidence acceptance, authorization, repository operations, and consequential execution.
+- **GitHub Actions / CI provider:** authoritative workflow, run, attempt, job, step, and artifact facts.
+- **Human approval policy:** code review/merge and privileged release actions.
 
-- Reusable endpoint profiles and templates, an additive `HeadlessAi.Configure(...)` fluent facade, and lightweight agent invocation. The builder composes existing validated contracts; it does not own transport or credentials. Profiles bound identifiers, endpoint URI length, header/settings counts and lengths, and response-buffer size; input snapshots have their own documented content/metadata limits.
-- Host-injected `HttpClient`; explicit HTTP method and endpoint ownership.
-- Raw-text, delegate, JSON, OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters.
-- Request-time headers, cancellation, configured timeouts, bounded successful response bodies, and bounded non-success excerpts.
-- Normalized response content and usage metadata where the adapter can extract it.
-- Custom adapter extension points, deterministic fixture tests, package documentation, and offline benchmarks.
+## 2. Implementation status — canonical development
 
-### Explicitly out of scope for the core alpha
+The current canonical source is `development`; do not treat the separate resumable-turn PR as merged implementation.
 
-- Browser/GUI automation or access to a signed-in chat website.
-- Agent planning, autonomous loops, tool execution, application permissions, memory, or workflow/state-machine orchestration.
-- Required dependencies on ProtocolAi, GrammarAi, FSM_API, FSM_COS, TheForge, or provider SDKs.
-- Claims of universal provider compatibility; full provider schemas; streaming; rich multimodal content; provider-specific tool calling; retries; global rate/cost budgets; semantic correctness.
-- Silent redirect policy or complete SSRF prevention. The host controls `HttpClient` and must enforce destination policy.
-- A configuration facade that owns transport, credentials, or orchestration: the shipped `HeadlessAi.Configure(...)` builder composes the existing validated profile/template contracts but leaves transport and request-time secrets host-owned.
+| Capability | Canonical status | Evidence / limitation |
+|---|---|---|
+| Immutable endpoint profiles and reusable templates | Implemented | Source and public usage docs |
+| Fluent `HeadlessAi.Configure(...)` facade | Implemented | Composes existing profile/template contracts; does not own transport |
+| Host-injected reusable `HttpClient` | Implemented | Agent never disposes the host transport |
+| Raw-text, delegate, JSON adapters | Implemented | Explicit extension points |
+| OpenAI Responses, Gemini generateContent, Anthropic Messages adapters | Implemented | Text-focused protocol slices; not full provider feature parity |
+| Request-time header provider | Implemented | Host supplies secrets; headers are bounded and validated |
+| Cancellation, configured timeout, response bounds | Implemented | Deterministic transport tests |
+| Normalized content and supported usage metadata | Implemented | Adapter-specific extraction only |
+| Bounded agent-turn envelope and immutable request snapshot | Proposed in PR #13 | Not part of canonical `development` |
+| One-shot turn executor and attributed result | Proposed in PR #13 | Not part of canonical `development` |
+| Host-accepted CiAi report/source-artifact context | Proposed in PR #13 | HeadlessAi must not authenticate the report or independently attest provider evidence |
+| Multi-provider comparison snapshot | Proposed in PR #13 | Must preserve attribution and uncertainty; no automatic consensus |
+| Binary turn/comparison framing over FSM_Serialization | Proposed in PR #13 | Dependency and publication cascade require verification before adoption |
+| Durable conversation, autonomous retry/repair loop, repository mutation | Not owned | Host / FSM_Execution / CiAi responsibility |
+| Provider streaming, rich multimodal, provider tool execution | Not implemented | Future scope only if concrete consumers justify it |
 
-## 2. Definition of done by domain outcome
+## 3. PR #13 selective reconciliation
 
-- [x] **Connect:** valid profile construction, URI/HTTPS policy, local HTTP opt-in, timeout, response bounds, method, and required adapter settings are documented and tested. [Development run #542](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/41281982097) passed all 48 tests.
-- [ ] **Invoke:** compile the documented first-use example against the exact current public API; verify request method, URI, headers, and body with a fake handler.
-- [ ] **Interpret:** normalized content is bounded and non-null, media type is validated, optional metadata is immutable and bounded, and provider adapters document missing/blocked/no-text behavior. Custom adapters returning null are rejected by the agent. The new output contract tests await an exact-head workflow run.
-- [x] **Fail clearly:** cancellation versus timeout, propagated transport failures, non-success HTTP, oversized bodies, malformed/empty payloads, invalid settings, and bounded error excerpts are covered by deterministic tests. [Development run #542](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/41281982097) passed all 48 tests.
-- [ ] **Extend:** demonstrate a small custom adapter and document the stable extension contract and disposal/thread-safety expectations.
-- [ ] **Secure:** document secret handling, redirects, outbound allowlists/SSRF, untrusted outputs, safe logging, and host-owned authorization; test security-relevant boundaries.
-- [ ] **Operate:** define caller concurrency and reuse of `HttpClient`; document that retries, budgets, and idempotency are host policies.
-- [ ] **Learn:** README first-minute example, usage guide, provider setup, failure contract, security model, gallery, and source-derived class/API documentation agree.
-- [ ] **Package:** inspect the actual .nupkg contents and metadata, verify examples and relative links, version/license/repository metadata, and framework support policy.
-- [ ] **Release safely:** test the exact candidate, record evidence and unresolved gates, retain immutable action pins, and keep publication disabled until explicit owner approval.
+[PR #13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. The current candidate contains 47 changed files (+7,448 / -363) and is based on an older development commit. It must not be merged wholesale.
 
-## 3. Provider coverage matrix
+The candidate contains useful work to review in independently testable slices:
 
-For each built-in adapter, track exact official API endpoint/version, required settings and headers, request fixture, supported response variants, usage metadata, malformed/missing/empty payload behavior, error envelope behavior, and limitations.
+1. Bounded turn envelope, expiry, branch/commit lineage, resource limits, and evidence references.
+2. Immutable canonical request snapshots and SHA-256 fingerprints.
+3. One-shot provider execution, timeout/cancellation handling, provider attribution, and result validation.
+4. Opaque host-accepted CiAi report and source-artifact context.
+5. Provider comparison snapshots and bounded binary framing.
+6. Deterministic tests and source-grounded documentation.
 
-- [ ] OpenAI Responses API
-- [ ] Gemini generateContent
-- [ ] Anthropic Messages API
-- [ ] Generic JSON adapter
-- [ ] Delegate adapter
-- [ ] Raw-text adapter
+Two explicit integration gates remain:
 
-Fixture coverage proves only the tested protocol shapes. Before claiming current provider compatibility, compare fixtures and behavior against current official documentation and record the checked date.
+- **CommandAi proposal ownership:** the candidate introduces `HeadlessAiAgentOperationProposal` and embeds it in a HeadlessAi turn proposal. CiAi's current contract assigns generic versioned command proposals to CommandAi. Resolve this by consuming/carrying CommandAi's public proposal contract at the appropriate host boundary; do not fork the generic proposal model inside HeadlessAi.
+- **FSM_Serialization dependency:** the candidate binary codec references `FSM_Serialization.IBinaryStream` and adds a development ProjectReference plus a pinned published-package path. The observed dependency source versions are development `1.0.1` and master `1.0.0`. Verify the exact public stream contract, published package availability, compatibility, and release cascade before accepting this dependency. A successful pack does not prove that a dependency was published.
 
-## 4. Ordered plan of attack
+The candidate's previous successful CI evidence does not verify canonical development and does not authorize merge, dependency publication, NuGet release, or deployment. Findings are recorded in the [PR #13 discussion](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13).
 
-### P0 — Align release truth
-- [ ] Update candidate SHA/run evidence to the latest development head; never carry forward an older green run as evidence for a new candidate.
-- [ ] Keep the publish job hard-disabled and confirm the packaged ID/version matches the project.
-- [ ] Refresh the branch ledger after documentation changes; preserve master-only useful identity/docs and keep all branch decisions owner-controlled.
+## 4. Security and trust requirements
 
-### P1 — Prove the public contract
-- [ ] Inspect public source/API, constructor validation, exception behavior, XML docs, and nullable annotations.
-- [x] Add deterministic tests for cancellation/timeout distinction, transport failure, non-success status, oversized bodies, request-header precedence, endpoint restrictions, bounded/dynamic header validation, and malformed adapter variants. Verified by [development run #542](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/41281982097), which passed all 48 tests.
-- [x] Compile README and usage examples against the exact packed NuGet artifact in a consumer smoke test; avoid live credentials in CI. The quickstart project builds against both the source project and the generated package. Verified by [development run #547](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/41282130648), including the package-backed sample build.
+- HTTPS is required by default; HTTP requires explicit opt-in for trusted local/test endpoints.
+- Reject endpoint user information and fragments. Credentials belong in host-managed request-time header providers.
+- The host supplies and owns `HttpClient`; redirect policy and outbound destination allowlists must be explicit. Disabling redirects alone is not complete SSRF protection.
+- Bound request and response content, metadata, headers, error excerpts, and turn context before buffering or serialization.
+- Preserve caller cancellation distinctly from configured timeout.
+- Never log or persist secrets, raw credentials, or unredacted sensitive provider errors.
+- Treat prompts, evidence references, CI reports, provider metadata, model output, and proposals as untrusted data unless the host independently validates their provenance.
+- A SHA-256 digest binds bytes; it does not authenticate the source or prove a CI verdict.
+- Never automatically retry potentially billable POST requests. Retry and idempotency policy belong to the host.
+- Never allow model output to grant capabilities, authorize repository writes, approve a merge, publish a package, or deploy a site.
 
-### P2 — Close domain documentation
-- [ ] Reconcile this document, Problem Domain, Usage, Provider Adapters, Provider Failure Contract, Security, Architecture Boundaries, Roadmap, Gallery, README, and package metadata against actual source/tests.
-- [ ] Add or verify per-public-class companion documentation and focused UML class cards/diagrams following the Workshop standard. Keep authored architecture art explicitly explanatory; do not label it source-generated or live evidence.
-- [ ] Add provider-specific official-reference/check dates and a clear current-vs-proposed matrix for integrations and features.
+## 5. Exact verification checkpoint
 
-### P3 — Verify artifact and readiness
-- [ ] Inspect packed .nupkg contents and nuspec manually in addition to CI checks.
-- [ ] Run Release restore/build/test/pack on the exact candidate and record test count, coverage evidence, artifact, and CI run.
-- [ ] Review remaining unchecked gates and assign each one a disposition: complete with evidence, implement, or explicitly defer with rationale.
-- [ ] Only then report a defensible readiness percentage and ask the owner for release approval. No merge, branch deletion, or publication is implied by this plan.
+- **Canonical development baseline:** `b5e45df6e513405c0c36af700d6ca0f8971b902a`.
+- **Exact-head Build/Test/Coverage/Pack:** [run #1001](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49078017424) passed, including package audit, quickstart compilation, clean-consumer build, and Pages artifact packaging.
+- **Publication:** NuGet publication and public Pages deployment were skipped.
+- **Sith Policy:** [run #403](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49078017103) failed because four persistent branches remain; only `development` and `master` are the permanent target. The two surplus branches remain owner-controlled.
+- **Subsequent documentation commits:** README formatting, continuation brief, ADP instructions, CiAi integration guide, and documentation index have changed after that baseline. Their exact-head verification is pending; do not reuse run #1001 as evidence for those later commits.
 
-## Latest development evidence — 2026-11-01
+Every meaningful batch must be verified against the exact resulting development SHA. A green run for an earlier commit does not verify a later candidate.
 
-Invocation inputs now snapshot metadata into immutable dictionaries and enforce content/metadata limits. Profile configuration now bounds profile IDs, endpoint URI length, header and setting counts/lengths, and response-buffer size. Request-time header-provider output is also bounded and validated against HTTP token/control-character rules; endpoint URIs reject embedded credentials and fragments. Response buffering avoids eagerly reserving the entire configured maximum when a remote endpoint advertises a large content length. The profile and input type guides describe the public bounds.
+## 6. StoryBuilder and Pages experience
 
-The latest development workflow [#548](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/41282148720) passed on commit [af94eb8](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/af94eb80f5424a27bf764f24d79dbe9cd37c9950): Release verification and all 48 HeadlessAi tests. The package-backed quickstart build was separately confirmed in [run #547](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/41282130648). This is not the resumable-turn PR candidate; that separate open draft PR [#11](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/11) has its own successful exact-head workflow [#490](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/41249275253).
+The repository-owned public experience is the **Signal Laboratory**: an offline, deterministic teaching instrument for endpoint invocation, provider protocol adaptation, normalized response handling, and the host trust boundary. It does not execute the .NET assembly, call live providers, or use credentials in the browser.
 
-## 5. Evidence rule
+The experience carries the shared 👐 JAZZ HANDS signature and StoryBuilder return link, respects reduced-motion preferences, and displays exact artifact provenance from the Pages build manifest. Pages packaging is not public deployment.
 
-Every checked item needs a source/test/CI/artifact reference or a short reproducible verification note. A documentation statement is not proof of implementation; a passing fixture is not proof of every provider variant; a packed artifact is not a published package; a green CI run is not release approval.
+StoryBuilder's development destination register contains `headlessai-signal-laboratory` from [register commit beeaf632](https://github.com/TrentBest/StoryBuilder/commit/beeaf6321b4c09f77b278469c65a2b6fe7f9600f). Its readiness remains `partial` and `canonicalRoute: null` until a separately authorized deployment succeeds and the public route is independently checked.
 
----
+- [StoryBuilder shared Pages experience contract — issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
+- [HeadlessAi experience coordination — issue #19](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/19)
 
-The Singularity Workshop — Tools for the curious, the bold, and the systemically inclined.
+StoryBuilder owns shared narrative continuity and navigation. HeadlessAi owns its source-grounded technical content and evidence. Keep fictional framing distinct from verified implementation.
+
+## 7. Ordered plan of attack
+
+### P0 — Canonical contract and evidence
+- [x] Maintain a root-level CiAi `AgentOnboarding.md` and align local agent instructions with CiAi's ADP authority.
+- [x] Align the continuation brief and CiAi integration guide with canonical implementation and current ownership boundaries.
+- [x] Repair README badge/Pages-link line breaks so Markdown renders correctly.
+- [ ] Complete exact-head CI on the latest documentation candidate.
+- [ ] Refresh StoryBuilder's destination evidence only after the latest candidate is verified.
+
+### P1 — Reconcile bounded agent turns
+- [ ] Review envelope validation, resource limits, expiry, branch/ref safety, and request immutability.
+- [ ] Review provider execution failure semantics, timeout/cancellation distinction, response bounds, and metadata sanitization.
+- [ ] Resolve CommandAi proposal ownership before accepting any proposal-shaped result contract.
+- [ ] Verify accepted CI context remains opaque and host-authenticated; HeadlessAi must never issue the CI verdict.
+- [ ] Verify comparison semantics preserve provider attribution and do not infer consensus.
+- [ ] Verify the FSM_Serialization contract and exact published dependency before integrating binary framing.
+- [ ] Add/retain deterministic tests for malformed response, stale/mismatched candidate, expiry, duplicate delivery semantics, limits, and provenance mismatch.
+
+### P2 — Provider correctness and security
+- [ ] Compare each built-in adapter against current official provider protocol documentation and record the checked date.
+- [ ] Expand success, missing-content, malformed-response, and error-envelope fixtures for OpenAI Responses, Gemini generateContent, and Anthropic Messages.
+- [ ] Review redirect behavior, endpoint trust, secret handling, redaction, response size and cancellation edge cases.
+- [ ] Keep retries, rate/cost budgets, and concurrency in the host.
+
+### P3 — Package and learning experience
+- [ ] Inspect the packed NuGet archive and nuspec, including README rendering, XML docs, license, dependency list, and quickstart.
+- [ ] Keep all examples marked Verified, Source-checked, or Conceptual according to evidence.
+- [ ] Expand offline benchmarks and publish only measured results.
+- [ ] Keep Signal Laboratory source, Gallery, StoryBuilder register, and artifact evidence synchronized.
+- [ ] Obtain explicit owner approval before merge, branch deletion, NuGet publication, release, or Pages deployment.
+
+## 8. Evidence rule
+
+Every completed item needs a source/test/CI/artifact reference or a reproducible verification note. A documentation statement is not proof of implementation; a fixture is not proof of every provider variant; a fingerprint is not authentication; a packed artifact is not a published package; a green CI run is not release approval.
 
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
-
-<p align="center">
-  <a href="https://github.com/TrentBest">GitHub</a> ·
-  <a href="https://coderlegion.com/">Coder Legion</a> ·
-  <a href="https://www.patreon.com/c/TheSingularityWorkshop">Patreon</a> ·
-  <a href="https://www.paypal.com/donate/?hosted_button_id=3Z7263LCQMV9J">PayPal</a>
-  <br>
-  <a href="https://github.com/TrentBest/FSM_API">FSM_API</a> ·
-  <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization">FSM_Serialization</a> ·
-  <a href="https://github.com/TrentBest/WebPage">WebPage</a>
-</p>
-
-<p align="center"><em>The Singularity Workshop — Tools for the curious, the bold, and the systemically inclined.</em><br><strong>Because state shouldn't be a mess.</strong><br><em>And because static boundaries are invitations to cause trouble.</em></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
