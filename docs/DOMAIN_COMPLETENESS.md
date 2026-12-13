@@ -50,7 +50,7 @@ The current canonical source is `development`; do not treat the separate resumab
 | Fluent `HeadlessAi.Configure(...)` facade | Implemented | Composes existing profile/template contracts; does not own transport |
 | Host-injected reusable `HttpClient` | Implemented | Agent never disposes the host transport |
 | Raw-text, delegate, JSON adapters | Implemented | Explicit extension points |
-| OpenAI Responses, Gemini generateContent, Anthropic Messages adapters | Implemented | Text-focused protocol slices; not full provider feature parity |
+| OpenAI Responses, Gemini generateContent, Anthropic Messages adapters | Implemented | Text-focused protocol slices; reject incomplete/refusal/tool-call outcomes and malformed JSON shapes; no provider tool execution or full feature parity |
 | Request-time header provider | Implemented | Host supplies secrets; headers are bounded and validated |
 | Cancellation, configured timeout, response bounds | Implemented | Deterministic transport tests |
 | Normalized content and supported usage metadata | Implemented | Adapter-specific extraction only |
@@ -137,7 +137,7 @@ StoryBuilder owns shared narrative continuity and navigation. HeadlessAi owns it
 - [ ] Add/retain deterministic tests for malformed response, stale/mismatched candidate, expiry, duplicate delivery semantics, limits, and provenance mismatch.
 
 ### P2 — Provider correctness and security
-- [ ] Compare each built-in adapter against current official provider protocol documentation and record the checked date.
+- [ ] Complete a full request/response schema review for each built-in adapter. On 2026-12-13, response completion semantics were checked against the official [OpenAI Responses reference](https://developers.openai.com/api/reference/resources/responses/methods/create), [Gemini GenerateContent response reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GenerateContentResponse), and [Anthropic stop-reason guide](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons); final-state/refusal/tool-call handling and malformed response-shape fixtures were added. Full option/version coverage remains open.
 - [ ] Expand success, missing-content, malformed-response, and error-envelope fixtures for OpenAI Responses, Gemini generateContent, and Anthropic Messages.
 - [ ] Review redirect behavior, endpoint trust, secret handling, redaction, response size and cancellation edge cases.
 - [ ] Keep retries, rate/cost budgets, and concurrency in the host.
