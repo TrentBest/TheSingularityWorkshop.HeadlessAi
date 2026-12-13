@@ -22,7 +22,7 @@ These adapters use documented HTTP JSON contracts directly and add no provider S
 - Optional per-input metadata: previous_response_id
 - Authentication: provide Authorization: Bearer ... through a request-time header provider. Keep secret values out of source-controlled profile settings.
 - Extracts `output_text` content and response/model/status/token-usage metadata.
-- Accepts a response only when any supplied top-level/message status is `completed`; refusal blocks and function-call output are rejected rather than exposed as plain text.
+- Accepts a response only when any supplied top-level/message status is `completed`; refusal blocks and action/tool-call output are rejected rather than exposed as plain text.
 
 Reference: [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses/create).
 
