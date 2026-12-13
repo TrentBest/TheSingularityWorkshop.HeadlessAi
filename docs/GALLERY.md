@@ -19,6 +19,12 @@ The page carries the shared Workshop **👐 JAZZ HANDS** signature, linking visi
 
 The current Pages artifact remains deliberately offline. The three protocol panels are deterministic examples; no provider credentials or live network calls are used. Pages deployment remains a separate, explicit owner-triggered action.
 
+### Exact artifact checkpoint
+
+The packaged artifact from [Build/Test/Coverage/Pack run #1063](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49179910557) was downloaded and inspected. GitHub artifact `github-pages` ID `16703463912` is 10,678 bytes with SHA-256 `c9a3b7de1881a275f8b3bd8fcbd8b08061355cc753ee24178fb47926c11beb37`. Its embedded `build.json` matches repository `TrentBest/TheSingularityWorkshop.HeadlessAi`, ref `refs/heads/development`, source SHA `d06c1ca0a74e3c5a499f0de82d17e890ec274d13`, run ID `49179910557`, attempt 1, and the exact workflow URL. The artifact contains the static entrypoint and provenance manifest; it is not a public deployment.
+
+The same verified source includes [canonical request snapshots](request-snapshots.md): a provider-neutral immutable input snapshot with deterministic canonical JSON and SHA-256 identity. The current development head has since added a dedicated [type guide](types/HeadlessAiRequestSnapshot.md) and [UML/use-case page](UML/HeadlessAiRequestSnapshotUML.md); those follow-on documentation and visitor-link changes are awaiting exact-head CI and a refreshed Pages artifact.
+
 ## Visual tour
 
 ### The endpoint invocation boundary
