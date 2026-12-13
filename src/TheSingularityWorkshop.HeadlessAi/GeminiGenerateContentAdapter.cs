@@ -111,7 +111,28 @@ public sealed class GeminiGenerateContentAdapter : IHeadlessAiAdapter
         => JsonProviderAdapterHelpers.CreateMetadata(
             ("response_id", JsonProviderAdapterHelpers.ReadString(root, "responseId")),
             ("model", JsonProviderAdapterHelpers.ReadString(root, "modelVersion")),
+            ("finish_reason", ReadFirstFinishReason(root)),
             ("prompt_tokens", JsonProviderAdapterHelpers.ReadUsage(root, "usageMetadata", "promptTokenCount")),
             ("candidate_tokens", JsonProviderAdapterHelpers.ReadUsage(root, "usageMetadata", "candidatesTokenCount")),
             ("total_tokens", JsonProviderAdapterHelpers.ReadUsage(root, "usageMetadata", "totalTokenCount")));
+
+    private static string? ReadFirstFinishReason(JsonElement root)
+    {
+        if (root.ValueKind != JsonValueKind.Object ||
+            !root.TryGetProperty("candidates", out var candidates) ||
+            candidates.ValueKind != JsonValueKind.Array)
+            return null;
+
+        foreach (var candidate in candidates.EnumerateArray())
+        {
+            if (candidate.ValueKind == JsonValueKind.Object)
+            {
+                var reason = JsonProviderAdapterHelpers.ReadString(candidate, "finishReason");
+                if (!string.IsNullOrWhiteSpace(reason))
+                    return reason;
+            }
+        }
+
+        return null;
+    }
 }
