@@ -190,14 +190,59 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout the fully validated commit
-        uses: actions/checkout@v7
-      - name: Verify static portal entry point
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Stamp exact source provenance
+        env:
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_WORKFLOW: ${{ github.workflow }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          repository = os.environ["GITHUB_REPOSITORY"]
+          run_id = os.environ["GITHUB_RUN_ID"]
+          manifest = {
+              "repository": repository,
+              "source_ref": os.environ["GITHUB_REF"],
+              "source_sha": os.environ["GITHUB_SHA"],
+              "workflow": os.environ["GITHUB_WORKFLOW"],
+              "run_id": int(run_id),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "run_url": f'{os.environ["GITHUB_SERVER_URL"]}/{repository}/actions/runs/{run_id}',
+          }
+          Path("docs/site/build.json").write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+          PY
+      - name: Verify static portal and shared Workshop contract
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
           test -s docs/site/index.html
           grep -q 'The Singularity Workshop' docs/site/index.html
+          grep -q 'id="singularity-jazz-hands"' docs/site/index.html
+          grep -q 'JAZZ HANDS' docs/site/index.html
+          grep -q 'https://trentbest.github.io/StoryBuilder/' docs/site/index.html
+          grep -q 'prefers-reduced-motion' docs/site/index.html
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          manifest = json.loads(Path("docs/site/build.json").read_text(encoding="utf-8"))
+          assert manifest["repository"] == os.environ["GITHUB_REPOSITORY"]
+          assert manifest["source_sha"] == os.environ["GITHUB_SHA"]
+          assert manifest["run_id"] == int(os.environ["GITHUB_RUN_ID"])
+          assert manifest["run_url"].endswith("/actions/runs/" + os.environ["GITHUB_RUN_ID"])
+          print("PASS: exact source SHA, run provenance, StoryBuilder signature/return link, and reduced-motion marker.")
+          PY
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: docs/site
 
