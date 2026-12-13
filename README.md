@@ -41,7 +41,7 @@ This is API communication, not browser automation. A provider's API is not neces
 
 ## 🟣 03 Start using HeadlessAi
 
-- **Run a real request:** [Usage guide](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/usage.md) — current constructor-based API, endpoint configuration, credentials, response limits, and failure behavior.
+- **Run a real request:** [Usage guide](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/usage.md) — constructor and fluent configuration APIs, endpoint configuration, credentials, response limits, and failure behavior.
 - **Understand the boundary:** [What is HeadlessAi?](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/WHAT_IS_HEADLESSAI.md).
 - **See the moving parts:** [Gallery](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/GALLERY.md).
 - **Browse related tools:** [The Singularity Workshop repository guide](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/WORKSHOP_REPOSITORIES.md).
@@ -65,7 +65,7 @@ The current source includes raw-text, delegate, JSON, OpenAI Responses, Gemini g
 
 ## 🟢 05 See it in a minute
 
-The current public API uses constructors for the profile and template. This example uses OpenAI Responses as one concrete protocol; it makes a live provider request, so set an authorized API key and replace the example model identifier before running.
+The public API supports both the original constructor-based composition and the additive `HeadlessAi.Configure(...)` fluent facade. This example shows the constructor form; see the [fluent configuration guide](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/fluent-configuration-design.md) for the shorter builder path. It uses OpenAI Responses as one concrete protocol and makes a live provider request, so set an authorized API key and replace the example model identifier before running.
 
 ```csharp
 using System;
