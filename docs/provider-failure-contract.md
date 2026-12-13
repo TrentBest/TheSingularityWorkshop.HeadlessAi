@@ -17,12 +17,15 @@ The built-in OpenAI Responses, Gemini generateContent, and Anthropic Messages ad
 
 | Response body | Expected behavior | Why |
 |---|---|---|
-| Valid JSON with the expected text structure | Extract the supported text and available metadata | Normalize only the fields the adapter actually understands. |
-| Valid JSON such as `{}` with no usable text | Throw `InvalidDataException` | A structurally valid JSON document can still be an unusable provider response. |
+| Valid JSON with a supported, completed text response | Extract supported text and available metadata | Normalize only fields the adapter understands. |
+| Valid JSON such as `{}` with no usable text | Throw `InvalidDataException` | A structurally valid JSON document can still be unusable. |
+| OpenAI response status other than `completed`, incomplete message, refusal block, or function call | Throw `InvalidDataException` | Partial output, refusal, and tool execution are not silently represented as a completed text answer. |
+| Gemini candidate finish reason other than `STOP`, or a function-call part | Throw `InvalidDataException` | Token-limited, blocked, and tool-call outcomes are not accepted as completed plain text. |
+| Anthropic stop reason other than `end_turn` or `stop_sequence`, or a tool-use block | Throw `InvalidDataException` | Truncated, refused, paused, and tool-mediated turns require explicit host/provider handling. |
 | Malformed JSON | Throw a `System.Text.Json.JsonException` (including a derived reader exception) | Do not convert malformed payloads into successful empty content. |
 | Empty body | Throw a `System.Text.Json.JsonException` | An empty body is not a valid JSON response. |
 
-The malformed and empty-body response expectations are covered by parameterized tests in `ProviderAdapterFailureTests.cs`. The same test suite verifies actionable errors for malformed integer, number, and Boolean configuration values. These tests establish a common minimum, not exhaustive compatibility with every provider success variant, refusal, content-block type, error envelope, or API version.
+The completion-state and non-text outcome cases are covered by deterministic fixtures in `ProviderAdapterTests.cs`; malformed and empty-body expectations are covered by `ProviderAdapterFailureTests.cs`. These tests establish a bounded text-adapter contract, not exhaustive compatibility with every provider response variant, content block, error envelope, or API version.
 
 ## Invocation failures and host response
 
@@ -48,7 +51,7 @@ Callers should handle failures at the host boundary, where they can decide wheth
 
 ## Deliberate gaps
 
-The following remain release-hardening work rather than implied support: comprehensive official-schema fixtures for success variants and error envelopes; a stable public adapter parse-error taxonomy; safe correlation-aware diagnostics; and a fake-server example that exercises a complete invocation and failure diagnosis without a live provider.
+The following remain release-hardening work rather than implied support: comprehensive official-schema fixtures for success variants and error envelopes; a stable public adapter parse-error taxonomy; safe correlation-aware diagnostics; and a fake-server example that exercises a complete invocation and failure diagnosis without a live provider. Stop-state handling is intentionally conservative: these adapters accept plain-text completions only and do not execute provider tools, continue paused turns, or reinterpret refusals as ordinary text.
 
 See [Provider Adapters](provider-adapters.md), [Security Model](security.md), [Architecture Boundaries](architecture-boundaries.md), and the [Roadmap](roadmap.md).
 
