@@ -157,22 +157,107 @@ public sealed class ProviderAdapterTests
     }
 
     [Fact]
-    public async Task AnthropicAdapter_CombinesTextBlocksWithoutOptionalMetadata()
+    public async Task AnthropicAdapter_RejectsToolUseMixedWithTextWithoutOptionalMetadata()
+    {
+        await AssertRejectedAsync(
+            new AnthropicMessagesAdapter(),
+            "https://api.anthropic.com/v1/messages",
+            "{\"content\":[{\"type\":\"text\",\"text\":\"first\"},{\"type\":\"tool_use\",\"id\":\"tool-1\"},{\"type\":\"text\",\"text\":\"second\"}]}",
+            new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
+    }
+
+    [Fact]
+    public async Task OpenAiResponsesAdapter_RejectsIncompleteResponseWithPartialText()
+    {
+        await AssertRejectedAsync(
+            new OpenAiResponsesAdapter(),
+            "https://api.openai.com/v1/responses",
+            """{"status":"incomplete","output":[{"type":"message","content":[{"type":"output_text","text":"partial"}]}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test" });
+    }
+
+    [Fact]
+    public async Task OpenAiResponsesAdapter_RejectsRefusalMixedWithText()
+    {
+        await AssertRejectedAsync(
+            new OpenAiResponsesAdapter(),
+            "https://api.openai.com/v1/responses",
+            """{"status":"completed","output":[{"type":"message","content":[{"type":"refusal","refusal":"declined"},{"type":"output_text","text":"untrusted adjacent text"}]}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test" });
+    }
+
+    [Fact]
+    public async Task OpenAiResponsesAdapter_RejectsFunctionCallMixedWithText()
+    {
+        await AssertRejectedAsync(
+            new OpenAiResponsesAdapter(),
+            "https://api.openai.com/v1/responses",
+            """{"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":"partial"}]},{"type":"function_call","name":"run","arguments":"{}"}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test" });
+    }
+
+    [Fact]
+    public async Task GeminiAdapter_RejectsMaxTokenPartialCandidate()
+    {
+        await AssertRejectedAsync(
+            new GeminiGenerateContentAdapter(),
+            "https://generativelanguage.googleapis.com/v1beta/models/model-test:generateContent",
+            """{"candidates":[{"content":{"parts":[{"text":"partial"}]},"finishReason":"MAX_TOKENS"}]}""");
+    }
+
+    [Fact]
+    public async Task GeminiAdapter_RejectsFunctionCallMixedWithText()
+    {
+        await AssertRejectedAsync(
+            new GeminiGenerateContentAdapter(),
+            "https://generativelanguage.googleapis.com/v1beta/models/model-test:generateContent",
+            """{"candidates":[{"content":{"parts":[{"text":"partial"},{"functionCall":{"name":"run","args":{}}}]},"finishReason":"STOP"}]}""");
+    }
+
+    [Fact]
+    public async Task AnthropicAdapter_RejectsMaxTokenPartialMessage()
+    {
+        await AssertRejectedAsync(
+            new AnthropicMessagesAdapter(),
+            "https://api.anthropic.com/v1/messages",
+            """{"stop_reason":"max_tokens","content":[{"type":"text","text":"partial"}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
+    }
+
+    [Fact]
+    public async Task AnthropicAdapter_RejectsRefusalStopReason()
+    {
+        await AssertRejectedAsync(
+            new AnthropicMessagesAdapter(),
+            "https://api.anthropic.com/v1/messages",
+            """{"stop_reason":"refusal","content":[{"type":"text","text":"declined"}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
+    }
+
+    [Fact]
+    public async Task AnthropicAdapter_RejectsToolUseMixedWithText()
+    {
+        await AssertRejectedAsync(
+            new AnthropicMessagesAdapter(),
+            "https://api.anthropic.com/v1/messages",
+            """{"stop_reason":"tool_use","content":[{"type":"text","text":"partial"},{"type":"tool_use","id":"tool-1","name":"run","input":{}}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
+    }
+
+    private static async Task AssertRejectedAsync(
+        IHeadlessAiAdapter adapter,
+        string endpoint,
+        string responseBody,
+        IReadOnlyDictionary<string, string>? settings = null)
     {
         using var client = new HttpClient(new StubHandler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
         {
-            Content = new StringContent(
-                "{\"content\":[{\"type\":\"text\",\"text\":\"first\"},{\"type\":\"tool_use\",\"id\":\"tool-1\"},{\"type\":\"text\",\"text\":\"second\"}]}",
-                System.Text.Encoding.UTF8, "application/json")
+            Content = new StringContent(responseBody, System.Text.Encoding.UTF8, "application/json")
         })));
-        var profile = new HeadlessAiProfile("anthropic", new Uri("https://api.anthropic.com/v1/messages"),
-            settings: new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
-        var agent = new HeadlessAiAgent(client, profile, new AnthropicMessagesAdapter());
+        var profile = new HeadlessAiProfile("fixture", new Uri(endpoint), settings: settings);
+        var agent = new HeadlessAiAgent(client, profile, adapter);
 
-        var output = await agent.SendAsync(new HeadlessAiInput("task"));
-
-        Assert.Equal($"first{Environment.NewLine}second", output.Content);
-        Assert.Null(output.Metadata);
+        await Assert.ThrowsAsync<InvalidDataException>(() => agent.SendAsync(new HeadlessAiInput("task")));
     }
 
     private sealed class StubHandler(
