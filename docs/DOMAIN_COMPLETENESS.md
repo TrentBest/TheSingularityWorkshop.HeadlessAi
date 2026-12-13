@@ -64,7 +64,7 @@ The current canonical source is `development`; do not treat the separate resumab
 
 ## 3. PR #13 selective reconciliation
 
-[PR #13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. The current candidate contains 47 changed files and is substantially divergent from canonical development: GitHub compare reports 349 commits ahead and 64 behind, with merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The PR description's earlier divergence figures are stale. It must not be merged wholesale.
+[PR #13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. The current candidate contains 47 changed files and is substantially divergent from canonical development: GitHub compare last checked 2026-12-13 reports 349 commits ahead and 70 behind, with merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`; the behind count changes as development advances. The PR description's historical 319/0 figures are stale. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration) before any integration decision. It must not be merged wholesale.
 
 The candidate contains useful work to review in independently testable slices:
 
