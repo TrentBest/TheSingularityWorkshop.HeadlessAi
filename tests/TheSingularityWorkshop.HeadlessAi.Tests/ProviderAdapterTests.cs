@@ -22,7 +22,7 @@ public sealed class ProviderAdapterTests
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
                 Content = new StringContent(
-                    "{\"id\":\"resp_current\",\"model\":\"model-test\",\"status\":\"completed\",\"output\":[{\"type\":\"message\",\"content\":[{\"type\":\"output_text\",\"text\":\"answer\"}]}],\"usage\":{\"input_tokens\":11,\"output_tokens\":4,\"total_tokens\":15}}",
+                    "{\"id\":\"resp_current\",\"model\":\"model-test\",\"status\":\"completed\",\"output\":[{\"type\":\"message\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"answer\"}]}],\"usage\":{\"input_tokens\":11,\"output_tokens\":4,\"total_tokens\":15}}",
                     System.Text.Encoding.UTF8, "application/json")
             };
         }));
@@ -57,7 +57,7 @@ public sealed class ProviderAdapterTests
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
                 Content = new StringContent(
-                    "{\"responseId\":\"gemini-response\",\"modelVersion\":\"model-test\",\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"answer\"}]}}],\"usageMetadata\":{\"promptTokenCount\":9,\"candidatesTokenCount\":3,\"totalTokenCount\":12}}",
+                    "{\"responseId\":\"gemini-response\",\"modelVersion\":\"model-test\",\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"answer\"}]},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":9,\"candidatesTokenCount\":3,\"totalTokenCount\":12}}",
                     System.Text.Encoding.UTF8, "application/json")
             };
         }));
@@ -291,6 +291,34 @@ public sealed class ProviderAdapterTests
             "https://api.anthropic.com/v1/messages",
             """{"stop_reason":"end_turn","content":["not-an-object"]}""",
             new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
+    }
+
+    [Fact]
+    public async Task AnthropicAdapter_AcceptsStopSequenceAsCompletedText()
+    {
+        var output = await ExecuteAsync(
+            new AnthropicMessagesAdapter(),
+            "https://api.anthropic.com/v1/messages",
+            """{"stop_reason":"stop_sequence","content":[{"type":"text","text":"answer"}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
+
+        Assert.Equal("answer", output.Content);
+    }
+
+    private static async Task<HeadlessAiOutput> ExecuteAsync(
+        IHeadlessAiAdapter adapter,
+        string endpoint,
+        string responseBody,
+        IReadOnlyDictionary<string, string>? settings = null)
+    {
+        using var client = new HttpClient(new StubHandler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(responseBody, System.Text.Encoding.UTF8, "application/json")
+        })));
+        var profile = new HeadlessAiProfile("fixture", new Uri(endpoint), settings: settings);
+        var agent = new HeadlessAiAgent(client, profile, adapter);
+
+        return await agent.SendAsync(new HeadlessAiInput("task"));
     }
 
     private static async Task AssertRejectedAsync(
