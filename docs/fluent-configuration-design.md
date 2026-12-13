@@ -5,9 +5,9 @@
   </a>
 </p>
 
-# Fluent endpoint configuration: design direction
+# Fluent endpoint configuration
 
-> **Status: proposed API direction, not a shipped API.** The current source configures a `HeadlessAiProfile` and `HeadlessAiAgentTemplate` through constructors. This document records the intended usability direction without pretending those fluent methods already exist.
+> **Status: implemented on `development`; exact-head CI verification is required before treating this checkpoint as validated.** `HeadlessAi.Configure(...)` is a fluent facade over the existing profile, adapter, template, and host-owned transport contracts. The constructor-based API remains supported.
 
 ## The simple promise
 
@@ -36,16 +36,14 @@ A provider protocol is a separate concern from a model identity:
 
 A URL alone cannot reliably select a protocol. A fluent API must make the protocol explicit, or use a registered protocol definition with an unambiguous identity. It must not silently infer that different providers share the same request body.
 
-## Illustrative shape—not compilable current API
+## Current fluent API
 
-The following is a design sketch to communicate the intended reading experience. The method names are illustrative and are **not currently implemented**:
+The following is the implemented public API shape. It makes the endpoint and protocol explicit while leaving transport and credentials under host control:
 
 ```csharp
-var caller = HeadlessAi.Configure()
-    .Endpoint(endpointUri)
-    .UsingProtocol(protocolAdapter)
+var caller = HeadlessAi.Configure("research", endpointUri, protocolAdapter)
     .WithSetting("model", configuredModelId)
-    .WithCredentials(hostCredentialSource)
+    .WithHeaderProvider(hostCredentialSource)
     .WithTimeout(TimeSpan.FromSeconds(30))
     .WithMaxResponseBytes(1_000_000)
     .Build(httpClient);
@@ -53,7 +51,7 @@ var caller = HeadlessAi.Configure()
 var response = await caller.SendAsync(input, cancellationToken);
 ```
 
-The final API should be evaluated against the actual public contracts before names or signatures are committed. It should reduce setup ceremony without hiding important choices or duplicating the existing transport and adapter machinery.
+The builder also exposes `WithHttpMethod`, `WithDefaultHeader`, `AllowInsecureHttp`, and `BuildTemplate`. Each build creates a fresh validated profile snapshot. The builder is mutable and intended for single-threaded configuration.
 
 ## Relationship to the current implementation
 
@@ -64,7 +62,7 @@ Today, callers compose the same concepts explicitly:
 - `HeadlessAiAgentTemplate` reuses the profile, adapter, and optional request-time header provider.
 - `CreateAgent(HttpClient)` creates a lightweight caller using transport owned by the host.
 
-A future fluent facade should compose these contracts rather than replace or fork their behavior. The current constructor-based API remains the truthful usage surface until the fluent facade is implemented and tested.
+The fluent facade composes these contracts rather than replacing or forking their behavior. `BuildTemplate()` returns the same reusable template abstraction; `Build(HttpClient)` delegates to that template and never creates or disposes a transport. Existing constructors remain fully supported.
 
 ## FSM_REST and authoring-time configuration
 
@@ -72,16 +70,16 @@ FSM_REST may be useful to an editor or authoring tool that helps people describe
 
 HeadlessAi should remain usable as a small standalone .NET library. Neither FSM_REST, FSM_COS, FSM_API, ProtocolAi, nor GrammarAi should be required just to configure an endpoint and send a request.
 
-## Acceptance criteria before this becomes a public API
+## Implemented contract and verification
 
-- The fluent path is backed by tests and produces the same validated configuration as the existing profile/template contracts.
-- Endpoint URI, method, timeout, and response bounds retain current validation guarantees.
+- Deterministic tests cover profile composition, injected transport, local-HTTP opt-in, and case-insensitive duplicate-header rejection.
+- The builder delegates final validation and immutable snapshots to `HeadlessAiProfile`; endpoint URI, method, timeout, and response bounds retain the existing validation guarantees.
 - Protocol selection is explicit; endpoint URL changes alone never imply protocol compatibility.
-- Secret material is not stored in ordinary non-secret settings or exposed in diagnostics.
-- A host can inject and reuse its `HttpClient`; the fluent API does not create a hidden pool per logical caller.
+- `WithHeaderProvider` stores only the provider reference; secret material is resolved at request time. `WithDefaultHeader` is documented for non-secret defaults.
+- A host injects and reuses its `HttpClient`; the fluent API does not create a hidden pool per logical caller.
 - The core API does not require a provider SDK or a type for any particular LLM/model.
 - Provider-specific adapters remain replaceable and can be supplied by a separate optional assembly/package in a future design if that separation proves useful.
-- The public usage example is built and tested before it is described as runnable.
+- The fluent usage example must remain compile-checked in CI before it is described as runnable.
 - The API remains small: no orchestration loop, memory store, permission system, GUI, or automatic tool execution is smuggled into configuration.
 
 ---
