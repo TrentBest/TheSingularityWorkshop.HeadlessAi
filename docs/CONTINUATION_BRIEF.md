@@ -34,6 +34,7 @@ HeadlessAi is a standalone .NET HTTP-agent toolkit. It configures endpoint-speci
 ## Current implementation slice
 
 - Endpoint profiles and reusable agent templates.
+- Additive `HeadlessAi.Configure(...)` fluent facade; `BuildTemplate()` and `Build(HttpClient)` compose the same validated profile/template contracts. The host still owns and injects `HttpClient`; request-time secrets remain behind `IHeadlessAiRequestHeaderProvider`.
 - Raw text, delegate-based, and JSON adapter extension points.
 - Direct HTTP adapters for OpenAI Responses, Gemini generateContent, and Anthropic Messages.
 - Request-time header resolution, cancellation, timeouts, and bounded response bodies.
@@ -50,13 +51,17 @@ Canonical implementation work remains on `development`; the permanent branch mod
 - **PR #13** is a draft/open review candidate for the resumable agent-turn contracts and Signal Laboratory experience. It is not part of canonical `development`. As of 2026-12-12 it spans 47 changed files and compares 349 commits ahead / 1 behind current `development`; do not treat it as a routine merge or merge the entire snapshot without deliberate reconciliation.
 - **PR #16** is the draft/open ecosystem adoption assessment. Its recommendations are advisory; they do not authorize consumer dependency changes or implementation in other repositories.
 - The PR #13 candidate's exact-head build/test/coverage, non-publishing package audit, clean-consumer build, and Pages artifact validation have passed. This does not make the candidate merged, released, or deployed.
-- Canonical `development` Pages pushes may validate and upload an artifact, but they do not publish the public site. Deployment requires an explicit `workflow_dispatch` with `deploy_pages=true`; the input defaults to false. NuGet publication remains disabled by default and still requires explicit owner authorization.
+- The canonical `development` Pages entrypoint now uses the Signal Laboratory experience: cinematic opening, animated signal path, deterministic interactive protocol fixtures, trust-boundary explanation, and links to the actual implementation. The page is self-contained and explicitly makes no live provider calls or credential use. Its content was selectively adapted from the draft PR experience; agent-turn/provenance/binary-frame claims were removed because those contracts are not canonical `development` implementation. StoryBuilder coordination is tracked in [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21).
+
+Canonical `development` Pages pushes may validate and upload an artifact, but they do not publish the public site. Deployment requires an explicit `workflow_dispatch` with `deploy_pages=true`; the input defaults to false. NuGet publication remains disabled by default and still requires explicit owner authorization.
+
+Latest candidate head: `aaa2b329c5e8dd0be6e90af87c0b458f467d6f9a`. Build/test/coverage/pack run [#49075933940](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49075933940) is queued; the prior verified baseline is `a9c2011772b90f7bcfc3823948d7556018c350f6` / [run #48948641850](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/48948641850). Do not mark the fluent API or new Pages artifact verified until the exact latest head completes CI.
 
 Do not merge, publish, deploy, delete branches, or rewrite refs without the owner's explicit authorization for that operation. After every meaningful batch, verify CI against the exact current branch head and report what did and did not run.
 
 ## Next logical work
 
-1. Run CI on the exact latest head and fix all warnings/errors.
+1. Run CI on exact latest head `aaa2b329c5e8dd0be6e90af87c0b458f467d6f9a` and fix all warnings/errors; confirm `pages-deploy` remains skipped.
 2. Audit provider adapters against current official endpoint schemas and add malformed/error-envelope fixtures.
 3. Audit package metadata, XML docs, license, changelog, repository links, and packed package contents.
 4. Expand benchmark cases and capture a baseline; do not convert intended performance into claims.
