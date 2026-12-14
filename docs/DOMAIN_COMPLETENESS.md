@@ -54,6 +54,7 @@ The current canonical source is `development`; do not treat the separate resumab
 | Request-time header provider | Implemented | Host supplies secrets; headers are bounded and validated |
 | Cancellation, configured timeout, response bounds | Implemented | Deterministic transport tests |
 | Normalized content and supported usage metadata | Implemented | Adapter-specific extraction only |
+| Stable provider parse-error taxonomy | Implemented | `HeadlessAiProviderResponseException` distinguishes `malformed_provider_json` from `invalid_provider_response`; no raw body is retained |
 | Provider-neutral immutable request snapshot and deterministic fingerprint | Implemented on canonical `development` | `HeadlessAiRequestSnapshot` v1; included in exact-head Build/Test/Coverage/Pack run #1073 on `c2b8c86296503eb6a566de67f448dfe4f32108a1` |
 | Bounded agent-turn envelope, candidate lineage, expiry, and evidence references | Proposed in PR #13 | Not part of canonical `development` |
 | One-shot turn executor and attributed result | Proposed in PR #13 | Not part of canonical `development` |

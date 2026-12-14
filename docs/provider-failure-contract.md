@@ -19,10 +19,10 @@ The built-in OpenAI Responses, Gemini generateContent, and Anthropic Messages ad
 |---|---|---|
 | Valid JSON with a supported, completed text response | Extract supported text and available metadata | Normalize only fields the adapter understands. |
 | Valid JSON such as `{}` with no usable text | Throw `HeadlessAiProviderResponseException` with `ErrorCode = invalid_provider_response` | A structurally valid JSON document can still be unusable. |
-| Valid JSON with malformed item/candidate/content-block shapes | Throw `InvalidDataException` | Unexpected JSON value kinds must fail closed instead of leaking parser implementation exceptions. |
-| OpenAI response status other than `completed`, incomplete message, refusal block, or function call | Throw `InvalidDataException` | Partial output, refusal, and tool execution are not silently represented as a completed text answer. |
-| Gemini candidate finish reason other than `STOP`, or a function-call part | Throw `InvalidDataException` | Token-limited, blocked, and tool-call outcomes are not accepted as completed plain text. |
-| Anthropic stop reason other than `end_turn` or `stop_sequence`, or a tool-use block | Throw `InvalidDataException` | Truncated, refused, paused, and tool-mediated turns require explicit host/provider handling. |
+| Valid JSON with malformed item/candidate/content-block shapes | Throw `HeadlessAiProviderResponseException` with `ErrorCode = invalid_provider_response` | Unexpected JSON value kinds must fail closed instead of leaking parser implementation exceptions. |
+| OpenAI response status other than `completed`, incomplete message, refusal block, or function call | Throw `HeadlessAiProviderResponseException` with `ErrorCode = invalid_provider_response` | Partial output, refusal, and tool execution are not silently represented as a completed text answer. |
+| Gemini candidate finish reason other than `STOP`, or a function-call part | Throw `HeadlessAiProviderResponseException` with `ErrorCode = invalid_provider_response` | Token-limited, blocked, and tool-call outcomes are not accepted as completed plain text. |
+| Anthropic stop reason other than `end_turn` or `stop_sequence`, or a tool-use block | Throw `HeadlessAiProviderResponseException` with `ErrorCode = invalid_provider_response` | Truncated, refused, paused, and tool-mediated turns require explicit host/provider handling. |
 | Malformed JSON | Throw `HeadlessAiProviderResponseException` with `ErrorCode = malformed_provider_json` | Do not convert malformed payloads into successful empty content. |
 | Empty body | Throw `HeadlessAiProviderResponseException` with `ErrorCode = malformed_provider_json` | An empty body is not a valid JSON response. |
 

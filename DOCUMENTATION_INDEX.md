@@ -21,7 +21,7 @@ HeadlessAi gives a .NET application a direct HTTP path to an AI-capable endpoint
 | Understand what the host owns | [Architecture boundaries](docs/architecture-boundaries.md) |
 | Understand deterministic provider-neutral request identity | [Canonical request snapshots](docs/request-snapshots.md) |
 | See concrete examples across the Workshop | [Ecosystem integration](docs/ecosystem-integration.md) · [CiAi integration boundary](docs/ci-ai-integration.md) |
-| Explore the Signal Laboratory, cinematic entry, and artifact evidence | [Gallery and Pages experience](docs/GALLERY.md) |
+| Explore the first-person Signal Laboratory, cinematic entry, and artifact evidence | [Gallery](docs/GALLERY.md) · [Pages experience contract](docs/PAGES_EXPERIENCE.md) |
 | Understand measured performance and its limits | [Performance](docs/performance.md) · [Benchmark methodology](docs/benchmark-methodology.md) |
 | Learn the reasoning behind the API boundary | [Theory](docs/THEORY.md) · [Problem domain](docs/problem-domain.md) |
 
@@ -39,6 +39,7 @@ These source-checked pages explain the public core and provider-adapter contract
 | HeadlessAiRequestSnapshot | [Type guide](docs/types/HeadlessAiRequestSnapshot.md) | [UML](docs/UML/HeadlessAiRequestSnapshotUML.md) |
 | HeadlessAiOutput | [Type guide](docs/types/HeadlessAiOutput.md) | [UML](docs/UML/HeadlessAiOutputUML.md) |
 | HeadlessAiHttpException | [Type guide](docs/types/HeadlessAiHttpException.md) | [UML](docs/UML/HeadlessAiHttpExceptionUML.md) |
+| HeadlessAiProviderResponseException | [Type guide](docs/types/HeadlessAiProviderResponseException.md) | [UML](docs/UML/HeadlessAiProviderResponseExceptionUML.md) |
 | IHeadlessAiAdapter | [Type guide](docs/types/IHeadlessAiAdapter.md) | [UML](docs/UML/IHeadlessAiAdapterUML.md) |
 | IHeadlessAiRequestHeaderProvider | [Type guide](docs/types/IHeadlessAiRequestHeaderProvider.md) | [UML](docs/UML/IHeadlessAiRequestHeaderProviderUML.md) |
 | RawTextHeadlessAiAdapter | [Type guide](docs/types/RawTextHeadlessAiAdapter.md) | [UML](docs/UML/RawTextHeadlessAiAdapterUML.md) |
