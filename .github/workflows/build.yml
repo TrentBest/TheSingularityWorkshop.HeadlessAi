@@ -93,7 +93,7 @@ jobs:
                   node = metadata.find('{*}' + tag)
                   return node.text.strip() if node is not None and node.text else ''
               assert value('id') == 'TheSingularityWorkshop.HeadlessAi', f"Unexpected package id: {value('id')}"
-              assert value('version') == '0.1.0-alpha.1', f"Unexpected package version: {value('version')}"
+              assert value('version') == '1.0.0', f"Unexpected package version: {value('version')}"
               assert value('license') or value('licenseUrl'), 'License metadata is missing'
               assert value('readme') == 'README.md', f"Unexpected package README metadata: {value('readme')}"
               dependency_nodes = root.findall('.//{*}dependency')
