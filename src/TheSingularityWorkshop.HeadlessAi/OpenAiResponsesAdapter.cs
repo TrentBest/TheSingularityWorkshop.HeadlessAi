@@ -70,10 +70,10 @@ public sealed class OpenAiResponsesAdapter : IHeadlessAiAdapter
                 if (!string.Equals(itemType, "message", StringComparison.Ordinal))
                     continue;
 
-                if (item.TryGetProperty("status", out var messageStatus) &&
-                    (messageStatus.ValueKind != JsonValueKind.String ||
-                     !string.Equals(messageStatus.GetString(), "completed", StringComparison.Ordinal)))
-                    throw new InvalidDataException("OpenAI Responses API returned an incomplete message.");
+                if (!item.TryGetProperty("status", out var messageStatus) ||
+                    messageStatus.ValueKind != JsonValueKind.String ||
+                    !string.Equals(messageStatus.GetString(), "completed", StringComparison.Ordinal))
+                    throw new InvalidDataException("OpenAI Responses API returned a message without an explicit completed status.");
 
                 if (!item.TryGetProperty("content", out var content) || content.ValueKind != JsonValueKind.Array)
                     continue;
