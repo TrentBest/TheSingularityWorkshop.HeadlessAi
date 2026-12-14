@@ -40,7 +40,7 @@ public sealed class HeadlessAiRequestSnapshotTests
     {
         var snapshot = HeadlessAiRequestSnapshot.Create(new HeadlessAiInput("prompt",
             new Dictionary<string, string> { ["z"] = "2", ["a"] = "1" }));
-        const string canonicalJson = "{\\"schema\\":\\"headlessai.request-snapshot\\",\\"version\\":1,\\"content\\":\\"prompt\\",\\"metadata\\":{\\"a\\":\\"1\\",\\"z\\":\\"2\\"}}";
+        const string canonicalJson = """{"schema":"headlessai.request-snapshot","version":1,"content":"prompt","metadata":{"a":"1","z":"2"}}""";
 
         Assert.Equal(System.Text.Encoding.UTF8.GetBytes(canonicalJson), snapshot.GetCanonicalBytes());
         Assert.Equal("sha256:173042f2b1bb3548f79965edc6d24b0db1d0c20a650412eba45f1eb68bb4ebd0", snapshot.Fingerprint);
