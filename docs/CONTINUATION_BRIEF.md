@@ -79,47 +79,15 @@ The candidate's historical passing checks do not verify current development and 
 - Canonical JSON fixes schema/version/property order and sorts metadata keys ordinally; `sha256:` fingerprints the exact canonical UTF-8 bytes. Returned bytes are defensive copies.
 - The fingerprint excludes endpoint profiles, provider-specific wire bodies, headers, credentials, and responses. It proves neither execution nor authority.
 - The updated domain-completeness plan and this brief distinguish the implemented input snapshot from the still-proposed full agent-turn envelope.
-- Provider completion hardening is now verified by exact-head Build/Test/Coverage/Pack run [#1097](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49211591053) on `afe4df9313ccb11ebc1692c77c6bc9323071bba0`. Build, regression tests with coverage, package audit, quickstart compilation against the packed package, clean-consumer verification, Pages contract checks, and embedded 3D module syntax all passed.
+- The current canonical source, including provider-completion hardening and the corrected request-snapshot golden vector, is verified by exact-head run [#49221458428](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49221458428) on `1639f1769a50ae9c77a175c17ae344504be0faae`.
 
 ## Exact canonical verification checkpoint
 
-- **Verified implementation, package, and Pages checkpoint:** `afe4df9313ccb11ebc1692c77c6bc9323071bba0`.
-- **Build/Test/Coverage/Pack:** [exact-head run #1097](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49211591053) completed successfully on the exact SHA above. Build, regression tests with coverage, package audit, quickstart compilation against the packed package, clean-consumer verification, Pages contract checks, and embedded 3D module syntax validation passed.
-- **NuGet package artifact:** `headlessai-package` ID `16721321180`, 158,912 bytes, SHA-256 `6e11e4c40739a9b746756627d3184501f33eb09e93db9ed1ea22537a6297b0e6`. Exact source `1639f1769a50ae9c77a175c17ae344504be0faae`; verification artifact only, not published.
-- **Fresh Pages artifact:** `github-pages` ID `16720144057`, 13,870 bytes, SHA-256 `06340f956a2a5a6f1a059be4ad7d34a5992ff87217df54a7a83c437ef8e9b9a0`. Exact source provenance is `1639f1769a50ae9c77a175c17ae344504be0faae`, run #49221458428. Pages packaging, provenance, destination, first-person mode, five-beat cinematic, accessibility/reduced-motion, StoryBuilder/Jazz Hands markers, and JavaScript syntax checks passed. Artifact only, not deployed. Retention expires 2026-12-15T05:43:20Z.
-- **NuGet verification artifact:** `headlessai-package` ID `16719091209`, 158,676 bytes, SHA-256 `40bff4cb400c9a091e158862fa17c63047913872437abfb5e735b1cf1e538845`; verification only, not published.
+- **Verified implementation, package, and Pages checkpoint:** `1639f1769a50ae9c77a175c17ae344504be0faae`.
+- **Build/Test/Coverage/Pack:** [exact-head run #49221458428](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49221458428) passed restore, Release build, tests with coverage, coverage preparation/upload, package creation/audit, quickstart compilation against the packed package, and clean-consumer restore/build.
+- **NuGet verification artifact:** `headlessai-package` ID `16721321180`, 158,912 bytes, SHA-256 `6e11e4c40739a9b746756627d3184501f33eb09e93db9ed1ea22537a6297b0e6`; verification only, not published.
+- **Pages artifact:** `github-pages` ID `16720144057`, 13,870 bytes, SHA-256 `06340f956a2a5a6f1a059be4ad7d34a5992ff87217df54a7a83c437ef8e9b9a0`. Exact source provenance is `1639f1769a50ae9c77a175c17ae344504be0faae`, run #49221458428. Pages packaging, provenance, destination, first-person mode, five-beat cinematic, accessibility/reduced-motion, StoryBuilder/Jazz Hands markers, and JavaScript syntax checks passed. Artifact only, not deployed. Retention expires 2026-12-15T05:43:20Z.
 - **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped.
-- **Superseded intermediate run:** #1096 failed before the corrected Gemini assertion was committed; #1097 verifies the corrected exact head.
-- **Sith Policy:** preserve surplus branches for owner review; no branch deletion or merge occurred. The intended permanent branch pair remains `development` + `master`.
-- **Verification freshness:** #1097 verifies only the exact SHA above. It does not imply browser/device acceptance, live provider access, or public deployment.
-
-After every meaningful source or documentation batch, verify CI against the exact resulting development head. Do not report a queued run as passing.
-
-## StoryBuilder and Pages coordination
-
-HeadlessAi's repository-owned visitor experience is the **Signal Laboratory**: a first-person 3D expedition through endpoint invocation, provider protocol adaptation, normalized response handling, and the host trust boundary. It has three interactive relays, three provider pylons, a silent five-beat opening, and a gated host-authority threshold. It does not call live providers, use credentials, or execute the .NET assembly in the browser.
-
-The canonical Pages workflow validates and packages the first-person 3D experience, generated StoryBuilder destination declaration, and exact build provenance manifest. The entry surface displays its source SHA and workflow run. Packaging is not public deployment.
-
-StoryBuilder's development destination register contains `headlessai-signal-laboratory` in [site/destinations.json](https://github.com/TrentBest/StoryBuilder/blob/development/site/destinations.json). The latest HeadlessAi artifact evidence is source `1639f1769a50ae9c77a175c17ae344504be0faae`, run #49221458428, Pages artifact `16720144057`, SHA-256 `06340f956a2a5a6f1a059be4ad7d34a5992ff87217df54a7a83c437ef8e9b9a0`; the latest handoff is [StoryBuilder issue #26 comment #7688971579](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7688971579). StoryBuilder owns reviewing and refreshing its destination register. StoryBuilder owns reviewing and refreshing its destination register; HeadlessAi has not modified it. Keep `readiness: partial` and `canonicalRoute: null` until StoryBuilder validates the fresh artifact, browser/device acceptance occurs, a separately authorized deployment is performed, and the public route is independently observed. The Pages package and deployment jobs are distinct; the fresh package job succeeded while deployment was skipped. The Signal Laboratory's generated `experience.json` declares destination identity, ownership, five beats, proof, controls, accessibility, audio, and handoffs.
-
-- [StoryBuilder shared Pages experience contract — issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
-- [HeadlessAi experience coordination — issue #19](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/19)
-
-StoryBuilder owns shared narrative continuity, roster registration, and navigation. HeadlessAi owns its source-grounded content and artifact evidence. Do not claim a public deployment or live behavior from an uploaded artifact.
-
-## Next engineering sequence
-
-1. Keep the public API and source documentation synchronized; validate every example against current signatures.
-2. Audit provider protocol success and failure envelopes, malformed content, usage metadata, and cancellation with deterministic fixtures.
-3. Review endpoint/redirect and outbound-network trust boundaries; keep transport policy host-owned and explicit.
-4. Audit package metadata, README rendering, XML docs, changelog, license, and packed contents.
-5. Reconcile PR #13 in small reviewed slices, beginning with the one-shot turn contracts; defer binary serialization until the dependency/publication contract is proven.
-6. Expand reproducible offline benchmarks; make no performance or token-savings claims without measurements.
-7. Keep CiAi's evidence acceptance, authorization, and autonomous workflow lifecycle outside HeadlessAi.
-8. Obtain explicit owner approval before merge, branch deletion, release, NuGet publication, or Pages deployment.
-
----
-
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
+- **Historical checkpoints:** runs #1096 and #1097 remain historical evidence only.
+- **Sith Policy:** [run #49221458291](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49221458291) remains non-compliant because four branches exist; preserve the two surplus branches for owner review. No branch deletion or merge occurred. The intended permanent branch pair remains `development` + `master`.
+- **Verification freshness:** run #49221458428 verifies only the exact SHA above. It does not imply browser/device acceptance, live provider access, or public deployment.
