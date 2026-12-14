@@ -14,6 +14,7 @@ public interface IHeadlessAiAdapter
     HttpRequestMessage CreateRequest(HeadlessAiProfile profile, HeadlessAiInput input);
 
     /// <summary>Extract a non-null, bounded normalized output from a successful HTTP response only.</summary>
+    /// <exception cref="HeadlessAiProviderResponseException">A JSON provider response is malformed or violates the adapter response contract.</exception>
     ValueTask<HeadlessAiOutput> ReadResponseAsync(
         HttpResponseMessage response,
         CancellationToken cancellationToken = default);

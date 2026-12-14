@@ -26,8 +26,9 @@ public sealed class ProviderAdapterFailureTests
             Content = new StringContent("{}")
         };
 
-        await Assert.ThrowsAsync<InvalidDataException>(
+        var exception = await Assert.ThrowsAsync<HeadlessAiProviderResponseException>(
             async () => await adapter.ReadResponseAsync(response));
+        Assert.Equal(HeadlessAiProviderResponseException.InvalidResponseErrorCode, exception.ErrorCode);
     }
 
     [Theory]
@@ -39,8 +40,9 @@ public sealed class ProviderAdapterFailureTests
             Content = new StringContent("{ definitely not json")
         };
 
-        await Assert.ThrowsAnyAsync<System.Text.Json.JsonException>(
+        var exception = await Assert.ThrowsAsync<HeadlessAiProviderResponseException>(
             async () => await adapter.ReadResponseAsync(response));
+        Assert.Equal(HeadlessAiProviderResponseException.MalformedJsonErrorCode, exception.ErrorCode);
     }
 
     [Theory]
@@ -52,8 +54,26 @@ public sealed class ProviderAdapterFailureTests
             Content = new StringContent(string.Empty)
         };
 
-        await Assert.ThrowsAnyAsync<System.Text.Json.JsonException>(
+        var exception = await Assert.ThrowsAsync<HeadlessAiProviderResponseException>(
             async () => await adapter.ReadResponseAsync(response));
+        Assert.Equal(HeadlessAiProviderResponseException.MalformedJsonErrorCode, exception.ErrorCode);
+    }
+
+    [Fact]
+    public async Task ProviderAdapter_ParseFailureDoesNotExposeRawProviderBody()
+    {
+        const string secret = "Bearer provider-secret-value-12345";
+        using var response = new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent("{\"authorization\":\"" + secret)
+        };
+
+        var exception = await Assert.ThrowsAsync<HeadlessAiProviderResponseException>(
+            async () => await new OpenAiResponsesAdapter().ReadResponseAsync(response));
+
+        Assert.Equal(HeadlessAiProviderResponseException.MalformedJsonErrorCode, exception.ErrorCode);
+        Assert.DoesNotContain(secret, exception.Message);
+        Assert.DoesNotContain(secret, exception.ToString());
     }
 
     [Theory]

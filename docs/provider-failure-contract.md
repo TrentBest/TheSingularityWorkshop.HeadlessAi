@@ -18,15 +18,15 @@ The built-in OpenAI Responses, Gemini generateContent, and Anthropic Messages ad
 | Response body | Expected behavior | Why |
 |---|---|---|
 | Valid JSON with a supported, completed text response | Extract supported text and available metadata | Normalize only fields the adapter understands. |
-| Valid JSON such as `{}` with no usable text | Throw `InvalidDataException` | A structurally valid JSON document can still be unusable. |
+| Valid JSON such as `{}` with no usable text | Throw `HeadlessAiProviderResponseException` with `ErrorCode = invalid_provider_response` | A structurally valid JSON document can still be unusable. |
 | Valid JSON with malformed item/candidate/content-block shapes | Throw `InvalidDataException` | Unexpected JSON value kinds must fail closed instead of leaking parser implementation exceptions. |
 | OpenAI response status other than `completed`, incomplete message, refusal block, or function call | Throw `InvalidDataException` | Partial output, refusal, and tool execution are not silently represented as a completed text answer. |
 | Gemini candidate finish reason other than `STOP`, or a function-call part | Throw `InvalidDataException` | Token-limited, blocked, and tool-call outcomes are not accepted as completed plain text. |
 | Anthropic stop reason other than `end_turn` or `stop_sequence`, or a tool-use block | Throw `InvalidDataException` | Truncated, refused, paused, and tool-mediated turns require explicit host/provider handling. |
-| Malformed JSON | Throw a `System.Text.Json.JsonException` (including a derived reader exception) | Do not convert malformed payloads into successful empty content. |
-| Empty body | Throw a `System.Text.Json.JsonException` | An empty body is not a valid JSON response. |
+| Malformed JSON | Throw `HeadlessAiProviderResponseException` with `ErrorCode = malformed_provider_json` | Do not convert malformed payloads into successful empty content. |
+| Empty body | Throw `HeadlessAiProviderResponseException` with `ErrorCode = malformed_provider_json` | An empty body is not a valid JSON response. |
 
-The completion-state and non-text outcome cases are covered by deterministic fixtures in `ProviderAdapterTests.cs`; malformed and empty-body expectations are covered by `ProviderAdapterFailureTests.cs`. These tests establish a bounded text-adapter contract, not exhaustive compatibility with every provider response variant, content block, error envelope, or API version.
+The completion-state and non-text outcome cases are covered by deterministic fixtures in `ProviderAdapterTests.cs`; malformed and empty-body expectations are covered by `ProviderAdapterFailureTests.cs`. Both parse and shape failures use a stable public `HeadlessAiProviderResponseException` taxonomy. The exception retains no raw provider body, avoiding accidental disclosure of credential-shaped content. These tests establish a bounded text-adapter contract, not exhaustive compatibility with every provider response variant, content block, error envelope, or API version.
 
 ## Invocation failures and host response
 
@@ -52,7 +52,7 @@ Callers should handle failures at the host boundary, where they can decide wheth
 
 ## Deliberate gaps
 
-The following remain release-hardening work rather than implied support: comprehensive official-schema fixtures for success variants and error envelopes; a stable public adapter parse-error taxonomy; safe correlation-aware diagnostics; and a fake-server example that exercises a complete invocation and failure diagnosis without a live provider. Stop-state handling is intentionally conservative: these adapters accept plain-text completions only and do not execute provider tools, continue paused turns, or reinterpret refusals as ordinary text.
+The following remain release-hardening work rather than implied support: comprehensive official-schema fixtures for success variants and error envelopes; safe correlation-aware diagnostics; and a fake-server example that exercises a complete invocation and failure diagnosis without a live provider. Stop-state handling is intentionally conservative: these adapters accept plain-text completions only and do not execute provider tools, continue paused turns, or reinterpret refusals as ordinary text.
 
 See [Provider Adapters](provider-adapters.md), [Security Model](security.md), [Architecture Boundaries](architecture-boundaries.md), and the [Roadmap](roadmap.md).
 

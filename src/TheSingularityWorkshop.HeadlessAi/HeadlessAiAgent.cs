@@ -39,6 +39,7 @@ public sealed class HeadlessAiAgent
     /// <exception cref="HeadlessAiHttpException">The endpoint returns a non-success HTTP status.</exception>
     /// <exception cref="TimeoutException">The configured profile timeout expires before caller cancellation.</exception>
     /// <exception cref="InvalidDataException">The adapter returns null instead of a normalized output.</exception>
+    /// <exception cref="HeadlessAiProviderResponseException">The provider returned malformed JSON or a response that violates its adapter contract.</exception>
     public async Task<HeadlessAiOutput> SendAsync(HeadlessAiInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);

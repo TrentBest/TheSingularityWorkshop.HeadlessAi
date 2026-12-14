@@ -335,7 +335,8 @@ public sealed class ProviderAdapterTests
         var profile = new HeadlessAiProfile("fixture", new Uri(endpoint), settings: settings);
         var agent = new HeadlessAiAgent(client, profile, adapter);
 
-        await Assert.ThrowsAsync<InvalidDataException>(() => agent.SendAsync(new HeadlessAiInput("task")));
+        var exception = await Assert.ThrowsAsync<HeadlessAiProviderResponseException>(() => agent.SendAsync(new HeadlessAiInput("task")));
+        Assert.Equal(HeadlessAiProviderResponseException.InvalidResponseErrorCode, exception.ErrorCode);
     }
 
     private sealed class StubHandler(

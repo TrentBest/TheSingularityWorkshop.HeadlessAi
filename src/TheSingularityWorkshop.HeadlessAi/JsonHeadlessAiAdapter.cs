@@ -53,11 +53,22 @@ public sealed class JsonHeadlessAiAdapter : IHeadlessAiAdapter
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(response);
-        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-        using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken).ConfigureAwait(false);
-        var content = _responseSelector(document.RootElement)
-            ?? throw new InvalidOperationException($"JSON adapter '{Id}' returned null response content.");
-        var metadata = _metadataSelector?.Invoke(document.RootElement);
-        return new HeadlessAiOutput(content, response.StatusCode, response.Content.Headers.ContentType?.MediaType, metadata);
+        try
+        {
+            await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+            using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken).ConfigureAwait(false);
+            var content = _responseSelector(document.RootElement)
+                ?? throw new InvalidDataException($"JSON adapter '{Id}' returned null response content.");
+            var metadata = _metadataSelector?.Invoke(document.RootElement);
+            return new HeadlessAiOutput(content, response.StatusCode, response.Content.Headers.ContentType?.MediaType, metadata);
+        }
+        catch (JsonException)
+        {
+            throw new HeadlessAiProviderResponseException(HeadlessAiProviderResponseException.MalformedJsonErrorCode);
+        }
+        catch (InvalidDataException)
+        {
+            throw new HeadlessAiProviderResponseException(HeadlessAiProviderResponseException.InvalidResponseErrorCode);
+        }
     }
 }
