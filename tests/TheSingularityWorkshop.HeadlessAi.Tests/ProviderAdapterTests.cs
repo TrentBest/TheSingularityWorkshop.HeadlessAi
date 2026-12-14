@@ -135,11 +135,12 @@ public sealed class ProviderAdapterTests
         var output = await agent.SendAsync(new HeadlessAiInput("task"));
 
         Assert.Equal($"first{Environment.NewLine}second", output.Content);
-        Assert.Null(output.Metadata);
+        Assert.NotNull(output.Metadata);
+        Assert.Equal("STOP", output.Metadata["finish_reason"]);
     }
 
     [Fact]
-    public async Task GeminiAdapter_CombinesTextPartsWithoutOptionalMetadata()
+    public async Task GeminiAdapter_CombinesTextPartsAndNormalizesFinishReason()
     {
         using var client = new HttpClient(new StubHandler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
         {
