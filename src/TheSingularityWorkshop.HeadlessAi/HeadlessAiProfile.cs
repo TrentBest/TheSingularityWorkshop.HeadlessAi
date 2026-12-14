@@ -43,6 +43,8 @@ public sealed class HeadlessAiProfile
             throw new ArgumentException($"Endpoint URIs cannot exceed {MaxEndpointCharacters} characters.", nameof(endpoint));
         if (!string.IsNullOrEmpty(endpoint.UserInfo))
             throw new ArgumentException("Endpoint credentials must be supplied through a host-managed header provider, not embedded in the URI.", nameof(endpoint));
+        if (ContainsCredentialQueryParameter(endpoint))
+            throw new ArgumentException("Credential-bearing query parameters are not permitted; supply credentials through a host-managed header provider.", nameof(endpoint));
         if (!string.IsNullOrEmpty(endpoint.Fragment))
             throw new ArgumentException("Endpoint URIs cannot contain fragments.", nameof(endpoint));
         if (endpoint.Scheme != Uri.UriSchemeHttps &&
@@ -83,6 +85,32 @@ public sealed class HeadlessAiProfile
 
     /// <summary>Gets the maximum buffered response body size in bytes.</summary>
     public int MaxResponseBytes { get; }
+
+    private static bool ContainsCredentialQueryParameter(Uri endpoint)
+    {
+        // Normalize separators and percent-encoding before comparing names so aliases such
+        // as accessToken, api-key, and x-amz-signature cannot bypass the check.
+        var sensitiveNames = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "accesskey", "accesstoken", "apikey", "authtoken", "authorization",
+            "bearertoken", "clientassertion", "clientsecret", "credential",
+            "key", "password", "privatekey", "secret", "signature", "sig",
+            "token", "xamzcredential", "xamzsignature"
+        };
+
+        foreach (var pair in endpoint.Query.TrimStart('?').Split('&', ';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var separator = pair.IndexOf('=');
+            var encodedName = separator < 0 ? pair : pair[..separator];
+            var decodedName = Uri.UnescapeDataString(encodedName.Replace("+", " ", StringComparison.Ordinal));
+            var normalizedName = new string(decodedName.Where(char.IsAsciiLetterOrDigit)
+                .Select(char.ToLowerInvariant).ToArray());
+            if (sensitiveNames.Contains(normalizedName))
+                return true;
+        }
+
+        return false;
+    }
 
     private static IReadOnlyDictionary<string, string> CopyReadOnly(
         IReadOnlyDictionary<string, string>? source, int maxEntries, string parameterName)
