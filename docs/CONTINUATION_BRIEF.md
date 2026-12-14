@@ -42,7 +42,7 @@ Canonical implementation work is on `development`. The permanent branch model is
 
 Current observed inventory:
 
-- `development`: verified implementation and documentation head `bcd92858004dbe6e93ba469713aa4b83f1f2d1af` (exact-head run #1083 passed).
+- Last exact-head verified implementation/package/Pages checkpoint: `bcd92858004dbe6e93ba469713aa4b83f1f2d1af` (run #1083 passed); subsequent commits refresh documentation and evidence.
 - `master`: last recorded immutable package branch head `0427d4d9040d739c8d1b22cf0a5dd27940ba61a1`.
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus branch; current head not revalidated in this checkpoint.
@@ -53,7 +53,7 @@ Sith Policy is non-compliant because four branches remain: `development`, `maste
 
 ### PR #13 — resumable agent-turn contracts
 
-[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. Its head is `c8d4002d17754f9c68331d4c8042c08109a97168`; GitHub compare last checked 2026-12-13 reports **349 commits ahead / 99 behind** and a divergent history against canonical `development`; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). Merge base: `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The PR is not mergeable. Its description's earlier 319/0 comparison is stale. The candidate changes 47 files (+7,448 / -363).
+[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. Its head is `c8d4002d17754f9c68331d4c8042c08109a97168`; GitHub compare last checked 2026-12-13 reports **349 commits ahead / 99 behind** and a divergent history against canonical `development`; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). The PR is not mergeable. Its description's earlier 319/0 comparison is stale. The candidate changes 47 files (+7,448 / -363).
 
 The candidate introduces a substantial, separately testable domain. A narrow provider-neutral request snapshot now exists on canonical development; the remaining envelope, executor, attributed result, evidence contexts, comparison, and binary framing are still candidate-only:
 
@@ -89,7 +89,7 @@ The candidate's historical passing checks do not verify current development and 
 - **NuGet package artifact:** `headlessai-package` ID `16707951116`, 157,116 bytes, SHA-256 `827c9719fe75d5817d1fb4cf2b0b50ec3af012d565f4f4fbacbbe2c0ee4b4f60`; contains package version 1.0.0 and the typed provider failure API. This is not a published NuGet release.
 - **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped.
 - **Sith Policy:** [run #480](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49188379694) failed because four branches remain. The permanent branch pair is still `development` + `master`; surplus branches remain preserved for owner review.
-- **Documentation state:** run #1077 verified the first-person Pages module syntax, generated destination declaration, and exact-head package/test pipeline. The current domain and continuation documentation refresh is a separate commit and receives its own exact-head CI.
+- **Documentation state:** run #1083 verified the first-person Pages module syntax, generated destination declaration, provider response error taxonomy, 1.0.0 package audit, and clean-consumer package pipeline. Subsequent commits refreshed the evidence documentation.
 
 After every meaningful source or documentation batch, verify CI against the exact resulting development head. Do not report a queued run as passing.
 

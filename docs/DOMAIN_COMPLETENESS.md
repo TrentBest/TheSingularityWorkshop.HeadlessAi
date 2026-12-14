@@ -128,7 +128,7 @@ StoryBuilder owns shared narrative continuity and navigation. HeadlessAi owns it
 - [x] Maintain a root-level CiAi `AgentOnboarding.md` and align local agent instructions with CiAi's ADP authority.
 - [x] Align the continuation brief and CiAi integration guide with canonical implementation and current ownership boundaries.
 - [x] Repair README badge/Pages-link line breaks so Markdown renders correctly.
-- [x] Exact-head Build/Test/Coverage/Pack run #1077 passed on `814f3d89129b8c83fb4cebeb32f6487613a2b540`; the first-person Pages module passed syntax validation and the generated destination declaration passed provenance checks. This follow-up documentation reconciliation is verified by its own exact-head run.
+- [x] Exact-head Build/Test/Coverage/Pack run #1083 passed on `bcd92858004dbe6e93ba469713aa4b83f1f2d1af`; the first-person Pages module passed syntax validation, the generated destination declaration matched the exact source/run, the provider response taxonomy tests passed, and the 1.0.0 package audit plus clean-consumer compilation succeeded.
 - [ ] Refresh StoryBuilder's destination evidence only after the latest candidate is verified.
 
 ### P1 — Reconcile bounded agent turns
