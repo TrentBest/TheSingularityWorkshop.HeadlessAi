@@ -83,17 +83,14 @@ The candidate's historical passing checks do not verify current development and 
 
 ## Exact canonical verification checkpoint
 
-- **Verified implementation, package, and Pages checkpoint:** `611e035a6d220a575ec23f5ee379d395c554b9c0`.
-- **Build/Test/Coverage/Pack:** [exact-head run #1088](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49201551293) completed successfully on the exact SHA above. It passed .NET 10 Release build, tests with coverage, package audit, quickstart compilation against the packed package, clean-consumer verification, Pages contract checks, and embedded 3D module syntax validation.
-- **Pages packaging:** artifact `github-pages` ID `16712768057`, 13,872 bytes, SHA-256 `eb73296971ef9eb496beaef9cda3756188f8e4e68550930dce7b58f23ef50040`. Its `build.json` and generated `experience.json` identify exact source `611e035a6d220a575ec23f5ee379d395c554b9c0` and run #1088. It is packaged for review, not publicly deployed.
-- **NuGet package artifact:** ID `16712272878`, 157,424 bytes, SHA-256 `8ca8b91847a9857b5f5fe0797c98e1184939901ef46c1498b712000cc7bf6730`; contains `TheSingularityWorkshop.HeadlessAi.1.0.0.nupkg`, including the net10.0 XML API docs for `HeadlessAiProviderResponseException`. This is not a published NuGet release.
+- **Verified implementation, package, and Pages checkpoint:** `afe4df9313ccb11ebc1692c77c6bc9323071bba0`.
+- **Build/Test/Coverage/Pack:** [exact-head run #1097](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49211591053) completed successfully on the exact SHA above. Build, regression tests with coverage, package audit, quickstart compilation against the packed package, clean-consumer verification, Pages contract checks, and embedded 3D module syntax validation passed.
+- **NuGet package artifact:** `headlessai-package` ID `16717191102`, 157,794 bytes, SHA-256 `02aaf61418220809a20d265952e6181fe21e8ba3fc11890ec65107c8b17b24bf`. Verification artifact only; not published.
+- **Pages artifact:** `github-pages` ID `16717097627`, 13,762 bytes, SHA-256 `302b63508440d628f5102b191ec7123bc58360f8ddf4e5c345b3663fc9a44d86`. Exact source provenance is `afe4df9313ccb11ebc1692c77c6bc9323071bba0`; artifact only, not deployed. Retention expires 2026-12-15T04:23:08Z.
 - **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped.
-- **Sith Policy:** [run #491](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49201551064) failed because four branches remain. The permanent branch pair is still `development` + `master`; surplus branches remain preserved for owner review.
-- **Documentation state:** run #1088 verified the first-person Pages module syntax, generated destination declaration, provider response error taxonomy, 1.0.0 package audit, clean-consumer package pipeline, and exact-source artifact provenance.
-
-
-
-**Verification freshness:** the #1088 run verifies source `611e035a6d220a575ec23f5ee379d395c554b9c0`. A live compare subsequently observed five commits ahead on `development`, including changes to all three built-in provider adapters and their regression tests. Those newer commits must not inherit #1088's PASS status; exact-head validation is required before treating them as verified.
+- **Superseded intermediate run:** #1096 failed before the corrected Gemini assertion was committed; #1097 verifies the corrected exact head.
+- **Sith Policy:** preserve surplus branches for owner review; no branch deletion or merge occurred. The intended permanent branch pair remains `development` + `master`.
+- **Verification freshness:** #1097 verifies only the exact SHA above. It does not imply browser/device acceptance, live provider access, or public deployment.
 
 After every meaningful source or documentation batch, verify CI against the exact resulting development head. Do not report a queued run as passing.
 
