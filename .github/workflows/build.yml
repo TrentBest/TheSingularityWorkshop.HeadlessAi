@@ -226,6 +226,8 @@ jobs:
           grep -q 'id="world"' docs/site/index.html
           grep -q 'id="cinematic"' docs/site/index.html
           grep -q 'id="guide"' docs/site/index.html
+          grep -q 'id="entry-proof"' docs/site/index.html
+          grep -q 'id="entry-build-source"' docs/site/index.html
           grep -q 'three@0.180.0' docs/site/index.html
           grep -q 'LEFT CLICK / E' docs/site/index.html
           python3 - <<'PY'
