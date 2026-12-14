@@ -54,9 +54,8 @@ public sealed class AnthropicMessagesAdapter : IHeadlessAiAdapter
             throw new InvalidDataException("Anthropic Messages API returned an invalid response envelope.");
 
         var stopReason = JsonProviderAdapterHelpers.ReadString(root, "stop_reason");
-        if (stopReason is not null &&
-            stopReason is not ("end_turn" or "stop_sequence"))
-            throw new InvalidDataException("Anthropic Messages API did not finish with a plain-text completion.");
+        if (stopReason is not ("end_turn" or "stop_sequence"))
+            throw new InvalidDataException("Anthropic Messages API did not provide a completed plain-text stop reason.");
 
         if (root.TryGetProperty("content", out var content) && content.ValueKind == JsonValueKind.Array)
         {
