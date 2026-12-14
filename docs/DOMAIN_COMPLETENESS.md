@@ -99,14 +99,14 @@ The candidate's previous successful CI evidence does not verify canonical develo
 
 ## 5. Exact verification checkpoint
 
-- **Latest verified implementation source:** `38a2a2587dc0707e6fcde630fdc4d78d482faad2` (canonical snapshot golden-vector correction and four-relay Pages teaching station).
-- **Exact-head Build/Test/Coverage/Pack:** [run #49223459547](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49223459547) passed restore, Release build, tests with coverage, package audit, quickstart compilation against the packed package, clean-consumer verification, Pages packaging, provenance, proof declaration, and embedded JavaScript syntax validation.
+- **Latest verified implementation and documentation source:** `60de9d9ec2d1154a85639de7eaff82a3a63ac73e`.
+- **Exact-head Build/Test/Coverage/Pack:** [run #49223900306](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49223900306) completed successfully on exact source `60de9d9ec2d1154a85639de7eaff82a3a63ac73e`. Restore, build, tests with coverage, pack, package audit, quickstart compilation against the packed NuGet artifact, clean-consumer verification, Pages packaging, provenance, and snapshot proof validation passed.
 - **NuGet verification artifact:** `headlessai-package` ID `16722175806`, 157,522 bytes; verification only, not published.
 - **Pages artifact:** `github-pages` ID `16721584830`, 14,189 bytes. Exact source provenance is `38a2a2587dc0707e6fcde630fdc4d78d482faad2`, run #49223459547. The four-relay Signal Laboratory, canonical snapshot proof declaration, five-beat cinematic, accessibility/reduced-motion, StoryBuilder/Jazz Hands markers, and embedded JavaScript syntax checks passed. Artifact only, not deployed. Retention expires `2026-12-15T05:59:39Z`.
 - **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped. No release or public deployment is claimed.
-- **Historical checkpoints:** earlier runs #1096, #1097, and #49221458428 remain historical evidence only.
-- **Sith Policy:** [run #49223459142](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49223459142) reports non-compliance: four branches exist (`development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`). Preserve both surplus branches for owner review; no branch was deleted, merged, or rewritten.
-- **Verification scope:** run #49223459547 validates the exact source SHA above. It does not validate browser/device acceptance, a live provider call, or a public Pages deployment.
+- **Historical checkpoints:** earlier runs #1096, #1097, #49221458428, and #49223459547 remain historical evidence only.
+- **Sith Policy:** [run #49223900077](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49223900077) reports non-compliance: four branches exist (`development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`). Preserve both surplus branches for owner review; no branch was deleted, merged, or rewritten. The permanent branch model remains `development` + `master`.
+- **Verification scope:** run #49223900306 validates the exact source SHA above. It does not validate browser/device acceptance, a live provider call, or a public Pages deployment.
 
 Every meaningful batch must be verified against the exact resulting development SHA. A green run for an earlier commit does not verify a later candidate.
 
