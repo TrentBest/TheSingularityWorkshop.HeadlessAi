@@ -42,7 +42,7 @@ For the Workshop ADP, HeadlessAi's intended extension is a **bounded, provenance
 
 ## 2. Implementation status — canonical development
 
-The current canonical source is `development`; do not treat the separate resumable-turn PR as merged implementation. `HeadlessAiRequestSnapshot` supplies the first narrow resumable-turn building block: deterministic identity for an immutable provider-neutral input snapshot, verified by exact-head run #1063 on `d06c1ca0a74e3c5a499f0de82d17e890ec274d13`. It is not the full task envelope or provider-specific wire request. The built-in direct-HTTP adapters are deliberately text-only and reject incomplete/refusal/tool-action outcomes rather than returning partial text as a completed answer.
+The current canonical source is `development`; do not treat the separate resumable-turn PR as merged implementation. `HeadlessAiRequestSnapshot` supplies the first narrow resumable-turn building block: deterministic identity for an immutable provider-neutral input snapshot, included in canonical development and covered by exact-head Build/Test/Coverage/Pack run [#1073](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49180700067) on `c2b8c86296503eb6a566de67f448dfe4f32108a1`. It is not the full task envelope or provider-specific wire request. The built-in direct-HTTP adapters are deliberately text-only and reject incomplete/refusal/tool-action outcomes rather than returning partial text as a completed answer.
 
 | Capability | Canonical status | Evidence / limitation |
 |---|---|---|
@@ -54,7 +54,7 @@ The current canonical source is `development`; do not treat the separate resumab
 | Request-time header provider | Implemented | Host supplies secrets; headers are bounded and validated |
 | Cancellation, configured timeout, response bounds | Implemented | Deterministic transport tests |
 | Normalized content and supported usage metadata | Implemented | Adapter-specific extraction only |
-| Provider-neutral immutable request snapshot and deterministic fingerprint | Implemented on canonical `development` | `HeadlessAiRequestSnapshot` v1; exact-head verification is pending for the current change |
+| Provider-neutral immutable request snapshot and deterministic fingerprint | Implemented on canonical `development` | `HeadlessAiRequestSnapshot` v1; included in exact-head Build/Test/Coverage/Pack run #1073 on `c2b8c86296503eb6a566de67f448dfe4f32108a1` |
 | Bounded agent-turn envelope, candidate lineage, expiry, and evidence references | Proposed in PR #13 | Not part of canonical `development` |
 | One-shot turn executor and attributed result | Proposed in PR #13 | Not part of canonical `development` |
 | Host-accepted CiAi report/source-artifact context | Proposed in PR #13 | HeadlessAi must not authenticate the report or independently attest provider evidence |
@@ -65,7 +65,7 @@ The current canonical source is `development`; do not treat the separate resumab
 
 ## 3. PR #13 selective reconciliation
 
-[PR #13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. The current candidate contains 47 changed files and is substantially divergent from canonical development: GitHub compare last checked 2026-12-13 reports 349 commits ahead and a divergent history; see the live compare for the current behind count. The merge base is `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The PR description's historical 319/0 figures are stale. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration) before any integration decision. It must not be merged wholesale.
+[PR #13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. The current candidate contains 47 changed files and is substantially divergent from canonical development: GitHub compare last checked 2026-12-13 reports **349 commits ahead / 99 behind** and a divergent history; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The PR description's historical 319/0 figures are stale. The merge base is `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The PR description's historical 319/0 figures are stale. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration) before any integration decision. It must not be merged wholesale.
 
 The candidate contains useful work to review in independently testable slices:
 
@@ -98,12 +98,12 @@ The candidate's previous successful CI evidence does not verify canonical develo
 
 ## 5. Exact verification checkpoint
 
-- **Canonical development implementation and documentation head:** `d06c1ca0a74e3c5a499f0de82d17e890ec274d13`.
+- **Canonical development implementation and documentation checkpoint:** `c2b8c86296503eb6a566de67f448dfe4f32108a1`.
 - **Exact-head Build/Test/Coverage/Pack:** [run #1063](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49179910557) completed successfully. The `verify` job passed restore, .NET 10 Release build, tests with coverage, Codecov upload, pack, package audit, quickstart compilation against the packed artifact, clean-consumer verification, and package artifact upload.
-- **Pages packaging:** the `pages-package` job passed on the same exact SHA. Artifact `github-pages` ID `16703463912`, 10,678 bytes, SHA-256 `c9a3b7de1881a275f8b3bd8fcbd8b08061355cc753ee24178fb47926c11beb37`. This is a packaged artifact, not a public deployment.
-- **NuGet package artifact:** `headlessai-package` ID `16703189275`, 147,843 bytes, SHA-256 `8998ff3caa6550c113e380d90239b66053c8be4bcb14b915641c632a5163809b`. This is not a published NuGet release.
+- **Pages packaging:** the `pages-package` job passed on the same exact SHA. Artifact `github-pages` ID `16704286219`, SHA-256 `c549bf3d23078c6ab7735afb0346845c62bedce03ad8ce4c3383b83625c76d5e`. This is a packaged artifact, not a public deployment.
+- **NuGet package artifact:** `headlessai-package` ID `16703149052`, SHA-256 `375534e7cd8278f42d326c8eef642609ec901a4e759e975542e877dcdce5ab4a`. This is not a published NuGet release.
 - **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped.
-- **Sith Policy:** [run #466](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49179910291) failed because four branches remain: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. The permanent branch model remains `development` + `master`; surplus branches are preserved for owner review and were not deleted.
+- **Sith Policy:** [run #476](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49180699698) failed because four branches remain: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. The permanent branch model remains `development` + `master`; surplus branches are preserved for owner review and were not deleted.
 - **Documentation state:** this exact-head run verifies the request-snapshot implementation and the documentation committed with it. Subsequent documentation edits require their own exact-head workflow.
 
 Every meaningful batch must be verified against the exact resulting development SHA. A green run for an earlier commit does not verify a later candidate.
@@ -112,7 +112,7 @@ Every meaningful batch must be verified against the exact resulting development 
 
 The repository-owned public experience is the **Signal Laboratory**: an offline, deterministic teaching instrument for endpoint invocation, provider protocol adaptation, normalized response handling, and the host trust boundary. It does not execute the .NET assembly, call live providers, or use credentials in the browser.
 
-The experience carries the shared 👐 JAZZ HANDS signature and StoryBuilder return link, respects reduced-motion preferences, and displays exact artifact provenance from the Pages build manifest. Its protocol console now pairs each adapter's illustrative request body with an accepted response envelope and a provider-specific completion gate. Pages packaging is not public deployment. The exact-head Pages artifact is ID `16703463912` (10,678 bytes; SHA-256 `c9a3b7de1881a275f8b3bd8fcbd8b08061355cc753ee24178fb47926c11beb37`) from run #1063.
+The experience carries the shared 👐 JAZZ HANDS signature and StoryBuilder return link, respects reduced-motion preferences, and displays exact artifact provenance from the Pages build manifest. Its protocol console now pairs each adapter's illustrative request body with an accepted response envelope and a provider-specific completion gate. Pages packaging is not public deployment. The exact-head Pages artifact is ID `16704286219` (SHA-256 `c549bf3d23078c6ab7735afb0346845c62bedce03ad8ce4c3383b83625c76d5e`) from run #1073.
 
 StoryBuilder's current development destination register contains `headlessai-signal-laboratory` in [site/destinations.json](https://github.com/TrentBest/StoryBuilder/blob/development/site/destinations.json) (current file blob SHA `995cad34f21d9f87edf8e7a4c9db37f6929eb26a`). The previously recorded StoryBuilder development head `4ed952...` has since advanced by seven commits. The destination currently still points to the earlier HeadlessAi implementation `414ea8b...` and run #1009; StoryBuilder issue #26 has been updated to request a refresh to `2c0a774...` / run #1039 after verification. Readiness remains `partial` and `canonicalRoute: null`. Earlier StoryBuilder Pages run [#951](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012809) and .NET run [#2216](https://github.com/TrentBest/StoryBuilder/actions/runs/49148012737) completed successfully on the previously recorded head; StoryBuilder development has advanced seven commits since then, so those runs are not evidence for its current head. The canonical-branch deployment gate and deploy job were skipped. Do not promote readiness or invent a public route without an independently verified deployment.
 
