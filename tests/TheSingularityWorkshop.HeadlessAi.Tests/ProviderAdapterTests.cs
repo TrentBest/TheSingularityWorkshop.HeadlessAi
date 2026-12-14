@@ -125,7 +125,7 @@ public sealed class ProviderAdapterTests
         using var client = new HttpClient(new StubHandler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
         {
             Content = new StringContent(
-                "{\"output\":[{\"type\":\"message\",\"content\":[{\"type\":\"output_text\",\"text\":\"first\"},{\"type\":\"output_text\",\"text\":\"second\"}]}]}",
+                "{\"output\":[{\"type\":\"message\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"first\"},{\"type\":\"output_text\",\"text\":\"second\"}]}]}",
                 System.Text.Encoding.UTF8, "application/json")
         })));
         var profile = new HeadlessAiProfile("openai", new Uri("https://api.openai.com/v1/responses"),
@@ -144,7 +144,7 @@ public sealed class ProviderAdapterTests
         using var client = new HttpClient(new StubHandler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
         {
             Content = new StringContent(
-                "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"first\"},{\"text\":\"second\"}]}}]}",
+                "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"first\"},{\"text\":\"second\"}]},\"finishReason\":\"STOP\"}]}",
                 System.Text.Encoding.UTF8, "application/json")
         })));
         var profile = new HeadlessAiProfile("gemini",
@@ -174,6 +174,16 @@ public sealed class ProviderAdapterTests
             new OpenAiResponsesAdapter(),
             "https://api.openai.com/v1/responses",
             """{"status":"incomplete","output":[{"type":"message","content":[{"type":"output_text","text":"partial"}]}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test" });
+    }
+
+    [Fact]
+    public async Task OpenAiResponsesAdapter_RejectsMessageWithoutExplicitCompletionStatus()
+    {
+        await AssertRejectedAsync(
+            new OpenAiResponsesAdapter(),
+            "https://api.openai.com/v1/responses",
+            """{"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":"answer"}]}]}""",
             new Dictionary<string, string> { ["model"] = "model-test" });
     }
 
@@ -217,6 +227,15 @@ public sealed class ProviderAdapterTests
     }
 
     [Fact]
+    public async Task GeminiAdapter_RejectsCandidateWithoutExplicitFinishReason()
+    {
+        await AssertRejectedAsync(
+            new GeminiGenerateContentAdapter(),
+            "https://generativelanguage.googleapis.com/v1beta/models/model-test:generateContent",
+            """{"candidates":[{"content":{"parts":[{"text":"answer"}]}}]}""");
+    }
+
+    [Fact]
     public async Task GeminiAdapter_RejectsFunctionCallMixedWithText()
     {
         await AssertRejectedAsync(
@@ -232,6 +251,16 @@ public sealed class ProviderAdapterTests
             new AnthropicMessagesAdapter(),
             "https://api.anthropic.com/v1/messages",
             """{"stop_reason":"tool_use","content":[{"type":"text","text":"partial"},{"type":"web_search_tool_use","id":"search-1","name":"web_search","input":{}}]}""",
+            new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
+    }
+
+    [Fact]
+    public async Task AnthropicAdapter_RejectsMessageWithoutNonStreamingStopReason()
+    {
+        await AssertRejectedAsync(
+            new AnthropicMessagesAdapter(),
+            "https://api.anthropic.com/v1/messages",
+            """{"content":[{"type":"text","text":"answer"}]}""",
             new Dictionary<string, string> { ["model"] = "model-test", ["max_tokens"] = "100" });
     }
 
