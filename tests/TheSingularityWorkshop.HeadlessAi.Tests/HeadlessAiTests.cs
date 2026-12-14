@@ -67,6 +67,10 @@ public sealed class HeadlessAiTests
     [InlineData("https://example.test/invoke?%61ccess_token=secret")]
     [InlineData("https://example.test/invoke?client.secret=secret")]
     [InlineData("https://example.test/invoke?key=secret")]
+    [InlineData("https://example.test/invoke?api%252Ekey=secret")]
+    [InlineData("https://example.test/invoke?access%252Btoken=secret")]
+    [InlineData("https://example.test/invoke?%2561pi%255Fkey=secret")]
+    [InlineData("https://example.test/invoke?x-amz-%2573ignature=secret")]
     public void Profile_RejectsCredentialBearingQueryParameters(string endpoint)
     {
         Assert.Throws<ArgumentException>(() => new HeadlessAiProfile("credential-query", new Uri(endpoint)));
