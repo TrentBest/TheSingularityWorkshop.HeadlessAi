@@ -227,7 +227,8 @@ jobs:
           grep -q 'id="cinematic"' docs/site/index.html
           grep -q 'id="guide"' docs/site/index.html
           grep -q 'id="entry-proof"' docs/site/index.html
-          grep -q 'id="entry-build-source"' docs/site/index.html\ngrep -q 'CANONICAL SNAPSHOT RELAY' docs/site/index.html
+          grep -q 'id="entry-build-source"' docs/site/index.html
+grep -q 'CANONICAL SNAPSHOT RELAY' docs/site/index.html
           grep -q 'three@0.180.0' docs/site/index.html
           grep -q 'LEFT CLICK / E' docs/site/index.html
           python3 - <<'PY'
@@ -243,7 +244,8 @@ jobs:
           assert experience["destinationId"] == "headlessai-signal-laboratory"
           assert experience["sourceRevision"] == os.environ["GITHUB_SHA"]
           assert experience["interactionMode"] == "first-person"
-          assert len(experience["beats"]) == 5\nassert any(item.get("claim") == "Canonical request snapshot and deterministic SHA-256 fingerprint" and item.get("classification") == "implemented" for item in experience["proof"])
+          assert len(experience["beats"]) == 5
+          assert any(item.get("claim") == "Canonical request snapshot and deterministic SHA-256 fingerprint" and item.get("classification") == "implemented" for item in experience["proof"])
           assert experience["buildEvidence"]["runId"] == int(os.environ["GITHUB_RUN_ID"])
           print("PASS: exact source/run provenance, destination declaration, first-person scene, five beats, Jazz Hands handoff, and reduced-motion support.")
           PY
