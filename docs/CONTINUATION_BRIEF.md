@@ -11,7 +11,7 @@
 
 HeadlessAi is a standalone .NET 10 library for bounded, explicit HTTP invocation against configured AI-capable endpoints. It separates provider protocol mapping and transport safeguards from application policy.
 
-The canonical development implementation currently includes the following capabilities (including the request-snapshot addition, verified at exact head `611e035a6d220a575ec23f5ee379d395c554b9c0` in run #1088):
+The canonical development implementation currently includes the following capabilities (including the request-snapshot addition and provider completion hardening, verified at exact head `afe4df9313ccb11ebc1692c77c6bc9323071bba0` in run #1097):
 
 - Immutable endpoint profiles and reusable agent templates.
 - Constructor-based composition and the additive `HeadlessAi.Configure(...)` fluent facade.
@@ -42,7 +42,7 @@ Canonical implementation work is on `development`. The permanent branch model is
 
 Current observed inventory:
 
-- Last exact-head verified implementation/package/Pages checkpoint: `bcd92858004dbe6e93ba469713aa4b83f1f2d1af` (run #1083 passed); subsequent commits refresh documentation and evidence.
+- Latest exact-head verified implementation/package/Pages checkpoint: `afe4df9313ccb11ebc1692c77c6bc9323071bba0` (run #1097 passed).
 - `master`: last recorded immutable package branch head `0427d4d9040d739c8d1b22cf0a5dd27940ba61a1`.
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus branch; current head not revalidated in this checkpoint.
@@ -79,7 +79,7 @@ The candidate's historical passing checks do not verify current development and 
 - Canonical JSON fixes schema/version/property order and sorts metadata keys ordinally; `sha256:` fingerprints the exact canonical UTF-8 bytes. Returned bytes are defensive copies.
 - The fingerprint excludes endpoint profiles, provider-specific wire bodies, headers, credentials, and responses. It proves neither execution nor authority.
 - The updated domain-completeness plan and this brief distinguish the implemented input snapshot from the still-proposed full agent-turn envelope.
-- Exact-head Build/Test/Coverage/Pack run [#1088](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49201551293) passed on `611e035a6d220a575ec23f5ee379d395c554b9c0`. It verifies the .NET 10 Release build, tests with coverage, package audit, quickstart compilation against the packed package, clean-consumer verification, Pages contract checks, and embedded 3D module syntax.
+- Provider completion hardening is now verified by exact-head Build/Test/Coverage/Pack run [#1097](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49211591053) on `afe4df9313ccb11ebc1692c77c6bc9323071bba0`. Build, regression tests with coverage, package audit, quickstart compilation against the packed package, clean-consumer verification, Pages contract checks, and embedded 3D module syntax all passed.
 
 ## Exact canonical verification checkpoint
 
@@ -103,7 +103,7 @@ HeadlessAi's repository-owned visitor experience is the **Signal Laboratory**: a
 
 The canonical Pages workflow validates and packages the first-person 3D experience, generated StoryBuilder destination declaration, and exact build provenance manifest. The entry surface displays its source SHA and workflow run. Packaging is not public deployment.
 
-StoryBuilder's development destination register contains `headlessai-signal-laboratory` in [site/destinations.json](https://github.com/TrentBest/StoryBuilder/blob/development/site/destinations.json), but its recorded HeadlessAi evidence is stale. StoryBuilder issue #26 has been given the exact-head source `611e035a6d220a575ec23f5ee379d395c554b9c0`, Build/Test/Coverage/Pack run #1088, Pages artifact ID `16712768057`, and its SHA-256 ([latest HeadlessAi handoff comment](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7686035786)). The StoryBuilder destination register still needs its owner-side evidence refresh; its current HeadlessAi links point to older source/run evidence. StoryBuilder owns reviewing and refreshing its destination register; the existing register has not been modified by HeadlessAi. Keep `readiness: partial` and `canonicalRoute: null` until StoryBuilder validates the artifact and a separately authorized deployment is independently observed. The Pages package and deployment jobs are distinct; run #1088 packaged the artifact and skipped deployment. The refreshed Signal Laboratory shows three provider-specific protocol pylons and completion gates in a first-person scene; its generated `experience.json` declares the destination identity, ownership, five beats, proof, controls, accessibility, audio, and handoffs.
+StoryBuilder's development destination register contains `headlessai-signal-laboratory` in [site/destinations.json](https://github.com/TrentBest/StoryBuilder/blob/development/site/destinations.json), but its recorded HeadlessAi evidence is stale. StoryBuilder issue #26 has the earlier exact-head source/run/artifact handoff ([prior HeadlessAi handoff comment](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7686035786)); refresh it with source `afe4df9313ccb11ebc1692c77c6bc9323071bba0`, run #1097, Pages artifact `16717097627`, and SHA-256 `302b63508440d628f5102b191ec7123bc58360f8ddf4e5c345b3663fc9a44d86`. The StoryBuilder destination register still needs its owner-side evidence refresh; its current HeadlessAi links point to older source/run evidence. StoryBuilder owns reviewing and refreshing its destination register; the existing register has not been modified by HeadlessAi. Keep `readiness: partial` and `canonicalRoute: null` until StoryBuilder validates the artifact and a separately authorized deployment is independently observed. The Pages package and deployment jobs are distinct; run #1097 packaged the artifact and skipped deployment. The refreshed Signal Laboratory shows three provider-specific protocol pylons and completion gates in a first-person scene; its generated `experience.json` declares the destination identity, ownership, five beats, proof, controls, accessibility, audio, and handoffs.
 
 - [StoryBuilder shared Pages experience contract — issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
 - [HeadlessAi experience coordination — issue #19](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/19)
