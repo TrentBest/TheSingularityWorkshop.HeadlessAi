@@ -12,7 +12,7 @@
 [![Build](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/build.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/build.yml)
 [![Pages deployment](https://img.shields.io/badge/Pages-after%20full%20CI-247a9b)](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/build.yml)
 
-**[Open the HeadlessAi architecture portal](https://trentbest.github.io/TheSingularityWorkshop.HeadlessAi/)** · CI validates and packages the portal; public Pages deployment requires an explicit owner-triggered workflow_dispatch (deploy_pages defaults to false).
+**[Enter the 3D Signal Laboratory](https://trentbest.github.io/TheSingularityWorkshop.HeadlessAi/)** · CI validates and packages the portal; public Pages deployment requires an explicit owner-triggered workflow_dispatch (deploy_pages defaults to false).
 [![Code Coverage](https://codecov.io/gh/TrentBest/TheSingularityWorkshop.HeadlessAi/branch/development/graph/badge.svg)](https://codecov.io/gh/TrentBest/TheSingularityWorkshop.HeadlessAi)
 
 [![Sith Policy](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.HeadlessAi/development/assets/sith-policy.svg)](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/sith-policy.yml)

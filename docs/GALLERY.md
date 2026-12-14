@@ -17,7 +17,7 @@ The Signal Laboratory is an interactive teaching instrument, not a live provider
 
 The page carries the shared Workshop **👐 JAZZ HANDS** signature, linking visitors back to the StoryBuilder experience and respecting reduced-motion preferences. The Pages packaging workflow validates the visible marker, return link, and reduced-motion support. It also stamps the artifact with a `build.json` manifest containing the repository, source ref and SHA, workflow, run ID/attempt, and exact run URL. The page reads that manifest to display its artifact provenance. This identifies the source and workflow that produced an artifact; it does not prove public deployment or live runtime behavior.
 
-The current Pages artifact remains deliberately offline. The three protocol panels are deterministic examples; no provider credentials or live network calls are used. Pages deployment remains a separate, explicit owner-triggered action.
+The current Pages experience is deliberately offline and first-person. Visitors activate three relays, inspect provider-specific pylons, and cross the host-authority gate. The pinned Three.js module renders the browser scene; no Renderer or Visualize runtime integration is claimed. The three provider pylons are deterministic examples; no provider credentials or live network calls are used. Pages deployment remains a separate, explicit owner-triggered action.
 
 ### Exact artifact checkpoint
 

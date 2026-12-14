@@ -1,0 +1,52 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" /></a></p>
+
+# HeadlessAi Signal Laboratory — Pages Experience
+
+**Ownership:** HeadlessAi owns the domain demonstration and technical claims. StoryBuilder owns shared destination identity, narrative continuity, and return navigation.
+
+## Experience identity
+
+The Signal Laboratory is a first-person spatial teaching environment for bounded AI endpoint invocation. It is not a chat application, live provider console, browser agent, or execution service.
+
+Visitors activate three domain-specific relays:
+1. **Composition:** Profile → Adapter → Template → Agent over a host-injected HttpClient.
+2. **Protocol gallery:** deterministic, explicitly illustrative panels for OpenAI Responses, Gemini generateContent, and Anthropic Messages, including their distinct completion gates.
+3. **Authority boundary:** the host owns intent, credentials, memory, validation, permissions, budgets, and consequential actions; HeadlessAi owns configured HTTP invocation and protocol adaptation; the provider performs inference.
+
+The gateway opens after all three relays are activated. Its final rule is **response data is not authority**.
+
+## Cinematic and controls
+
+The silent five-beat opening targets 25 seconds and has immediate Skip / Explore now and Replay controls.
+- Desktop: WASD or arrow keys move; mouse looks after visitor activation; left-click or E inspects; Escape pauses; R replays; F1 opens the accessible guide.
+- Touch: on-screen directional pad, look buttons, and ACT control.
+- Reduced motion: scene animation is held still and cinematic camera transitions become cuts.
+- Accessibility: visible captions, keyboard controls, a text equivalent for all relays, and a WebGL fallback guide.
+- Audio: intentionally silent; no autoplay or media rights dependency.
+
+The page uses a pinned Three.js browser module (0.180.0) from jsDelivr. This is a browser rendering asset, not a .NET package dependency. The fallback screen identifies renderer-load failures.
+
+## Truth and evidence
+
+The Pages experience is a local teaching fixture: it makes no live provider call, requests no credentials, and does not load or execute the .NET assembly. Provider projections are not traces of real API traffic. The scene is authored directly in the Pages browser module and does not claim Renderer or Visualize runtime integration.
+
+The generated build.json identifies the exact repository, source ref/SHA, workflow, run, attempt, and run URL. The generated experience.json implements the StoryBuilder destination declaration with exact sourceRevision, ownership, beats, proof classifications, interaction mode, controls, accessibility, audio, and handoffs. Build/test, artifact assembly, deployment authorization, public-route observation, and browser/device acceptance remain distinct states.
+
+The shared return handoff is StoryBuilder's workshop-front-door destination. canonicalRoute remains unset until deployment is separately authorized and independently observed.
+
+## Verification still required
+
+A green build and syntactically valid module do not establish browser acceptance. Exercise the artifact in a real WebGL browser, verify relay interactions and gate progression, inspect keyboard/screen-reader behavior, and test touch controls on actual devices. Do not claim mobile or public deployment acceptance without those observations.
+
+## References
+
+- [StoryBuilder cinematic and navigation contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md)
+- [StoryBuilder shared Pages issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
+- [HeadlessAi domain completeness](DOMAIN_COMPLETENESS.md)
+- [Architecture boundaries](architecture-boundaries.md)
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>

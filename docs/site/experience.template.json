@@ -1,0 +1,107 @@
+{
+  "schema": "storybuilder.destination-experience.v1",
+  "destinationId": "headlessai-signal-laboratory",
+  "repository": "TrentBest/TheSingularityWorkshop.HeadlessAi",
+  "sourceRevision": "__BUILD_SOURCE_SHA__",
+  "purpose": "A first-person offline teaching expedition through HeadlessAi bounded provider invocation and explicit HTTP protocol adapters.",
+  "ownership": {
+    "owns": [
+      "configured endpoint invocation",
+      "provider-specific HTTP request/response adaptation",
+      "bounded response extraction",
+      "normalized response metadata"
+    ],
+    "doesNotOwn": [
+      "task intent and conversation lifecycle",
+      "credential storage and endpoint authorization",
+      "memory, retry policy, scheduling, budgets, and concurrency",
+      "semantic acceptance, permissions, tools, repository mutation, or consequential actions"
+    ]
+  },
+  "beats": [
+    {
+      "id": "arrival",
+      "title": "A signal without a chat window",
+      "caption": "The host defines the request. A configured endpoint receives one bounded invocation."
+    },
+    {
+      "id": "composition",
+      "title": "Profile, Adapter, Template, Agent",
+      "caption": "Reusable configuration becomes a lightweight caller over host-owned HTTP transport."
+    },
+    {
+      "id": "protocol",
+      "title": "Three endpoints. Three contracts.",
+      "caption": "OpenAI Responses, Gemini generateContent, and Anthropic Messages retain their own wire formats."
+    },
+    {
+      "id": "proof",
+      "title": "The response returns as data",
+      "caption": "Bounded extraction rejects incomplete outcomes; browser fixtures are deterministic and offline."
+    },
+    {
+      "id": "handoff",
+      "title": "Authority stays with the host",
+      "caption": "Explore the relays and inspect the trust boundary before crossing the gateway."
+    }
+  ],
+  "proof": [
+    {
+      "claim": "Profile, adapter, template, and lightweight agent composition",
+      "classification": "implemented",
+      "source": "src/TheSingularityWorkshop.HeadlessAi"
+    },
+    {
+      "claim": "OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters",
+      "classification": "implemented",
+      "source": "src/TheSingularityWorkshop.HeadlessAi"
+    },
+    {
+      "claim": "Deterministic HTTP fixture tests",
+      "classification": "verified-by-exact-head-ci",
+      "source": "tests/TheSingularityWorkshop.HeadlessAi.Tests"
+    },
+    {
+      "claim": "Provider pylon request/response examples",
+      "classification": "illustrative",
+      "source": "docs/site/index.html"
+    },
+    {
+      "claim": "Browser scene and holographic relays",
+      "classification": "illustrative",
+      "source": "docs/site/index.html"
+    }
+  ],
+  "interactionMode": "first-person",
+  "controls": {
+    "desktop": "WASD or arrow keys move; mouse looks after visitor activation; left-click or E inspects; Escape pauses; R replays; F1 opens accessible guide.",
+    "touch": "On-screen directional pad, look buttons, and ACT control.",
+    "pointerLock": "Requested only after visitor activation; never forced on page load."
+  },
+  "audio": {
+    "mode": "silent",
+    "autoplay": false,
+    "notes": "No audio assets or playback; information remains available without sound."
+  },
+  "accessibility": {
+    "skip": true,
+    "replay": true,
+    "reducedMotion": true,
+    "captions": "Visible text captions for all five cinematic beats.",
+    "accessibleGuide": true,
+    "keyboard": true,
+    "touchControls": true,
+    "webglFallback": "A complete text guide is available if WebGL or the pinned renderer cannot load."
+  },
+  "handoffs": [
+    {
+      "destinationId": "workshop-front-door",
+      "label": "Return to the Workshop",
+      "url": "https://trentbest.github.io/StoryBuilder/"
+    },
+    {
+      "label": "Shared cinematic and navigation contract",
+      "url": "https://github.com/TrentBest/StoryBuilder/issues/26"
+    }
+  ]
+}

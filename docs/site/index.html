@@ -1,321 +1,100 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111e">
-<meta name="description" content="HeadlessAi Signal Laboratory: inspect bounded HTTP invocation, explicit provider protocols, and the host authority boundary.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050b16">
+<meta name="description" content="A first-person 3D expedition through HeadlessAi bounded provider invocation, explicit protocols, and host-owned authority.">
 <title>Signal Laboratory · HeadlessAi · The Singularity Workshop</title>
 <style>
-:root{color-scheme:dark;--bg:#07111e;--panel:#0d1c2d;--panel2:#10243a;--line:#24425a;--ink:#edf7ff;--muted:#a6bdcf;--cyan:#67e8f9;--blue:#7bb8ff;--mint:#8de5c1;--amber:#f4ca78;--red:#ff8794;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 72% -8%,#173b57 0,transparent 38rem),radial-gradient(ellipse at 4% 34%,#112c42 0,transparent 34rem),var(--bg)}
-a{color:var(--cyan);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
-.shell{max-width:1480px;margin:auto;padding:0 clamp(1rem,4vw,4rem)}header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line)}.brand{font-size:.76rem;letter-spacing:.18em;font-weight:850;text-transform:uppercase;color:#dff7ff}.brand span{color:var(--cyan)}.nav{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.82rem}.nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--cyan)}
-.hero{min-height:590px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:2rem;align-items:center;padding:4.5rem 0 3rem;position:relative}.eyebrow{font:800 .72rem/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mint)}h1{font-size:clamp(3.8rem,9vw,8rem);line-height:.86;letter-spacing:-.085em;margin:1.2rem 0 1.6rem}h1 span{color:var(--cyan);text-shadow:0 0 38px #67e8f944}.lead{font-size:clamp(1.1rem,1.8vw,1.35rem);color:#c2d5e4;max-width:720px}.hero-note{font-size:.86rem;color:var(--muted);max-width:670px}.hero-proof{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1.1rem 0;padding:.65rem .8rem;border:1px solid #2e594f;border-left:3px solid var(--mint);border-radius:8px;background:#0b201f;max-width:680px}.hero-proof small{font:.64rem var(--mono);letter-spacing:.12em;color:var(--muted)}.hero-proof strong{font-size:.78rem;color:var(--mint)}.hero-proof code{font:.66rem var(--mono);color:#c9e9f5;overflow-wrap:anywhere}.hero-proof .not-live{color:var(--amber);font:.68rem var(--mono)}.pills{display:flex;gap:.55rem;flex-wrap:wrap;margin:1.7rem 0}.pill{border:1px solid #31536d;border-radius:99px;padding:.34rem .72rem;color:#bceefa;font: .72rem var(--mono);background:#0b1b2b}.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.8rem}.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #37617c;border-radius:8px;padding:.72rem 1rem;color:var(--ink);font-weight:750;text-decoration:none;background:#10263a}.button.primary{background:var(--cyan);color:#071521;border-color:var(--cyan)}.button:hover{filter:brightness(1.12)}
-.orbit{width:100%;max-width:580px;justify-self:center;filter:drop-shadow(0 0 28px #49d8f522)}.orbit .ring{fill:none;stroke:#4b7694;stroke-width:1;stroke-dasharray:4 8;opacity:.7}.orbit .trace{fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-dasharray:8 15;animation:signal 5s linear infinite}.orbit .core{fill:#102d43;stroke:var(--cyan);stroke-width:2}.orbit .node{fill:#0c1d2d;stroke:#83dff0;stroke-width:1.5}.orbit .pulse{fill:var(--mint);filter:drop-shadow(0 0 7px #8de5c1)}.orbit text{font:10px var(--mono);fill:#b8d6e7;letter-spacing:1px}.orbit .coretext{font:800 12px var(--mono);fill:#eafaff}.orbit .subtext{font:9px var(--mono);fill:#82cde1}
-@keyframes signal{to{stroke-dashoffset:-92}}
-.proof{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);margin:0 0 4.5rem}.proof article{background:#0b1b2b;padding:1.15rem 1.3rem;min-width:0}.proof .label{display:block;color:var(--muted);font: .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase}.proof strong{display:block;margin:.35rem 0;color:var(--mint);font-size:1rem}.proof code{font: .72rem var(--mono);color:#c7e9f7;overflow-wrap:anywhere}
-section{padding:2.6rem 0 3.4rem;border-top:1px solid #1c3549}.section-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.6rem}.section-head h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1;letter-spacing:-.055em;margin:.5rem 0}.section-head p{max-width:520px;color:var(--muted);margin:0}
-.instrument{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);gap:1rem}.sidepanel,.screen{border:1px solid var(--line);border-radius:14px;background:linear-gradient(150deg,#10243a,#091725);padding:1.2rem}.sidepanel h3,.screen h3{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin:.2rem 0 1rem;color:#d7f4ff}.steps{list-style:none;padding:0;margin:0;counter-reset:step}.steps li{position:relative;padding:.7rem .7rem .7rem 2.5rem;border-left:1px solid #2a4c65;margin-left:.55rem;color:var(--muted);font-size:.88rem}.steps li:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:-.7rem;top:.7rem;width:1.35rem;height:1.35rem;border-radius:50%;display:grid;place-items:center;background:#12334a;border:1px solid #3a6b87;color:var(--cyan);font: .63rem var(--mono)}.steps b{display:block;color:var(--ink);font-size:.92rem}.steps li:last-child{border-left-color:transparent}
-.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.tab{border:1px solid #31536d;border-radius:7px;background:#0b1a29;color:#bad0df;padding:.58rem .78rem;font:700 .78rem system-ui;cursor:pointer}.tab[aria-pressed=true]{border-color:var(--cyan);background:#12344a;color:#eaffff;box-shadow:inset 0 0 0 1px #67e8f955}.protocol-meta{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1rem}.protocol-meta div{background:#0a1928;border:1px solid #1e3b52;border-radius:8px;padding:.7rem;min-width:0}.protocol-meta small{display:block;color:var(--muted);font: .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase}.protocol-meta strong{font-size:.83rem;overflow-wrap:anywhere}.code-label{display:flex;align-items:center;justify-content:space-between;color:#9fb9ca;font: .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:.8rem 0 .4rem}.fixture{border:1px solid #24435a;border-radius:9px;background:#06111d;padding:1rem;overflow:auto;min-height:154px;max-height:310px}.fixture pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#cce7f4;font: .78rem/1.65 var(--mono)}.fixture-note{font-size:.76rem;color:var(--amber);margin:.8rem 0 0}
-.boundary{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:stretch}.boundary article{border:1px solid var(--line);border-radius:12px;padding:1.3rem;background:#0c1c2b}.boundary article.host{border-color:#46765f;background:linear-gradient(145deg,#102b2a,#0b1b28)}.boundary h3{margin:.2rem 0 .7rem}.boundary p,.boundary li{font-size:.88rem;color:var(--muted)}.boundary ul{padding-left:1.2rem}.boundary .not-equal{align-self:center;color:var(--amber);font:800 1.4rem var(--mono)}.callout{margin-top:1rem;border-left:3px solid var(--amber);padding:.8rem 1rem;background:#1b2027;color:#f1dfb9;font-weight:750}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:linear-gradient(145deg,#10243a,#0b1928)}.card .index{color:var(--cyan);font: .7rem var(--mono)}.card h3{margin:.6rem 0}.card p{color:var(--muted);font-size:.9rem}.card a{font-size:.84rem}
-.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}.links a{display:block;padding:.9rem;border:1px solid var(--line);border-radius:9px;text-decoration:none;background:#0b1b2b}.links b{display:block;color:var(--ink);font-size:.86rem}.links span{color:var(--muted);font-size:.75rem}
-footer{border-top:1px solid var(--line);padding:2rem 0 2.8rem;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.cinematic{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:clamp(1rem,4vw,3rem);background:radial-gradient(ellipse at 50% 40%,#173d56 0,transparent 48%),rgba(3,10,18,.98);opacity:1;transition:opacity .35s ease}
-.cinematic[hidden]{display:none}
-.cinematic.is-closing{opacity:0;pointer-events:none}
-.cinematic-panel{width:min(900px,100%);padding:clamp(1.2rem,4vw,3rem);border:1px solid #31556e;border-radius:18px;background:linear-gradient(145deg,#10263a,#071522);box-shadow:0 28px 100px #0009}
-.cinematic-top{display:flex;justify-content:space-between;gap:1rem;align-items:center;color:var(--mint);font: .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase}
-.cinematic-visual{height:125px;display:grid;place-items:center;margin:.6rem 0 1rem}
-.cinematic-visual svg{width:min(620px,100%);height:100%}
-.cinematic-visual .beam{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-dasharray:7 14;animation:signal 3s linear infinite}
-.cinematic-visual .node{fill:#102d43;stroke:var(--mint);stroke-width:2}
-.cinematic-beats{min-height:180px}
-.cinematic-beat{display:none}
-.cinematic-beat[aria-hidden="false"]{display:block;animation:beat-in .55s ease both}
-.cinematic-beat h2{font-size:clamp(2rem,6vw,4.6rem);line-height:.98;letter-spacing:-.065em;margin:.8rem 0}
-.cinematic-beat p{font-size:clamp(1rem,2vw,1.2rem);color:#bad0df;max-width:690px;margin:0}
-.cinematic-controls{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:1.3rem}
-.cinematic-counter{font: .72rem var(--mono);color:var(--muted)}
-@keyframes beat-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding:3.5rem 0}.orbit{max-width:460px}.proof{grid-template-columns:1fr 1fr}.proof article:first-child{grid-column:1/-1}.instrument{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.links{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){header{height:auto;min-height:68px;align-items:flex-start;padding:1rem 0;flex-direction:column}.nav{gap:.8rem}.hero{min-height:0}.proof{grid-template-columns:1fr}.proof article:first-child{grid-column:auto}.section-head{display:block}.section-head p{margin-top:.8rem}.boundary{grid-template-columns:1fr}.boundary .not-equal{text-align:center}.cards,.links{grid-template-columns:1fr}.protocol-meta{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-<style id="singularity-jazz-hands-style">
-#singularity-jazz-hands{position:fixed;left:12px;bottom:12px;z-index:1000;display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #f4cf78;border-radius:999px;background:rgba(10,14,25,.94);color:#ffe6a3;text-decoration:none;box-shadow:0 0 22px #f4cf7833;font:800 10px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.14em}
-#singularity-jazz-hands .hands{display:inline-block;font:normal 22px/1 system-ui,sans-serif;transform-origin:50% 70%;animation:singularity-jazz 1.8s ease-in-out infinite}
-@keyframes singularity-jazz{0%,100%{transform:rotate(-9deg) scale(1)}50%{transform:rotate(9deg) scale(1.12)}}
-@media(prefers-reduced-motion:reduce){#singularity-jazz-hands .hands{animation:none}}
-@media(max-width:520px){#singularity-jazz-hands{left:7px;bottom:7px}}
-</style>
-</head>
-<body>
-<div class="cinematic" id="opening" hidden role="region" aria-label="HeadlessAi five-beat introduction">
-  <div class="cinematic-panel">
-    <div class="cinematic-top"><span>THE SINGULARITY WORKSHOP / HEADLESSAI</span><span class="cinematic-counter" id="opening-counter" aria-live="polite">01 / 05</span></div>
-    <div class="cinematic-visual" aria-hidden="true">
-      <svg viewBox="0 0 620 125"><path class="beam" d="M35 62 H585"/><circle class="node" cx="35" cy="62" r="17"/><circle class="node" cx="310" cy="62" r="28"/><circle class="node" cx="585" cy="62" r="17"/><circle cx="310" cy="62" r="5" fill="#8de5c1"/></svg>
-    </div>
-    <div class="cinematic-beats" id="opening-beats" aria-live="polite">
-      <article class="cinematic-beat" aria-hidden="false"><div class="eyebrow">01 / Arrival</div><h2>A connection.<br>Not a chat window.</h2><p>Enter the headless gateway: a host-defined request moves toward a configured AI endpoint through an explicit protocol.</p></article>
-      <article class="cinematic-beat" aria-hidden="true"><div class="eyebrow">02 / Purpose</div><h2>Protocols are<br>not interchangeable.</h2><p>OpenAI Responses, Gemini generateContent, and Anthropic Messages each keep their own request and response contracts.</p></article>
-      <article class="cinematic-beat" aria-hidden="true"><div class="eyebrow">03 / Composition</div><h2>Profile → Adapter<br>→ Template → Agent.</h2><p>One bounded invocation travels over a host-injected HttpClient. Reusable callers do not become autonomous workers.</p></article>
-      <article class="cinematic-beat" aria-hidden="true"><div class="eyebrow">04 / Proof</div><h2>The response<br>returns as data.</h2><p>Inspect deterministic fixtures and exact source evidence. This instrument makes no live provider call; the host retains every permission and decision.</p></article>
-      <article class="cinematic-beat" aria-hidden="true"><div class="eyebrow">05 / Handoff</div><h2>Follow the signal.</h2><p>Choose a protocol, inspect the trust boundary, and trace the implementation into its tests and documentation.</p></article>
-    </div>
-    <div class="cinematic-controls"><button class="button" id="opening-next" type="button">Next beat</button><button class="button primary" id="opening-skip" type="button">Skip / Explore now</button></div>
-  </div>
-</div>
-<div class="shell" id="workshop-shell">
-<header>
-  <a class="brand" href="#top">THE SINGULARITY WORKSHOP <span>/ HEADLESSAI</span></a>
-  <nav class="nav" aria-label="Primary navigation"><a href="#instrument">Signal instrument</a><a href="#boundary">Trust boundary</a><a href="#proof">Evidence</a><a href="#explore">Explore</a></nav>
-</header>
-<main id="top">
-  <section class="hero" style="border:0">
-    <div>
-      <div class="eyebrow">Endpoint integration · .NET 10 · Direct HTTP</div>
-      <h1>Signal<br><span>Laboratory</span></h1>
-      <p class="lead">One host-defined input. One explicit protocol. One bounded invocation. Response data returns to the host—never with authority attached.</p>
-      <div class="pills"><span class="pill">PROTOCOL ADAPTERS</span><span class="pill">HOST-OWNED TRANSPORT</span><span class="pill">BOUNDED RESPONSE</span><span class="pill">NO EXECUTION AUTHORITY</span></div>
-      <div class="hero-proof"><small>PORTAL MODE</small><strong>DETERMINISTIC FIXTURES</strong><span class="not-live">/ NO LIVE PROVIDER CALLS</span></div>
-      <div class="hero-proof" id="artifact-provenance" aria-live="polite"><small>BUILD PROVENANCE</small><strong id="build-status">Exact artifact evidence loads from the Pages package.</strong><code id="build-source">Source SHA pending artifact manifest.</code><a id="build-run" href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions">Inspect CI evidence ↗</a></div>
-      <p class="hero-note">HeadlessAi is a .NET HTTP integration layer for configured AI-capable endpoints. It is not a browser agent, model, workflow engine, memory store, or autonomous execution loop.</p>
-      <div class="hero-actions"><a class="button primary" href="#instrument">Enter the instrument ↓</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi">Inspect source ↗</a><button class="button" id="opening-replay" type="button" hidden>Replay opening</button></div>
-    </div>
-    <svg class="orbit" viewBox="0 0 560 420" role="img" aria-labelledby="orbit-title orbit-desc">
-      <title id="orbit-title">HeadlessAi signal path</title><desc id="orbit-desc">A host request travels through an explicit protocol adapter to a configured endpoint. Response data returns to the host for review.</desc>
-      <defs><radialGradient id="glow"><stop stop-color="#67e8f9" stop-opacity=".28"/><stop offset="1" stop-color="#67e8f9" stop-opacity="0"/></radialGradient></defs>
-      <circle cx="280" cy="205" r="170" fill="url(#glow)"/><ellipse class="ring" cx="280" cy="205" rx="238" ry="104" transform="rotate(-23 280 205)"/><ellipse class="ring" cx="280" cy="205" rx="184" ry="148" transform="rotate(31 280 205)"/>
-      <path class="trace" d="M65 210 C125 80 210 70 280 205 S430 320 500 195"/><path class="trace" d="M500 195 C435 85 360 100 280 205 S135 330 65 210" style="animation-delay:-2.4s;opacity:.45"/>
-      <circle class="node" cx="65" cy="210" r="34"/><circle class="node" cx="280" cy="205" r="52"/><circle class="node" cx="500" cy="195" r="34"/>
-      <circle class="pulse" cx="65" cy="210" r="4"/><circle class="pulse" cx="280" cy="205" r="5"/><circle class="pulse" cx="500" cy="195" r="4"/>
-      <text x="65" y="266" text-anchor="middle">HOST INPUT</text><text x="280" y="279" text-anchor="middle">PROTOCOL ADAPTER</text><text x="500" y="251" text-anchor="middle">ENDPOINT</text>
-      <text class="coretext" x="280" y="201" text-anchor="middle">HEADLESS</text><text class="coretext" x="280" y="218" text-anchor="middle">AI</text><text class="subtext" x="280" y="300" text-anchor="middle">RESPONSE DATA RETURNS</text>
-      <text x="280" y="390" text-anchor="middle">INTENT → INVOCATION → DATA → HOST REVIEW</text>
-    </svg>
-  </section>
-
-  <section id="proof" aria-labelledby="proof-title" style="border:0;padding-top:0">
-    <div class="proof">
-      <article><span class="label" id="proof-title">Fixture behavior</span><strong>Offline protocol examples</strong><code>No provider credentials or requests</code></article>
-      <article><span class="label">Implementation</span><strong>Bounded HTTP invocation</strong><span class="label">Explicit adapters · host-owned transport</span></article>
-      <article><span class="label">Deployment control</span><strong style="color:var(--mint)">Owner-triggered Pages release</strong><span class="label">CI packages; authorization gates deployment</span></article>
-    </div>
-    <p class="hero-note">The protocol instrument uses deterministic example payloads only. It does not make a live provider request or execute the .NET assembly.</p>
-  </section>
-
-  <section id="instrument">
-    <div class="section-head"><div><div class="eyebrow">01 / Protocol lens</div><h2>Three protocols.<br>One invocation boundary.</h2></div><p>Select an adapter to inspect its real request shape and response extraction rule. The displayed payload is a deterministic fixture—not a live API call.</p></div>
-    <div class="instrument">
-      <aside class="sidepanel"><h3>Invocation sequence</h3><ol class="steps">
-        <li><b>Host intent</b>Task, prompt, limits, and authority stay with the host.</li>
-        <li><b>Profile</b>Endpoint, method, non-secret settings, and timeout are configured by the host.</li>
-        <li><b>Protocol adapter</b>Maps the input into one provider-specific HTTP contract.</li>
-        <li><b>Configured endpoint</b>Performs inference under its own service and account policies.</li>
-        <li><b>Response extraction</b>Returns bounded text and supplemental metadata.</li>
-        <li><b>Host review</b>Validates data and decides what, if anything, happens next.</li>
-      </ol></aside>
-      <div class="screen">
-        <h3>Adapter console <span style="color:var(--mint);font-size:.68rem">/ FIXTURE MODE</span></h3>
-        <div class="tabs" role="group" aria-label="Choose provider protocol">
-          <button class="tab" type="button" data-adapter="openai" aria-pressed="true">OpenAI Responses</button>
-          <button class="tab" type="button" data-adapter="gemini" aria-pressed="false">Gemini generateContent</button>
-          <button class="tab" type="button" data-adapter="anthropic" aria-pressed="false">Anthropic Messages</button>
-        </div>
-        <div class="protocol-meta"><div><small>Adapter ID</small><strong id="adapter-id">openai-responses</strong></div><div><small>Authentication</small><strong id="adapter-auth">Host request-time header provider</strong></div><div><small>Endpoint</small><strong id="adapter-endpoint">Host-configured Responses endpoint</strong></div><div><small>Extraction</small><strong id="adapter-extract">completed output_text only</strong></div></div>
-        <div class="code-label"><span>Request body shape</span><span>JSON · illustrative values</span></div>
-        <div class="fixture"><pre id="request-body" aria-live="polite"></pre></div>
-        <div class="code-label"><span>Accepted response envelope</span><span>JSON · deterministic fixture</span></div>
-        <div class="fixture"><pre id="response-body" aria-live="polite"></pre></div>
-        <p class="fixture-note" id="fixture-note">Fixture only. The host injects the actual endpoint, credential provider, and canonical input at runtime. No request leaves this page.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="boundary">
-    <div class="section-head"><div><div class="eyebrow">02 / Authority boundary</div><h2>The response is data.<br>Not permission.</h2></div><p>HeadlessAi deliberately stops at the provider boundary. The host remains responsible for interpreting evidence and authorizing every consequential action.</p></div>
-    <div class="boundary">
-      <article><div class="eyebrow">HeadlessAi owns</div><h3>Bounded invocation</h3><ul><li>Explicit provider protocol adapters</li><li>Host-injected HttpClient transport</li><li>Request/response mapping and limits</li><li>Configured timeout and response-size bounds</li><li>Normalized text and available usage metadata</li></ul></article>
-      <div class="not-equal" aria-label="does not equal">≠</div>
-      <article class="host"><div class="eyebrow">Host application owns</div><h3>Intent and authority</h3><ul><li>Task lifecycle, memory, and durable replay</li><li>Evidence authentication and acceptance</li><li>Permissions, budgets, and branch authorization</li><li>Human review and action execution</li><li>Audit, retention, and consequential decisions</li></ul></article>
-    </div>
-    <div class="callout">Any provider response is untrusted data. It cannot grant itself a capability, authorize a repository write, or approve a workflow.</div>
-  </section>
-
-  <section>
-    <div class="section-head"><div><div class="eyebrow">03 / Capability map</div><h2>Small core.<br>Explicit extension points.</h2></div><p>Protocol differences remain visible instead of being flattened into a pretend universal provider schema.</p></div>
-    <div class="cards">
-      <article class="card"><span class="index">01 / CONFIGURATION</span><h3>Profile → Template</h3><p>Reusable endpoint configuration, adapter selection, request-time credentials, timeout, and response bounds.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/usage.md">Configuration guide ↗</a></article>
-      <article class="card"><span class="index">02 / ADAPTATION</span><h3>Protocol adapters</h3><p>OpenAI Responses, Gemini generateContent, Anthropic Messages, plus raw-text, delegate, and JSON extension points.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/provider-adapters.md">Adapter contracts ↗</a></article>
-      <article class="card"><span class="index">03 / FLUENT CONFIGURATION</span><h3>Configure → Build</h3><p>A fluent facade over the validated profile and template contracts. The host still injects transport and request-time credentials.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/fluent-configuration-design.md">Fluent API contract ↗</a></article>
-    </div>
-  </section>
-
-  <section id="explore">
-    <div class="section-head"><div><div class="eyebrow">04 / Departure</div><h2>Inspect the real instrument.</h2></div><p>Use the source, contracts, and exact workflow evidence for deeper technical review.</p></div>
-    <div class="links">
-      <a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi"><b>Source repository ↗</b><span>Implementation and history</span></a>
-      <a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/security.md"><b>Security model ↗</b><span>Transport and trust limits</span></a>
-      <a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/build.yml"><b>Verification pipeline ↗</b><span>Build, tests, package audit</span></a>
-      <a href="https://github.com/TrentBest/StoryBuilder/issues/26"><b>Workshop experience ↗</b><span>Shared StoryBuilder grammar</span></a>
-    </div>
-  </section>
-</main>
-<footer><span>HEADLESSAI · SIGNAL LABORATORY</span><span>Deterministic fixture · No live provider calls · No execution authority</span><a href="https://github.com/TrentBest">THE SINGULARITY WORKSHOP ↗</a></footer>
-</div>
-<script>
-(() => {
-  const input = "<host-supplied canonical input>";
-  const fixtures = {
-    openai: {
-      id: "openai-responses",
-      endpoint: "Host-configured Responses endpoint",
-      auth: "Authorization header via host provider",
-      extract: "completed output_text only; refusals and action calls rejected",
-      body: { model: "configured-model", input },
-      response: { status: "completed", output: [{ type: "message", status: "completed", content: [{ type: "output_text", text: "<provider text>" }] }], usage: { input_tokens: 18, output_tokens: 42, total_tokens: 60 } },
-      acceptance: "Gate: response and message status must be completed. Refusal and action-call items are rejected; no tool is executed."
-    },
-    gemini: {
-      id: "gemini-generate-content",
-      endpoint: "Host-configured model-specific URL",
-      auth: "x-goog-api-key via host provider",
-      extract: "candidate text; STOP accepted and exposed as finish_reason",
-      body: { contents: [{ parts: [{ text: input }] }] },
-      response: { candidates: [{ content: { parts: [{ text: "<provider text>" }] }, finishReason: "STOP" }], usageMetadata: { promptTokenCount: 18, candidatesTokenCount: 42, totalTokenCount: 60 } },
-      acceptance: "Gate: finishReason must be STOP when supplied. Function-call parts and non-final outcomes are rejected."
-    },
-    anthropic: {
-      id: "anthropic-messages",
-      endpoint: "Host-configured Messages endpoint",
-      auth: "x-api-key + anthropic-version",
-      extract: "text blocks; only end_turn or stop_sequence accepted",
-      body: { model: "configured-model", max_tokens: 1024, messages: [{ role: "user", content: input }] },
-      response: { stop_reason: "end_turn", content: [{ type: "text", text: "<provider text>" }], usage: { input_tokens: 18, output_tokens: 42 } },
-      acceptance: "Gate: stop_reason must be end_turn or stop_sequence when supplied. Refusal and tool-use blocks are rejected."
-    }
-  };
-  const id = document.getElementById("adapter-id");
-  const endpoint = document.getElementById("adapter-endpoint");
-  const auth = document.getElementById("adapter-auth");
-  const extract = document.getElementById("adapter-extract");
-  const body = document.getElementById("request-body");
-  const responseBody = document.getElementById("response-body");
-  const fixtureNote = document.getElementById("fixture-note");
-  const tabs = Array.from(document.querySelectorAll("[data-adapter]"));
-  function selectAdapter(key) {
-    const item = fixtures[key];
-    if (!item) return;
-    id.textContent = item.id;
-    endpoint.textContent = item.endpoint;
-    auth.textContent = item.auth;
-    extract.textContent = item.extract;
-    body.textContent = JSON.stringify(item.body, null, 2);
-    responseBody.textContent = JSON.stringify(item.response, null, 2);
-    fixtureNote.textContent = item.acceptance + " Fixture only: no live provider request, credential, or tool execution occurs in this page.";
-    tabs.forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.adapter === key)));
-  }
-  tabs.forEach(tab => tab.addEventListener("click", () => selectAdapter(tab.dataset.adapter)));
-  selectAdapter("openai");
-
-  const opening = document.getElementById("opening");
-  const workshopShell = document.getElementById("workshop-shell");
-  const openingBeats = Array.from(document.querySelectorAll(".cinematic-beat"));
-  const openingCounter = document.getElementById("opening-counter");
-  const openingNext = document.getElementById("opening-next");
-  const openingSkip = document.getElementById("opening-skip");
-  const openingReplay = document.getElementById("opening-replay");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let openingIndex = 0;
-  let openingTimer = null;
-  let openingActive = false;
-
-  function renderOpeningBeat() {
-    openingBeats.forEach((beat, index) => beat.setAttribute("aria-hidden", String(index !== openingIndex)));
-    openingCounter.textContent = String(openingIndex + 1).padStart(2, "0") + " / " + String(openingBeats.length).padStart(2, "0");
-    openingNext.textContent = openingIndex === openingBeats.length - 1 ? "Enter Signal Laboratory" : "Next beat";
-  }
-
-  function closeOpening() {
-    if (!openingActive) return;
-    openingActive = false;
-    window.clearTimeout(openingTimer);
-    opening.classList.add("is-closing");
-    window.setTimeout(() => {
-      opening.hidden = true;
-      opening.classList.remove("is-closing");
-      workshopShell.removeAttribute("inert");
-      workshopShell.removeAttribute("aria-hidden");
-      openingReplay.hidden = false;
-      document.querySelector(".hero-actions .primary").focus();
-    }, 350);
-  }
-
-  function scheduleOpeningBeat() {
-    window.clearTimeout(openingTimer);
-    if (!reducedMotion && openingActive) openingTimer = window.setTimeout(advanceOpening, 4000);
-  }
-
-  function advanceOpening() {
-    if (!openingActive) return;
-    if (openingIndex === openingBeats.length - 1) {
-      closeOpening();
-      return;
-    }
-    openingIndex += 1;
-    renderOpeningBeat();
-    scheduleOpeningBeat();
-  }
-
-  function startOpening() {
-    window.clearTimeout(openingTimer);
-    openingActive = true;
-    openingIndex = 0;
-    opening.hidden = false;
-    workshopShell.setAttribute("inert", "");
-    workshopShell.setAttribute("aria-hidden", "true");
-    openingReplay.hidden = true;
-    renderOpeningBeat();
-    openingNext.focus();
-    scheduleOpeningBeat();
-  }
-
-  openingNext.addEventListener("click", advanceOpening);
-  openingSkip.addEventListener("click", closeOpening);
-  openingReplay.addEventListener("click", startOpening);
-  startOpening();
-})();
+:root{color-scheme:dark;--ink:#eff8ff;--muted:#b0c6d7;--cyan:#69f0ed;--mint:#9af0c7;--amber:#f3cb7d;--violet:#bd9aff;--panel:rgba(5,13,26,.94);--line:#41647b;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b16;color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,a{font:inherit}button{cursor:pointer;color:var(--ink);background:#0b1f30;border:1px solid var(--line);border-radius:7px;padding:11px 15px;font-weight:750}button:hover,a:hover{border-color:var(--cyan);filter:brightness(1.12)}button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}a{color:var(--cyan)}[hidden]{display:none!important}
+#world{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 20%,#143c55,#050b16 70%)}#world canvas{width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .2s}#hud.active{opacity:1}.brand{position:absolute;top:16px;left:20px;font:850 10px var(--mono);letter-spacing:.17em;text-shadow:0 2px 12px #000}.brand b{color:var(--cyan)}.mission{position:absolute;top:14px;right:16px;width:min(300px,50vw);padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.mission small{display:block;color:var(--cyan);font:700 9px var(--mono);letter-spacing:.14em}.mission strong{display:block;margin:4px 0 8px;font-size:13px}.objectives{display:flex;gap:5px}.objective{height:4px;flex:1;background:#29465c;border-radius:8px}.objective.done{background:var(--mint);box-shadow:0 0 10px var(--mint)}.crosshair{position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);border:1px solid var(--cyan);border-radius:50%;box-shadow:0 0 12px #69f0ed88}.prompt{position:absolute;left:50%;top:calc(50% + 23px);transform:translateX(-50%);padding:6px 10px;background:#061322e8;border:1px solid var(--line);border-radius:5px;color:#d9f5ff;font:700 10px var(--mono);text-align:center;max-width:90vw}.toast{position:absolute;left:50%;top:20%;transform:translateX(-50%);padding:9px 14px;background:#061322ed;border:1px solid var(--mint);border-radius:8px;color:var(--mint);font:700 11px var(--mono);opacity:0}.toast.show{opacity:1}.readout{position:absolute;left:16px;bottom:14px;padding:7px 10px;background:#061322d9;border:1px solid #29475e;border-radius:6px;color:#c0d7e7;font:9px var(--mono)}.readout b{color:var(--cyan)}
+.layer{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(14px,3vw,36px);background:radial-gradient(ellipse at 50% 36%,#173e58 0,transparent 55%),rgba(2,8,17,.92);backdrop-filter:blur(7px)}.frame{width:min(820px,100%);max-height:90vh;overflow:auto;padding:clamp(20px,4vw,44px);border:1px solid #4a7891;border-radius:14px;background:linear-gradient(145deg,#0c2235f7,#040c18fa);box-shadow:0 30px 100px #000a}.kicker{color:var(--mint);font:800 10px var(--mono);letter-spacing:.18em;text-transform:uppercase}.frame h1{margin:12px 0 16px;font-size:clamp(2.6rem,8vw,6rem);line-height:.9;letter-spacing:-.07em}.frame h1 em{color:var(--cyan);font-style:normal;text-shadow:0 0 30px #69f0ed55}.copy{max-width:680px;color:#c2d7e7;font-size:clamp(1rem,2vw,1.2rem)}.controls,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.controls span{padding:7px 9px;border:1px solid #31536b;border-radius:6px;color:#b9d4e4;font:10px var(--mono)}.controls b{color:var(--cyan)}.actions{margin-top:24px}.primary{background:var(--cyan);border-color:var(--cyan);color:#04121b}.secondary{background:transparent}.note{color:#9bb4c8;font-size:11px;margin-top:18px}
+#cinematic{background:rgba(2,8,17,.22);backdrop-filter:none;pointer-events:none}#cinematic button,#cinematic .caption{pointer-events:auto}#cinematic button{position:absolute;top:18px;right:18px}#cinematic .caption{position:absolute;left:5vw;bottom:7vh;width:min(680px,90vw);padding:18px 22px;background:linear-gradient(90deg,#030d19f5,#030d1980);border-left:3px solid var(--cyan)}#cinematic-title{display:block;font-size:clamp(1.5rem,4vw,3rem);line-height:1.05;margin:6px 0}#cinematic-copy{margin:0;color:#c5dbea}.progress{height:3px;background:#274459;margin-top:14px}.progress span{display:block;height:100%;background:var(--cyan);width:0}
+#guide{z-index:40;align-items:start;overflow:auto;background:#020811f7}#guide .frame{margin:auto}#guide h2{color:var(--cyan);margin:24px 0 5px;font-size:1.1rem}#guide p,#guide li{color:#c3d8e8}#guide code{color:var(--mint);overflow-wrap:anywhere}.links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.links a{padding:8px 10px;border:1px solid #31536b;border-radius:6px;text-decoration:none;font-size:12px}
+#mobile{position:fixed;z-index:12;inset:auto 12px 12px;display:none;justify-content:space-between;align-items:end;pointer-events:none}.pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:5px;pointer-events:auto}.pad button,.look button{padding:0;background:#061727e8;color:var(--cyan);border:1px solid #69f0ed88;touch-action:none}.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}.look{display:flex;gap:5px;pointer-events:auto}.look button{width:52px;height:48px;font-size:9px}
+#singularity-jazz-hands{position:fixed;z-index:60;right:12px;bottom:10px;display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--amber);border-radius:99px;background:#080f1eef;color:#ffe6a4;text-decoration:none;box-shadow:0 0 20px #f3cb7d33;font:850 10px var(--mono);letter-spacing:.13em}#singularity-jazz-hands .hands{font:normal 22px/1 system-ui;animation:jazz 1.8s ease-in-out infinite}@keyframes jazz{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) scale(1.12)}}
+@media(pointer:coarse){#mobile{display:flex}.readout{bottom:76px;max-width:72vw}.mission{top:10px;right:10px;width:56vw}.brand{top:11px;left:11px;font-size:9px}}@media(max-width:600px){.frame{padding:20px}.frame h1{font-size:clamp(2.5rem,14vw,4rem)}.readout{font-size:8px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div id="world" aria-label="Three-dimensional first-person HeadlessAi Signal Laboratory"></div>
+<div id="hud"><div class="brand">THE SINGULARITY WORKSHOP <b>// HEADLESSAI</b></div><div class="mission"><small>FIELD DIRECTIVE 01 / SIGNAL LABORATORY</small><strong id="mission-title">Activate the three signal relays</strong><div class="objectives"><i class="objective"></i><i class="objective"></i><i class="objective"></i></div></div><div class="crosshair"></div><div class="prompt" id="prompt">FIND A GLOWING RELAY · LEFT-CLICK / E TO INSPECT</div><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="readout">MOVE <b>W A S D / ARROWS</b> · LOOK <b>MOUSE</b> · INTERACT <b>LEFT CLICK / E</b> · PAUSE <b>ESC</b> · REPLAY <b>R</b></div></div>
+<div id="entry" class="layer"><div class="frame"><div class="kicker">A first-person expedition through provider invocation</div><h1>THE SIGNAL<br><em>LABORATORY</em></h1><p class="copy">A host supplies intent. HeadlessAi adapts one bounded HTTP invocation to an explicit endpoint protocol. The response returns as data—not authority.</p><div class="controls"><span><b>WASD / ARROWS</b> Move</span><span><b>MOUSE</b> Look</span><span><b>LEFT CLICK / E</b> Inspect</span><span><b>ESC</b> Pause</span></div><div class="actions"><button class="primary" id="enter">Play the 25-second opening</button><button class="secondary" id="skip">Skip / Explore now</button><button class="secondary" id="guide-entry">Accessible guide</button></div><p class="note">3D WebGL expedition · deterministic local fixtures · no provider calls, credentials, or .NET execution · silent by design</p></div></div>
+<div id="cinematic" class="layer" hidden aria-live="polite"><button id="cinematic-skip">Skip / Explore now</button><div class="caption"><div class="kicker" id="cinematic-kicker">01 / ARRIVAL</div><strong id="cinematic-title">A SIGNAL WITHOUT A CHAT WINDOW</strong><p id="cinematic-copy">The host defines the request. A configured endpoint receives one bounded invocation.</p><div class="progress"><span id="cinematic-progress"></span></div></div></div>
+<div id="handoff" class="layer" hidden><div class="frame"><div class="kicker">Opening sequence complete</div><h1>THE SIGNAL<br><em>IS YOURS.</em></h1><p class="copy">Explore the composition relay, inspect the three protocol pylons, then activate the host-authority boundary. The gateway opens when all three relays are online.</p><div class="actions"><button id="take-control" class="primary">Take control</button><button id="replay" class="secondary">Replay opening</button><button id="guide-handoff" class="secondary">Accessible guide</button></div></div></div>
+<div id="pause" class="layer" hidden><div class="frame"><div class="kicker">Signal path suspended</div><h1>HOLD<br><em>POSITION.</em></h1><p class="copy">Your relay progress remains in this visit. Resume or review the accessible technical guide.</p><div class="actions"><button id="resume" class="primary">Resume expedition</button><button id="replay-pause" class="secondary">Replay opening</button><button id="guide-pause" class="secondary">Accessible guide</button></div></div></div>
+<div id="ending" class="layer" hidden><div class="frame"><div class="kicker">Authority boundary reached</div><h1>RESPONSE IS DATA.<br><em>NOT AUTHORITY.</em></h1><p class="copy">HeadlessAi owns configured endpoint invocation and protocol adaptation. The authenticated host owns intent, credentials, memory, validation, permissions, budgets, and every consequential action. The provider performs inference. A response cannot grant itself permission.</p><div class="controls"><span><b>HOST</b> Intent / policy / action</span><span><b>HEADLESSAI</b> Bounded invocation</span><span><b>ENDPOINT</b> Inference</span></div><div class="actions"><button id="return" class="primary">Explore the laboratory again</button><button id="guide-ending" class="secondary">Accessible guide</button></div><p class="note">Offline teaching model only. No provider call, .NET execution, tool execution, or action authorization occurs here.</p></div></div>
+<div id="guide" class="layer" hidden role="dialog" aria-modal="true" aria-labelledby="guide-title"><div class="frame"><div class="kicker">Accessible technical guide / Signal Laboratory</div><h1 id="guide-title">THE SIGNAL<br><em>IN PLAIN VIEW.</em></h1><p class="copy">This guide is the text equivalent of the spatial exhibit. Every browser projection is an illustrative local fixture, not a live provider exchange.</p>
+<h2>01 / Composition relay</h2><p><b>Profile</b> holds endpoint URI, method, timeout, response bound, and non-secret settings. <b>Adapter</b> maps normalized input to one explicit endpoint protocol. <b>Template</b> packages reusable configuration. <b>Agent</b> performs one request through a host-injected <code>HttpClient</code>.</p>
+<h2>02 / Protocol gallery</h2><ul><li><b>OpenAI Responses:</b> only completed output text is accepted; refusals and action-call items are rejected.</li><li><b>Gemini generateContent:</b> contents/parts text is extracted; non-final finish reasons and function-call parts are rejected.</li><li><b>Anthropic Messages:</b> messages/content blocks are extracted; only end_turn or stop_sequence is accepted.</li></ul><p>Examples are deterministic fixtures. No credentials or live network calls are used by this page.</p>
+<h2>03 / Trust boundary</h2><p>The host owns task intent, endpoint trust, credentials, memory, concurrency, budgets, semantic validation, authorization, tool mediation, audit, and execution. HeadlessAi owns bounded HTTP invocation, protocol mapping, and normalized response extraction. Provider content and metadata remain untrusted data.</p>
+<h2>Controls and accessibility</h2><p>Desktop: WASD or arrow keys to move, mouse to look, left-click or E to inspect, Escape to pause, R to replay, F1 for this guide. Touch devices have an on-screen movement pad and look/interact controls. The opening is silent, skippable, replayable, and respects reduced motion. This guide remains available if WebGL is unavailable.</p>
+<h2>Artifact provenance</h2><p id="build-status">Exact artifact evidence loads from the Pages build manifest.</p><p><code id="build-source">Source SHA pending artifact manifest.</code></p><a id="build-run" href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions">Inspect exact build evidence ↗</a>
+<div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/README.md">README</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/usage.md">Usage</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/provider-adapters.md">Adapters</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/security.md">Security</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/build.yml">Build workflow</a><a href="https://github.com/TrentBest/StoryBuilder/issues/26">StoryBuilder contract</a></div><button id="guide-close" class="primary">Return to the expedition</button></div></div>
+<div id="fault" class="layer" hidden><div class="frame"><div class="kicker">Rendering subsystem unavailable</div><h1>THE LAB<br><em>IS OFFLINE.</em></h1><p class="copy" id="fault-text">The 3D rendering module could not initialize. Enable WebGL and allow the pinned rendering module to load, or use the accessible guide.</p><div class="actions"><button id="retry" class="primary">Retry entry</button><button id="fault-guide" class="secondary">Open accessible guide</button></div></div></div>
+<div id="mobile"><div class="pad"><button data-move="forward" aria-label="Move forward">▲</button><button data-move="left" aria-label="Move left">◀</button><button data-move="back" aria-label="Move backward">▼</button><button data-move="right" aria-label="Move right">▶</button></div><div class="look"><button id="turn-left">LOOK ◀</button><button id="interact">ACT</button><button id="turn-right">LOOK ▶</button></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+<script type="module">
+const fault=document.querySelector('#fault');
+try{
+const THREE=await import('three'),root=document.querySelector('#world'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x040a15);scene.fog=new THREE.FogExp2(0x071321,.023);
+const camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.08,140);camera.position.set(0,1.68,14);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9bcfff,0x111326,1.25));const key=new THREE.DirectionalLight(0x9bdcff,2);key.position.set(-8,13,10);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+const cyanLight=new THREE.PointLight(0x36e8e6,32,28,2);cyanLight.position.set(0,5,-4);scene.add(cyanLight);const violetLight=new THREE.PointLight(0x9b78ff,22,25,2);violetLight.position.set(0,4,-13);scene.add(violetLight);const goldLight=new THREE.PointLight(0xf0c77a,14,20,2);goldLight.position.set(10,3,0);scene.add(goldLight);
+const mat=(color,metalness=.25,roughness=.42,emissive=0,intensity=0)=>new THREE.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity:intensity});
+const dark=mat(0x101b2d,.72,.34),edge=mat(0x24465c,.68,.28),floor=mat(0x0b1727,.45,.5),glow=mat(0x49e9e5,.35,.22,0x20d9d5,2.2),purple=mat(0x9b78ff,.35,.2,0x6744ff,1.8),gold=mat(0xf0c77a,.45,.3,0x8a571b,.8);
+function box(w,h,d,m,x,y,z,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;scene.add(o);return o}
+function cylinder(a,b,h,m,x,y,z,n=32){const o=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,n),m);o.position.set(x,y,z);scene.add(o);return o}
+function ring(r,t,m,x,y,z){const o=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,96),m);o.position.set(x,y,z);scene.add(o);return o}
+function holo(title,lines,x,y,z,color){const c=document.createElement('canvas');c.width=768;c.height=420;const g=c.getContext('2d');g.fillStyle='rgba(4,12,26,.92)';g.fillRect(0,0,768,420);g.strokeStyle=color;g.lineWidth=4;g.strokeRect(8,8,752,404);g.fillStyle=color;g.font='800 24px system-ui';g.fillText('HEADLESSAI / SIGNAL LAB',32,48);g.fillStyle='#f0f7ff';g.font='800 36px system-ui';g.fillText(title,32,112);g.fillStyle='#c6dbea';g.font='22px system-ui';lines.forEach((line,i)=>g.fillText(line,32,174+i*43));g.fillStyle='#f0cf8b';g.font='700 17px system-ui';g.fillText('LOCAL FIXTURE · NOT A LIVE INVOCATION',32,380);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));sprite.position.set(x,y,z);sprite.scale.set(5.2,2.85,1);sprite.visible=false;scene.add(sprite);return sprite}
+const interactables=[],relays=[],relayPanels=[],providerPanels=[],providerMeshes=[];
+box(34,.55,42,floor,0,-.32,-3);box(34,.4,42,dark,0,8.4,-3,false);
+for(const z of [-22,-16,-10,-4,2,8,14]){box(34,.12,.2,edge,0,7.7,z,false);box(34,.12,.2,edge,0,0,z,false)}
+for(const x of [-16.7,16.7]){box(.45,8.5,42,dark,x,3.9,-3);for(let z=-20;z<=14;z+=5){box(.16,7.8,.22,edge,x,3.9,z);box(.08,5.8,.08,glow,x,3.9,z,false)}}
+for(let z=-19;z<=11;z+=3){const r=ring(10,.035,edge,0,0,z);r.rotation.x=Math.PI/2}
+for(let x=-14;x<=14;x+=2)box(.055,.015,38,edge,x,0,-3,false);
+for(let i=0;i<100;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.025+(i%4)*.008,6,6),new THREE.MeshBasicMaterial({color:i%3?0x69f0ed:0x9b78ff,transparent:true,opacity:.38}));p.position.set(((i*37)%300)/10-15,((i*19)%75)/10,-21+((i*23)%350)/10);scene.add(p)}
+box(7,.45,2.2,dark,0,.55,10);box(6,.12,1.7,edge,0,.84,10);ring(2.1,.055,gold,0,1,10);box(3.8,1.55,.12,mat(0x14364b,.4,.25,0x17485d,1.1),0,2.1,9.15);
+holo('HOST INPUT',['Task intent and normalized prompt','Credentials stay in host-managed headers','Policy and budgets remain outside'],0,4.1,9,'#f0c77a').visible=true;
+function makeRelay(id,x,z,title,lines,color){cylinder(1.35,1.65,.65,dark,x,.18,z,48);ring(1.45,.06,mat(color,.35,.22,color,.8),x,.58,z);const halo=ring(1.85,.035,mat(color,.35,.22,color,1.2),x,2.2,z);const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.88,1),new THREE.MeshStandardMaterial({color,metalness:.55,roughness:.18,emissive:color,emissiveIntensity:.8}));crystal.position.set(x,2.15,z);scene.add(crystal);const light=new THREE.PointLight(color,7,9,2);light.position.set(x,2.5,z);scene.add(light);crystal.userData={kind:'relay',relay:id,title};interactables.push(crystal);relays.push({crystal,halo,light,active:false});relayPanels.push(holo(title,lines,x,5,z-1.2,color===0x9b78ff?'#bd9aff':color===0xf0c77a?'#f0c77a':'#69f0ed'))}
+makeRelay(0,-10,-1,'COMPOSITION RELAY',['PROFILE → ADAPTER → TEMPLATE → AGENT','Reusable configuration over host HttpClient','One bounded invocation per SendAsync'],0x69f0ed);
+makeRelay(1,0,-1,'PROTOCOL RELAY',['Explicit provider-specific request mapping','OpenAI · Gemini · Anthropic','Completion gates reject incomplete outcomes'],0x9b78ff);
+makeRelay(2,10,-1,'AUTHORITY RELAY',['Host owns intent, trust, memory, policy','HeadlessAi owns invocation and extraction','Response data never grants permission'],0xf0c77a);
+const providers=[{id:'openai',title:'OPENAI RESPONSES',lines:['POST /v1/responses · configured model','input: host prompt + instructions','completed output_text extracted','refusal / action-call items rejected'],color:0x69f0ed},{id:'gemini',title:'GEMINI GENERATECONTENT',lines:['Model-specific generateContent endpoint','contents → parts → text','finishReason: STOP accepted','function-call / non-final rejected'],color:0x9b78ff},{id:'anthropic',title:'ANTHROPIC MESSAGES',lines:['POST /v1/messages · max_tokens','messages → content blocks → text','end_turn / stop_sequence accepted','tool_use / partial outcomes rejected'],color:0xf0c77a}];
+providers.forEach((p,i)=>{const x=(i-1)*7.2,z=-12;cylinder(1,1.25,.5,dark,x,.15,z,40);ring(1.2,.045,mat(p.color,.35,.22,p.color,.8),x,.48,z);const crystal=new THREE.Mesh(new THREE.DodecahedronGeometry(.72,0),new THREE.MeshStandardMaterial({color:p.color,metalness:.5,roughness:.2,emissive:p.color,emissiveIntensity:.75}));crystal.position.set(x,1.85,z);scene.add(crystal);const lamp=new THREE.PointLight(p.color,5,8,2);lamp.position.set(x,2,z);scene.add(lamp);crystal.userData={kind:'provider',provider:p.id,title:p.title};interactables.push(crystal);providerMeshes.push({crystal,lamp});providerPanels.push(holo(p.title,p.lines,x,4.5,z-1.4,p.color===0x9b78ff?'#bd9aff':p.color===0xf0c77a?'#f0c77a':'#69f0ed'))});
+const gateRing=ring(4.2,.16,glow,0,4,-20),gateInner=ring(3.5,.07,purple,0,4,-20),gateField=box(6.5,7,.16,mat(0x1a7b92,.2,.15,0x0e6678,1.5),0,4,-20,false);gateField.material.transparent=true;gateField.material.opacity=.65;const gateTarget=box(7.5,8,.5,edge,0,4,-20,false);gateTarget.material.transparent=true;gateTarget.material.opacity=.001;gateTarget.userData={kind:'gate'};interactables.push(gateTarget);
+for(let y=1;y<7;y+=1.2)ring(4.2,.025,gold,0,y,-20);
+holo('THE HOST DECIDES',['HeadlessAi returns bounded response data','The host validates, authorizes, and acts','No model output can grant authority'],0,8,-19,'#f0c77a').visible=true;
+const state={active:false,locked:false,completed:0,toastUntil:0,keys:new Set(),target:null};
+const beats=[{k:'01 / ARRIVAL',t:'A SIGNAL WITHOUT A CHAT WINDOW',c:'The host defines the request. A configured endpoint receives one bounded invocation.',p:[0,1.68,14],l:[0,3,-2]},{k:'02 / COMPOSITION',t:'PROFILE. ADAPTER. TEMPLATE. AGENT.',c:'Reusable configuration becomes a lightweight caller over host-owned HTTP transport.',p:[-10,5,7],l:[0,2,-1]},{k:'03 / PROTOCOL',t:'THREE ENDPOINTS. THREE CONTRACTS.',c:'OpenAI Responses, Gemini generateContent, and Anthropic Messages keep their own wire formats.',p:[0,6,-5],l:[0,2,-13]},{k:'04 / PROOF',t:'THE RESPONSE RETURNS AS DATA.',c:'Bounded extraction rejects incomplete outcomes. This lab uses deterministic fixtures, not live calls.',p:[10,5,6],l:[0,2,-3]},{k:'05 / HANDOFF',t:'AUTHORITY STAYS WITH THE HOST.',c:'Explore the relays and inspect the trust boundary before crossing the gateway.',p:[0,1.68,13],l:[0,3,-19]}];
+const cine={active:false,start:0,index:-1,from:new THREE.Vector3(0,1.68,14),total:25000};
+const hud=document.querySelector('#hud'),entry=document.querySelector('#entry'),pause=document.querySelector('#pause'),handoff=document.querySelector('#handoff'),ending=document.querySelector('#ending'),cinematic=document.querySelector('#cinematic'),guide=document.querySelector('#guide'),prompt=document.querySelector('#prompt'),toast=document.querySelector('#toast'),mission=document.querySelector('#mission-title');let guideReturn='entry';
+function notify(s){toast.textContent=s;toast.classList.add('show');state.toastUntil=performance.now()+3500}
+function update(){document.querySelectorAll('.objective').forEach((e,i)=>e.classList.toggle('done',!!relays[i].active));mission.textContent=state.completed===3?'All relays online · cross the authority gate':'Activate the three signal relays · '+state.completed+'/3'}
+function enter(){state.active=true;entry.hidden=true;pause.hidden=true;handoff.hidden=true;hud.classList.add('active');if(!matchMedia('(pointer: coarse)').matches)renderer.domElement.requestPointerLock?.()}
+function skip(){cine.active=false;cinematic.hidden=true;entry.hidden=true;handoff.hidden=true;camera.position.set(0,1.68,14);camera.rotation.set(0,0,0);camera.lookAt(0,1.68,-3);enter()}
+function finishCine(){cine.active=false;cinematic.hidden=true;handoff.hidden=false}
+function startCine(){state.active=false;state.keys.clear();cine.active=true;cine.start=performance.now();cine.index=-1;document.exitPointerLock?.();hud.classList.remove('active');entry.hidden=true;pause.hidden=true;handoff.hidden=true;ending.hidden=true;camera.position.set(0,1.68,14);camera.lookAt(0,1.68,-3);cine.from.copy(camera.position);cinematic.hidden=false;updateCine(cine.start)}
+function updateCine(now){const elapsed=now-cine.start;if(elapsed>=cine.total){finishCine();return}const idx=Math.min(4,Math.floor(elapsed/5000)),beat=beats[idx];if(idx!==cine.index){cine.index=idx;cine.from.copy(camera.position);document.querySelector('#cinematic-kicker').textContent=beat.k;document.querySelector('#cinematic-title').textContent=beat.t;document.querySelector('#cinematic-copy').textContent=beat.c}const t=(elapsed%5000)/5000,target=new THREE.Vector3(...beat.p);if(reduced)camera.position.copy(target);else camera.position.lerpVectors(cine.from,target,t*t*(3-2*t));camera.lookAt(new THREE.Vector3(...beat.l))}
+function openGuide(origin){guideReturn=origin||(state.active?'pause':!handoff.hidden?'handoff':!ending.hidden?'ending':'entry');state.active=false;state.keys.clear();cine.active=false;document.exitPointerLock?.();hud.classList.remove('active');entry.hidden=true;pause.hidden=true;handoff.hidden=true;ending.hidden=true;cinematic.hidden=true;guide.hidden=false;document.querySelector('#guide-close').focus()}
+function closeGuide(){guide.hidden=true;if(guideReturn==='pause'){pause.hidden=false;document.querySelector('#resume').focus()}else if(guideReturn==='handoff'){handoff.hidden=false;document.querySelector('#take-control').focus()}else if(guideReturn==='ending'){ending.hidden=false;document.querySelector('#return').focus()}else{entry.hidden=false;document.querySelector('#enter').focus()}}
+function interact(){if(!state.active||!state.target)return;const d=state.target.userData;if(d.kind==='relay'){const m=relays[d.relay];if(!m.active){m.active=true;state.completed++;relayPanels[d.relay].visible=true;m.crystal.material.emissiveIntensity=2.5;m.light.intensity=16;update();notify(d.title+' ONLINE — projection synchronized.');if(state.completed===3){gateField.material.opacity=.25;notify('ALL THREE RELAYS ONLINE — AUTHORITY GATE OPEN.')}}else relayPanels[d.relay].visible=true}else if(d.kind==='provider'){if(!relays[1].active){notify('ACTIVATE THE PROTOCOL RELAY FIRST.');return}const idx=providers.findIndex(p=>p.id===d.provider);providerPanels.forEach((h,i)=>h.visible=i===idx);providerMeshes.forEach((m,i)=>m.crystal.material.emissiveIntensity=i===idx?2.4:.75);notify(d.title+' — deterministic protocol fixture projected.')}else if(d.kind==='gate'){if(state.completed===3){ending.hidden=false;state.active=false;hud.classList.remove('active');document.exitPointerLock?.()}else notify('GATE SEALED — ACTIVATE ALL THREE RELAYS FIRST.')}}
+function move(k,on){if(on)state.keys.add(k);else state.keys.delete(k)}
+document.querySelector('#enter').addEventListener('click',startCine);document.querySelector('#skip').addEventListener('click',skip);document.querySelector('#cinematic-skip').addEventListener('click',skip);document.querySelector('#take-control').addEventListener('click',enter);document.querySelector('#replay').addEventListener('click',startCine);document.querySelector('#replay-pause').addEventListener('click',startCine);document.querySelector('#resume').addEventListener('click',enter);
+document.querySelector('#return').addEventListener('click',()=>{state.completed=0;relays.forEach(m=>{m.active=false;m.crystal.material.emissiveIntensity=.8;m.light.intensity=7});relayPanels.forEach(h=>h.visible=false);providerPanels.forEach(h=>h.visible=false);gateField.material.opacity=.65;update();ending.hidden=true;skip()});
+document.querySelector('#retry').addEventListener('click',()=>location.reload());['guide-entry','guide-handoff','guide-pause','guide-ending'].forEach(id=>document.querySelector('#'+id).addEventListener('click',()=>openGuide()));document.querySelector('#fault-guide').addEventListener('click',()=>openGuide());document.querySelector('#guide-close').addEventListener('click',closeGuide);
+document.querySelector('#interact').addEventListener('click',interact);document.querySelector('#turn-left').addEventListener('click',()=>camera.rotation.y+=.2);document.querySelector('#turn-right').addEventListener('click',()=>camera.rotation.y-=.2);
+document.querySelectorAll('[data-move]').forEach(b=>{const map={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD'};b.addEventListener('pointerdown',e=>{e.preventDefault();move(map[b.dataset.move],true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>move(map[b.dataset.move],false)))});
+document.addEventListener('pointerlockchange',()=>{state.locked=document.pointerLockElement===renderer.domElement;if(state.active&&!state.locked&&!matchMedia('(pointer: coarse)').matches){state.active=false;pause.hidden=false;hud.classList.remove('active');document.querySelector('#resume').focus()}});
+document.addEventListener('keydown',e=>{if(state.active&&['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){state.keys.add(e.code);e.preventDefault()}if(e.code==='KeyE')interact();if(e.code==='KeyR'&&state.active)startCine();if(e.code==='F1'){e.preventDefault();openGuide()}if(e.code==='Escape'&&!guide.hidden){closeGuide();return}if(e.code==='Escape'&&state.active){state.active=false;state.keys.clear();pause.hidden=false;hud.classList.remove('active');document.exitPointerLock?.();document.querySelector('#resume').focus()}if(e.code==='Escape'&&cine.active)finishCine()});document.addEventListener('keyup',e=>state.keys.delete(e.code));
+document.addEventListener('mousemove',e=>{if(state.locked){camera.rotation.order='YXZ';camera.rotation.y-=e.movementX*.0021;camera.rotation.x=THREE.MathUtils.clamp(camera.rotation.x-e.movementY*.0021,-1.3,1.3)}});
+const ray=new THREE.Raycaster();renderer.domElement.addEventListener('click',()=>{if(!state.active)return;ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(interactables,false);state.target=hits.length?hits[0].object:null;interact()});
+const clock=new THREE.Clock();function tick(now){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.04),t=now*.001;if(!reduced){relays.forEach((m,i)=>{m.crystal.rotation.y+=dt*(.35+i*.1);m.halo.rotation.z+=dt*.15;if(!m.active)m.light.intensity=6+Math.sin(t*2+i)});gateRing.rotation.z=Math.sin(t*.25)*.08;gateInner.rotation.z=-Math.sin(t*.3)*.12;providerMeshes.forEach((m,i)=>m.crystal.rotation.y+=dt*(.25+i*.08))}if(cine.active)updateCine(now);if(state.active){const f=(state.keys.has('KeyW')||state.keys.has('ArrowUp')?1:0)-(state.keys.has('KeyS')||state.keys.has('ArrowDown')?1:0),s=(state.keys.has('KeyD')||state.keys.has('ArrowRight')?1:0)-(state.keys.has('KeyA')||state.keys.has('ArrowLeft')?1:0),dir=new THREE.Vector3(s,0,-f);if(dir.lengthSq()){dir.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),camera.rotation.y);const next=camera.position.clone().addScaledVector(dir,dt*5);camera.position.x=THREE.MathUtils.clamp(next.x,-14.4,14.4);camera.position.z=THREE.MathUtils.clamp(next.z,-21,13.2)}ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(interactables,false);state.target=hits.length?hits[0].object:null;prompt.textContent=state.target?(state.target.userData.kind==='provider'?'LEFT-CLICK / E TO INSPECT PROVIDER FIXTURE':state.target.userData.kind==='gate'?'LEFT-CLICK / E TO CROSS THE AUTHORITY GATE':'LEFT-CLICK / E TO ACTIVATE / INSPECT RELAY'):'EXPLORE THE LAB · FIND THE THREE SIGNAL RELAYS';if(now>state.toastUntil)toast.classList.remove('show')}renderer.render(scene,camera)}
+requestAnimationFrame(tick);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))});
+}catch(error){console.error(error);fault.hidden=false;document.querySelector('#entry').hidden=true;document.querySelector('#fault-text').textContent='The 3D scene could not initialize: '+(error?.message||'WebGL or the pinned rendering module is unavailable')+'. Use the accessible guide for a text equivalent.';document.querySelector('#fault-guide').addEventListener('click',()=>{document.querySelector('#guide').hidden=false})}
 </script>
 <script>
-(async () => {
-  const status = document.getElementById("build-status");
-  const source = document.getElementById("build-source");
-  const run = document.getElementById("build-run");
-  if (!status || !source || !run) return;
-  try {
-    const response = await fetch("./build.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Build manifest unavailable");
-    const evidence = await response.json();
-    if (evidence.repository !== "TrentBest/TheSingularityWorkshop.HeadlessAi" ||
-        !/^[0-9a-f]{40}$/i.test(evidence.source_sha || "") ||
-        !Number.isInteger(evidence.run_id) ||
-        typeof evidence.run_url !== "string" ||
-        !evidence.run_url.startsWith("https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/")) {
-      throw new Error("Build manifest failed the page's basic integrity checks");
-    }
-    status.textContent = "ARTIFACT BUILT · RUN " + evidence.run_id + " / ATTEMPT " + evidence.run_attempt;
-    source.textContent = "SOURCE " + evidence.source_sha;
-    run.href = evidence.run_url;
-  } catch {
-    status.textContent = "BUILD PROVENANCE UNAVAILABLE";
-    source.textContent = "No validated build.json is available in this artifact.";
-    run.href = "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions";
-  }
-})();
+(async()=>{const status=document.getElementById('build-status'),source=document.getElementById('build-source'),run=document.getElementById('build-run');if(!status||!source||!run)return;try{const r=await fetch('./build.json',{cache:'no-store'});if(!r.ok)throw new Error('Manifest unavailable');const e=await r.json();if(e.repository!=='TrentBest/TheSingularityWorkshop.HeadlessAi'||!/^[0-9a-f]{40}$/i.test(e.source_sha||'')||!Number.isInteger(e.run_id)||typeof e.run_url!=='string'||!e.run_url.startsWith('https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/'))throw new Error('Manifest invalid');status.textContent='ARTIFACT BUILT · RUN '+e.run_id+' / ATTEMPT '+e.run_attempt+' · NOT A DEPLOYMENT';source.textContent='SOURCE '+e.source_sha;run.href=e.run_url}catch{status.textContent='BUILD PROVENANCE UNAVAILABLE';source.textContent='No validated build.json is available in this artifact.';run.href='https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions'}})();
 </script>
-<a id="singularity-jazz-hands" href="https://trentbest.github.io/StoryBuilder/" aria-label="Return to the StoryBuilder experience and explore connected Workshop destinations"><span class="hands" aria-hidden="true">👐</span><span>JAZZ HANDS</span></a>
-</body>
-</html>
+<a id="singularity-jazz-hands" href="https://trentbest.github.io/StoryBuilder/" aria-label="Return to the StoryBuilder experience and explore connected Workshop destinations"><span class="hands">👐</span><span>JAZZ HANDS</span></a>
+</body></html>
