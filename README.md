@@ -10,9 +10,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/LICENSE)
 [![Build](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/build.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/build.yml)
-[![Pages deployment](https://img.shields.io/badge/Pages-after%20full%20CI-247a9b)](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/build.yml)
+[![Pages artifact](https://img.shields.io/badge/Pages-review%20artifact%20only-247a9b)](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/build.yml)
 
-**[Enter the 3D Signal Laboratory](https://trentbest.github.io/TheSingularityWorkshop.HeadlessAi/)** · CI validates and packages the first-person scene and generated StoryBuilder destination declaration; public Pages deployment requires an explicit owner-triggered workflow_dispatch (deploy_pages defaults to false).
+**[Review the 3D Signal Laboratory build](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/build.yml)** · CI validates and packages the first-person scene and generated StoryBuilder destination declaration. The artifact is reviewable; no public deployment or canonical route is claimed. The workflow's `deploy_pages` input defaults to `false` and requires separate owner authorization.
 [![Code Coverage](https://codecov.io/gh/TrentBest/TheSingularityWorkshop.HeadlessAi/branch/development/graph/badge.svg)](https://codecov.io/gh/TrentBest/TheSingularityWorkshop.HeadlessAi)
 
 [![Sith Policy](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.HeadlessAi/development/assets/sith-policy.svg)](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/workflows/sith-policy.yml)
