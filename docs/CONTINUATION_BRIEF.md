@@ -11,7 +11,7 @@
 
 HeadlessAi is a standalone .NET 10 library for bounded, explicit HTTP invocation against configured AI-capable endpoints. It separates provider protocol mapping and transport safeguards from application policy.
 
-The canonical development implementation currently includes the following capabilities (including the request-snapshot addition and provider completion hardening, verified at exact head `afe4df9313ccb11ebc1692c77c6bc9323071bba0` in run #1097):
+The canonical development implementation currently includes the following capabilities (including request-snapshot addition, provider completion hardening, and credential-bearing endpoint-query rejection, verified at exact head `4f3ef9fdb2494771c17d267d989c34a99837fe7e` in [run #49214850790](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49214850790)). The build, tests with coverage, package audit, quickstart compilation, and clean-consumer verification passed. The Pages packaging job remains queued; the latest completed Pages artifact is still from the earlier `afe4df...` checkpoint.
 
 - Immutable endpoint profiles and reusable agent templates.
 - Constructor-based composition and the additive `HeadlessAi.Configure(...)` fluent facade.
