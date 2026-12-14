@@ -64,7 +64,6 @@ The candidate introduces a substantial, separately testable domain. A narrow pro
 - Host-accepted CiAi report and source-artifact provenance contexts.
 - Comparison snapshots and binary framing over `FSM_Serialization.IBinaryStream`.
 - Provider failure handling and expanded deterministic tests.
-- A first-person 3D Signal Laboratory with generated StoryBuilder `experience.json` destination declaration, offline protocol pylons, and a host-authority gate.
 
 **Do not merge the PR wholesale.** Review each contract and its tests against the current core. In particular, the binary codec introduces a compile-time `FSM_Serialization` dependency and the candidate workflow uses a separate development-source checkout plus an exact published-package verification path. Confirm that the dependency is approved, correctly versioned, and consistent with the Workshop package publication cascade before integrating it. The host must remain the authority for accepting CI evidence; a HeadlessAi value object can validate structure and binding but cannot authenticate the provider's verdict.
 
@@ -84,13 +83,13 @@ The candidate's historical passing checks do not verify current development and 
 
 ## Exact canonical verification checkpoint
 
-- **Verified implementation and documentation checkpoint:** `0b6ffc31f727e8e8b521163701db12d2e34bfcd2`.
+- **Verified implementation and Pages checkpoint:** `814f3d89129b8c83fb4cebeb32f6487613a2b540`.
 - **Build/Test/Coverage/Pack:** [exact-head run #1077](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49188380039) completed successfully. The `verify` job passed restore, .NET 10 Release build, tests with coverage, Codecov upload, pack, package audit, quickstart compilation against the packed artifact, clean-consumer verification, and package artifact upload.
 - **Pages packaging:** the `pages-package` job passed on the same exact SHA. Artifact `github-pages` ID `16707365889`, 13,763 bytes, SHA-256 `53914581c48f383815236c288443a34823424a9860b63eb8691c4d83de4bf4c2`. The artifact is packaged, not publicly deployed.
 - **NuGet package artifact:** `headlessai-package` ID `16707505936`, 154,071 bytes, SHA-256 `2484e4ff667a8c4abadf56cc0ca9c19e700034b75b6be7551682301f0cb86283`. This is not a published NuGet release.
 - **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped.
 - **Sith Policy:** [run #480](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49188379694) failed because four branches remain. The permanent branch pair is still `development` + `master`; surplus branches remain preserved for owner review.
-- **Documentation state:** this exact-head run verifies the request-snapshot implementation and the docs committed with it. Any subsequent documentation change must receive its own exact-head CI.
+- **Documentation state:** run #1077 verified the first-person Pages module syntax, generated destination declaration, and exact-head package/test pipeline. The current domain and continuation documentation refresh is a separate commit and receives its own exact-head CI.
 
 After every meaningful source or documentation batch, verify CI against the exact resulting development head. Do not report a queued run as passing.
 
@@ -98,7 +97,7 @@ After every meaningful source or documentation batch, verify CI against the exac
 
 HeadlessAi's repository-owned visitor experience is the **Signal Laboratory**: a first-person 3D expedition through endpoint invocation, provider protocol adaptation, normalized response handling, and the host trust boundary. It has three interactive relays, three provider pylons, a silent five-beat opening, and a gated host-authority threshold. It does not call live providers, use credentials, or execute the .NET assembly in the browser.
 
-The canonical Pages workflow validates and packages the static artifact. The artifact includes a build provenance manifest and a page surface that displays its source SHA and workflow run. Packaging is not public deployment.
+The canonical Pages workflow validates and packages the first-person 3D experience, generated StoryBuilder destination declaration, and exact build provenance manifest. The entry surface displays its source SHA and workflow run. Packaging is not public deployment.
 
 StoryBuilder's development destination register contains `headlessai-signal-laboratory` in [site/destinations.json](https://github.com/TrentBest/StoryBuilder/blob/development/site/destinations.json), currently file blob SHA `995cad34f21d9f87edf8e7a4c9db37f6929eb26a` and still aligned to older HeadlessAi evidence. StoryBuilder issue #26 has been given the exact-head source `814f3d89129b8c83fb4cebeb32f6487613a2b540`, Build/Test/Coverage/Pack run #1077, Pages artifact ID `16707365889`, and its SHA-256. The StoryBuilder destination register still needs its owner-side evidence refresh; its current HeadlessAi links point to older source/run evidence. StoryBuilder owns reviewing and refreshing its destination register; the existing register has not been modified by HeadlessAi. Keep `readiness: partial` and `canonicalRoute: null` until StoryBuilder validates the artifact and a separately authorized deployment is independently observed. The Pages package and deployment jobs are distinct; run #1077 packaged the artifact and skipped deployment. The refreshed Signal Laboratory shows three provider-specific protocol pylons and completion gates in a first-person scene; its generated `experience.json` declares the destination identity, ownership, five beats, proof, controls, accessibility, audio, and handoffs.
 
