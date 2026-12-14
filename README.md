@@ -46,7 +46,7 @@ This is API communication, not browser automation. A provider's API is not neces
 
 - **Run a real request:** [Usage guide](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/usage.md) — constructor and fluent configuration APIs, endpoint configuration, credentials, response limits, and failure behavior.
 - **Understand the boundary:** [What is HeadlessAi?](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/WHAT_IS_HEADLESSAI.md).
-- **See the moving parts:** [Gallery](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/GALLERY.md) and [Pages experience contract](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/PAGES_EXPERIENCE.md).
+- **See the moving parts:** [Gallery](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/GALLERY.md), [canonical request snapshots](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/request-snapshots.md), and [Pages experience contract](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/PAGES_EXPERIENCE.md).
 - **Understand provider failures:** [Failure contract](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/provider-failure-contract.md) and [typed response exception](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/types/HeadlessAiProviderResponseException.md).
 - **Browse related tools:** [The Singularity Workshop repository guide](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/WORKSHOP_REPOSITORIES.md).
 
