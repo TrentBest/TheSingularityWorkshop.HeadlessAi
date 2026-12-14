@@ -26,7 +26,7 @@ The target is a **useful first release with honest boundaries**: implement the c
 
 - [ ] Complete official-schema fixture coverage for provider success variants, error envelopes, and missing fields. Deterministic fixtures now cover malformed/empty/unusable JSON plus non-completed OpenAI, Gemini, and Anthropic stop outcomes, refusal blocks, and tool-call responses; see [Provider Failure Contract](provider-failure-contract.md).
 - [x] Document redirect behavior, credential-forwarding risk, and host-owned outbound endpoint validation; see [Security](security.md).
-- [ ] Define a stable adapter parse-error taxonomy that callers can handle without depending on provider-specific parser internals.
+- [x] Define a stable adapter parse-error taxonomy that callers can handle without depending on provider-specific parser internals; `HeadlessAiProviderResponseException` exposes stable malformed-JSON and invalid-response codes without retaining raw bodies.
 - [ ] Add safe diagnostics and correlation identifiers without content or credential logging.
 - [ ] Document and test configuration defaults, request headers, timeout/cancellation, response bounds, and error handling as one coherent developer journey.
 - [x] Implement and test a small fluent configuration facade that composes the existing profile/template contracts; the constructor API remains supported. See [Fluent Configuration](fluent-configuration-design.md).
