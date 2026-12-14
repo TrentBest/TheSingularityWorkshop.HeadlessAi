@@ -102,7 +102,27 @@ public sealed class HeadlessAiProfile
         {
             var separator = pair.IndexOf('=');
             var encodedName = separator < 0 ? pair : pair[..separator];
-            var decodedName = Uri.UnescapeDataString(encodedName.Replace("+", " ", StringComparison.Ordinal));
+            var decodedName = encodedName;
+            var fullyDecoded = false;
+            for (var decodePass = 0; decodePass < 8; decodePass++)
+            {
+                decodedName = decodedName.Replace("+", " ", StringComparison.Ordinal);
+                var next = Uri.UnescapeDataString(decodedName);
+                if (string.Equals(next, decodedName, StringComparison.Ordinal))
+                {
+                    fullyDecoded = true;
+                    break;
+                }
+
+                decodedName = next;
+            }
+
+            // A deeply nested escape sequence is ambiguous across intermediaries that may
+            // decode a different number of times. Reject it rather than risk forwarding a
+            // credential alias that becomes visible only after another decoding pass.
+            if (!fullyDecoded)
+                return true;
+
             var normalizedName = new string(decodedName.Where(char.IsAsciiLetterOrDigit)
                 .Select(char.ToLowerInvariant).ToArray());
             if (sensitiveNames.Contains(normalizedName))
