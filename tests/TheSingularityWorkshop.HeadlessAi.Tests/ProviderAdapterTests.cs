@@ -135,8 +135,7 @@ public sealed class ProviderAdapterTests
         var output = await agent.SendAsync(new HeadlessAiInput("task"));
 
         Assert.Equal($"first{Environment.NewLine}second", output.Content);
-        Assert.NotNull(output.Metadata);
-        Assert.Equal("STOP", output.Metadata["finish_reason"]);
+        Assert.Null(output.Metadata);
     }
 
     [Fact]
@@ -155,7 +154,8 @@ public sealed class ProviderAdapterTests
         var output = await agent.SendAsync(new HeadlessAiInput("task"));
 
         Assert.Equal($"first{Environment.NewLine}second", output.Content);
-        Assert.Null(output.Metadata);
+        Assert.NotNull(output.Metadata);
+        Assert.Equal("STOP", output.Metadata["finish_reason"]);
     }
 
     [Fact]
