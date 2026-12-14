@@ -77,6 +77,17 @@ public sealed class HeadlessAiTests
     }
 
     [Fact]
+    public void Profile_RejectsExcessivelyNestedCredentialQueryEncoding()
+    {
+        var encodedName = "api%2Ekey";
+        for (var i = 0; i < 9; i++)
+            encodedName = Uri.EscapeDataString(encodedName);
+
+        var endpoint = new Uri($"https://example.test/invoke?{encodedName}=secret");
+        Assert.Throws<ArgumentException>(() => new HeadlessAiProfile("nested-credential-query", endpoint));
+    }
+
+    [Fact]
     public void Profile_AllowsOrdinaryEndpointQueryParameters()
     {
         var profile = new HeadlessAiProfile("query", new Uri("https://example.test/invoke?region=west&version=2"));
