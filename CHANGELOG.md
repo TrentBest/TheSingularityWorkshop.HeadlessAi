@@ -15,6 +15,7 @@ All notable changes to HeadlessAi are recorded here. This repository is in early
 - Added endpoint profiles, reusable agent templates, normalized invocation contracts, request-time headers, cancellation, timeouts, and response bounds.
 - Added raw-text, delegate-based, JSON, OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters.
 - Added stable provider response failure codes for malformed JSON and invalid provider response shapes; typed failures retain no raw provider body.
+- Aligned package version metadata to 1.0.0 without publishing; NuGet publication remains explicitly gated.
 - Added fixture-based tests, BenchmarkDotNet baselines, CI coverage/pack workflow, architecture and security documentation, use cases, and a measurement plan.
 - Documented that ProtocolAi and GrammarAi are optional and token/drift/accuracy improvements require evidence.
 - NuGet publication remains disabled unless explicitly approved.

@@ -5,7 +5,7 @@
 
 The JSON adapter converts provider parse/shape failures into one stable, provider-neutral exception. It does not retain the raw response body.
 
-\`\`\`mermaid
+```mermaid
 classDiagram
     class IHeadlessAiAdapter {
         <<interface>>
@@ -21,7 +21,7 @@ classDiagram
     }
     IHeadlessAiAdapter <|.. JsonHeadlessAiAdapter
     JsonHeadlessAiAdapter ..> HeadlessAiProviderResponseException : throws on JSON parse/shape failure
-\`\`\`
+```
 
 The host catches the exception and decides whether to stop, report, or request human review. The type carries no authority and no provider body.
 
