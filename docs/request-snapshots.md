@@ -40,7 +40,7 @@ This is the first narrow building block for a resumable turn contract. A host-au
 
 ## Verification
 
-`HeadlessAiRequestSnapshotTests` cover metadata-order determinism, content/metadata sensitivity, explicit schema/version, defensive byte copies, immutable input retention, and null rejection. The latest exact-head Build/Test/Coverage/Pack run [#49223459547](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49223459547) passed on source SHA `38a2a2587dc0707e6fcde630fdc4d78d482faad2`, including the canonical JSON golden-vector test and the Pages snapshot-relay proof validation.
+`HeadlessAiRequestSnapshotTests` cover metadata-order determinism, content/metadata sensitivity, explicit schema/version, defensive byte copies, immutable input retention, and null rejection. The latest exact-head Build/Test/Coverage/Pack run [#49223900306](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49223900306) passed on source SHA `60de9d9ec2d1154a85639de7eaff82a3a63ac73e`, including the canonical JSON golden-vector test and the Pages snapshot-relay proof validation.
 
 ---
 
