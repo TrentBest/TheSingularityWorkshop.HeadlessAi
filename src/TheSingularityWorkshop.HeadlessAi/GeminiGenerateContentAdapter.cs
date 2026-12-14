@@ -70,10 +70,10 @@ public sealed class GeminiGenerateContentAdapter : IHeadlessAiAdapter
                 if (candidate.ValueKind != JsonValueKind.Object)
                     throw new InvalidDataException("Gemini generateContent returned a malformed candidate.");
 
-                if (candidate.TryGetProperty("finishReason", out var finishReason) &&
-                    (finishReason.ValueKind != JsonValueKind.String ||
-                     !string.Equals(finishReason.GetString(), "STOP", StringComparison.Ordinal)))
-                    throw new InvalidDataException("Gemini generateContent did not finish with a normal stop reason.");
+                if (!candidate.TryGetProperty("finishReason", out var finishReason) ||
+                    finishReason.ValueKind != JsonValueKind.String ||
+                    !string.Equals(finishReason.GetString(), "STOP", StringComparison.Ordinal))
+                    throw new InvalidDataException("Gemini generateContent did not provide an explicit normal stop reason.");
 
                 if (!candidate.TryGetProperty("content", out var content) || content.ValueKind != JsonValueKind.Object ||
                     !content.TryGetProperty("parts", out var parts) || parts.ValueKind != JsonValueKind.Array)
