@@ -11,7 +11,7 @@
 
 HeadlessAi is a standalone .NET 10 library for bounded, explicit HTTP invocation against configured AI-capable endpoints. It separates provider protocol mapping and transport safeguards from application policy.
 
-The canonical development implementation includes request snapshots, provider-completion hardening, and credential-bearing endpoint-query rejection. The exact implementation source `1639f1769a50ae9c77a175c17ae344504be0faae` passed [run #49221458428](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49221458428), including build, tests with coverage, package audit, quickstart compilation, clean-consumer verification, and Pages packaging. The run also verified the canonical snapshot golden-vector test after correcting its C# string literal.
+The canonical development implementation includes request snapshots, provider-completion hardening, credential-bearing endpoint-query rejection, and a four-relay Signal Laboratory that teaches canonical request identity. Exact source `38a2a2587dc0707e6fcde630fdc4d78d482faad2` passed [run #49223459547](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49223459547), including build, tests with coverage, package audit, quickstart compilation, clean-consumer verification, Pages packaging, and the snapshot relay's machine-checked proof declaration.
 
 - Immutable endpoint profiles and reusable agent templates.
 - Constructor-based composition and the additive `HeadlessAi.Configure(...)` fluent facade.
@@ -42,7 +42,7 @@ Canonical implementation work is on `development`. The permanent branch model is
 
 Current observed inventory:
 
-- Latest verified implementation source: `1639f1769a50ae9c77a175c17ae344504be0faae`; latest exact-head documentation source: `e4d90eeb25194fe6fd751953a6048f58cec3ba52`; run #49222179114 passed.
+- Latest verified implementation and Pages source: `38a2a2587dc0707e6fcde630fdc4d78d482faad2`; exact-head run #49223459547 passed. The latest Pages artifact is `16721584830` (14,189 bytes), retained until `2026-12-15T05:59:39Z`.
 - `master`: last recorded immutable package branch head `0427d4d9040d739c8d1b22cf0a5dd27940ba61a1`.
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus branch; current head not revalidated in this checkpoint.
@@ -79,15 +79,15 @@ The candidate's historical passing checks do not verify current development and 
 - Canonical JSON fixes schema/version/property order and sorts metadata keys ordinally; `sha256:` fingerprints the exact canonical UTF-8 bytes. Returned bytes are defensive copies.
 - The fingerprint excludes endpoint profiles, provider-specific wire bodies, headers, credentials, and responses. It proves neither execution nor authority.
 - The updated domain-completeness plan and this brief distinguish the implemented input snapshot from the still-proposed full agent-turn envelope.
-- The current canonical source, including provider-completion hardening and the corrected request-snapshot golden vector, is verified by exact-head run [#49221458428](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49221458428) on `1639f1769a50ae9c77a175c17ae344504be0faae`.
+- The current canonical source, including provider-completion hardening, the corrected request-snapshot golden vector, and the four-relay Signal Laboratory, is verified by exact-head run [#49223459547](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49223459547) on `38a2a2587dc0707e6fcde630fdc4d78d482faad2`.
 
 ## Exact canonical verification checkpoint
 
-- **Verified implementation, package, and Pages checkpoint:** `1639f1769a50ae9c77a175c17ae344504be0faae`.
-- **Build/Test/Coverage/Pack:** [exact-head run #49221458428](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49221458428) passed restore, Release build, tests with coverage, coverage preparation/upload, package creation/audit, quickstart compilation against the packed package, and clean-consumer restore/build.
-- **NuGet verification artifact:** `headlessai-package` ID `16721321180`, 158,912 bytes, SHA-256 `6e11e4c40739a9b746756627d3184501f33eb09e93db9ed1ea22537a6297b0e6`; verification only, not published.
-- **Pages artifact:** `github-pages` ID `16720334951`, 13,869 bytes, SHA-256 `720977b8c91fa7c7c66f6fc2d2a6d5661d47ae4970c8d281233e54072d0d8a49`. Exact source provenance is `e4d90eeb25194fe6fd751953a6048f58cec3ba52`, run #49222179114. Pages packaging, provenance, destination, first-person mode, five-beat cinematic, accessibility/reduced-motion, StoryBuilder/Jazz Hands markers, and JavaScript syntax checks passed. Artifact only, not deployed. Retention expires 2026-12-15T05:49:14Z.
+- **Verified implementation, package, and Pages checkpoint:** `38a2a2587dc0707e6fcde630fdc4d78d482faad2`.
+- **Build/Test/Coverage/Pack:** [exact-head run #49223459547](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49223459547) passed restore, Release build, tests with coverage, coverage preparation/upload, package creation/audit, quickstart compilation against the packed package, clean-consumer restore/build, and Pages packaging.
+- **NuGet verification artifact:** `headlessai-package` ID `16722175806`, 157,522 bytes; verification only, not published.
+- **Pages artifact:** `github-pages` ID `16721584830`, 14,189 bytes. Exact source provenance is `38a2a2587dc0707e6fcde630fdc4d78d482faad2`, run #49223459547. The four-relay Signal Laboratory, canonical snapshot proof declaration, five-beat cinematic, accessibility/reduced-motion, StoryBuilder/Jazz Hands markers, and embedded JavaScript syntax checks passed. Artifact only, not deployed. Retention expires `2026-12-15T05:59:39Z`.
 - **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped.
-- **Historical checkpoints:** runs #1096 and #1097 remain historical evidence only.
-- **Sith Policy:** [run #49221458291](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49221458291) remains non-compliant because four branches exist; preserve the two surplus branches for owner review. No branch deletion or merge occurred. The intended permanent branch pair remains `development` + `master`.
-- **Verification freshness:** run #49221458428 verifies only the exact SHA above. It does not imply browser/device acceptance, live provider access, or public deployment.
+- **Historical checkpoints:** runs #1096, #1097, and #49221458428 remain historical evidence only.
+- **Sith Policy:** [run #49223459142](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49223459142) remains non-compliant because four branches exist; preserve the two surplus branches for owner review. No branch deletion or merge occurred. The intended permanent branch pair remains `development` + `master`.
+- **Verification freshness:** run #49223459547 verifies only the exact SHA above. It does not imply browser/device acceptance, live provider access, or public deployment.
