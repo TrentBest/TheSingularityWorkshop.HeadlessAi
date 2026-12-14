@@ -99,17 +99,14 @@ The candidate's previous successful CI evidence does not verify canonical develo
 
 ## 5. Exact verification checkpoint
 
-- **Verified implementation, provider failure contract, and Pages checkpoint:** `611e035a6d220a575ec23f5ee379d395c554b9c0`.
-- **Exact-head Build/Test/Coverage/Pack:** [run #1088](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49201551293) completed successfully on the exact SHA above. It passed .NET 10 Release build, tests with coverage, package audit, quickstart compilation against the packed package, clean-consumer verification, Pages contract checks, and embedded 3D module syntax validation.
-- **Pages packaging:** artifact `github-pages` ID `16712768057`, 13,872 bytes, SHA-256 `eb73296971ef9eb496beaef9cda3756188f8e4e68550930dce7b58f23ef50040`. Its build manifest identifies exact source `611e035a6d220a575ec23f5ee379d395c554b9c0` and run #1088. This is a packaged artifact, not a public deployment.
-- **NuGet package artifact:** ID `16712272878`, 157,424 bytes, SHA-256 `8ca8b91847a9857b5f5fe0797c98e1184939901ef46c1498b712000cc7bf6730`; contains `TheSingularityWorkshop.HeadlessAi.1.0.0.nupkg` and net10.0 XML API docs for `HeadlessAiProviderResponseException`. This is not a published NuGet release.
-- **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped.
-- **Sith Policy:** [run #491](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49201551064) failed because four branches remain: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. The two surplus branches are preserved for owner review; no branch was deleted. The permanent branch model remains `development` + `master`.
-- **Documentation state:** run #1088 verifies the request-snapshot implementation, provider-response contract, first-person 3D Pages module syntax, generated destination declaration, and exact-source artifact provenance.
-
-
-
-**Live comparison note:** after the verified #1088 checkpoint, the observed `development` ref was five commits ahead of `611e035a6d220a575ec23f5ee379d395c554b9c0`, with changes in the OpenAI, Gemini, and Anthropic adapters plus provider-adapter tests. Run #1088 verifies the checkpoint SHA above, not those subsequent commits. That newer provider-adapter slice is now verified by exact-head run #1097 on `afe4df9313ccb11ebc1692c77c6bc9323071bba0`; its corrected Gemini finish-reason regression expectation is included in the passing test suite.
+- **Latest exact-head implementation, provider-adapter, package, and Pages checkpoint:** `afe4df9313ccb11ebc1692c77c6bc9323071bba0`.
+- **Exact-head Build/Test/Coverage/Pack:** [run #1097](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49211591053) completed successfully on the exact SHA above. Build, regression tests with coverage, package audit, quickstart compilation against the packed NuGet artifact, clean-consumer verification, Pages contract checks, and embedded 3D module syntax validation all passed.
+- **NuGet package artifact:** `headlessai-package` ID `16717191102`, 157,794 bytes, SHA-256 `02aaf61418220809a20d265952e6181fe21e8ba3fc11890ec65107c8b17b24bf`. It was produced from exact source `afe4df9313ccb11ebc1692c77c6bc9323071bba0`; it is a verification artifact, not a published NuGet release.
+- **Pages artifact:** `github-pages` ID `16717097627`, 13,762 bytes, SHA-256 `302b63508440d628f5102b191ec7123bc58360f8ddf4e5c345b3663fc9a44d86`. The Pages packaging job checked the 3D FPS experience/shared Workshop contract, syntax-checked the embedded scene module, and uploaded the artifact from the exact source SHA above. It is packaged for review, not publicly deployed; its short artifact retention window expires 2026-12-15T04:23:08Z.
+- **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped. No release or public deployment is claimed.
+- **Superseded run:** run #1096 failed on an intermediate test-only correction. It was superseded by the corrected exact-head commit and successful run #1097; do not use #1096 as the current checkpoint.
+- **Sith Policy:** the previously observed surplus branches remain owner-review items. No branch was deleted, merged, or rewritten during this work; the permanent branch model remains `development` + `master`.
+- **Verification scope:** #1097 validates the exact source SHA above. It does not validate later commits, browser/device acceptance, a live provider call, or a public Pages deployment.
 
 Every meaningful batch must be verified against the exact resulting development SHA. A green run for an earlier commit does not verify a later candidate.
 
