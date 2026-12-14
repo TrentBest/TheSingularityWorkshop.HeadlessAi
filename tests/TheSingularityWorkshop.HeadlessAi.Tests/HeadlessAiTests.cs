@@ -60,6 +60,26 @@ public sealed class HeadlessAiTests
             headers: new Dictionary<string, string> { ["X-Key"] = "one", ["x-key"] = "two" }));
     }
 
+    [Theory]
+    [InlineData("https://example.test/invoke?api_key=secret")]
+    [InlineData("https://example.test/invoke?accessToken=secret")]
+    [InlineData("https://example.test/invoke?x-amz-signature=secret")]
+    [InlineData("https://example.test/invoke?%61ccess_token=secret")]
+    [InlineData("https://example.test/invoke?client.secret=secret")]
+    [InlineData("https://example.test/invoke?key=secret")]
+    public void Profile_RejectsCredentialBearingQueryParameters(string endpoint)
+    {
+        Assert.Throws<ArgumentException>(() => new HeadlessAiProfile("credential-query", new Uri(endpoint)));
+    }
+
+    [Fact]
+    public void Profile_AllowsOrdinaryEndpointQueryParameters()
+    {
+        var profile = new HeadlessAiProfile("query", new Uri("https://example.test/invoke?region=west&version=2"));
+
+        Assert.Equal("?region=west&version=2", profile.Endpoint.Query);
+    }
+
     [Fact]
     public void Profile_RequiresHttpsUnlessExplicitlyOverridden()
     {
