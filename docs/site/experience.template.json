@@ -3,13 +3,14 @@
   "destinationId": "headlessai-signal-laboratory",
   "repository": "TrentBest/TheSingularityWorkshop.HeadlessAi",
   "sourceRevision": "__BUILD_SOURCE_SHA__",
-  "purpose": "A first-person offline teaching expedition through HeadlessAi bounded provider invocation and explicit HTTP protocol adapters.",
+  "purpose": "A first-person offline teaching expedition through HeadlessAi bounded provider invocation, canonical request identity, and explicit HTTP protocol adapters.",
   "ownership": {
     "owns": [
       "configured endpoint invocation",
       "provider-specific HTTP request/response adaptation",
       "bounded response extraction",
-      "normalized response metadata"
+      "normalized response metadata",
+      "immutable provider-neutral input snapshots and deterministic SHA-256 fingerprints"
     ],
     "doesNotOwn": [
       "task intent and conversation lifecycle",
@@ -37,7 +38,7 @@
     {
       "id": "proof",
       "title": "The response returns as data",
-      "caption": "Bounded extraction rejects incomplete outcomes; browser fixtures are deterministic and offline."
+      "caption": "A canonical snapshot identifies immutable normalized input bytes; bounded extraction rejects incomplete outcomes. Browser fixtures remain deterministic and offline."
     },
     {
       "id": "handoff",
@@ -70,6 +71,11 @@
       "claim": "Browser scene and holographic relays",
       "classification": "illustrative",
       "source": "docs/site/index.html"
+    },
+    {
+      "claim": "Canonical request snapshot and deterministic SHA-256 fingerprint",
+      "classification": "implemented",
+      "source": "src/TheSingularityWorkshop.HeadlessAi/HeadlessAiRequestSnapshot.cs"
     }
   ],
   "interactionMode": "first-person",

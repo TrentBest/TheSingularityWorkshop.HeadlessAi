@@ -11,13 +11,13 @@ HeadlessAi provides provider-neutral HTTP invocation primitives with explicit en
 
 ## Pages experience — Signal Laboratory
 
-The repository Pages entrypoint is a first-person 3D arrival into the **Signal Laboratory**. A silent five-beat opening leads into three interactive domain relays, three provider-specific protocol pylons, and a gated host-authority threshold. The generated `experience.json` publishes StoryBuilder's stable destination identity and exact source revision. The instrument is intentionally offline: no provider credentials, no live network request, and no .NET assembly execution occur in the browser. Public deployment is owner-triggered; CI packaging is not publication.
+The repository Pages entrypoint is a first-person 3D arrival into the **Signal Laboratory**. A silent five-beat opening leads into four interactive domain relays, three provider-specific protocol pylons, and a gated host-authority threshold. The generated `experience.json` publishes StoryBuilder's stable destination identity and exact source revision. The instrument is intentionally offline: no provider credentials, no live network request, and no .NET assembly execution occur in the browser. Public deployment is owner-triggered; CI packaging is not publication.
 
 The Signal Laboratory is an offline first-person teaching environment, not a live provider console or a trace of an actual request. It does not call providers, request credentials, or execute the .NET assembly.
 
 The page carries the shared Workshop **👐 JAZZ HANDS** signature, linking visitors back to the StoryBuilder experience and respecting reduced-motion preferences. The Pages packaging workflow validates the 3D scene markers, first-person controls, accessibility guide, pinned renderer, five-beat declaration, and embedded module syntax. It generates `build.json` and StoryBuilder `experience.json` with the exact repository, source SHA, run ID/attempt, and run URL. The page reads that manifest to display its artifact provenance. This identifies the source and workflow that produced an artifact; it does not prove public deployment or live runtime behavior.
 
-The current Pages experience is deliberately offline and first-person. Visitors activate three relays, inspect provider-specific pylons, and cross the host-authority gate. The pinned Three.js module renders the browser scene; no Renderer or Visualize runtime integration is claimed. The three provider pylons are deterministic examples; no provider credentials or live network calls are used. Pages deployment remains a separate, explicit owner-triggered action.
+The current Pages experience is deliberately offline and first-person. Visitors activate four relays—including the canonical request snapshot—inspect provider-specific pylons, and cross the host-authority gate. The pinned Three.js module renders the browser scene; no Renderer or Visualize runtime integration is claimed. The three provider pylons are deterministic examples; no provider credentials or live network calls are used. Pages deployment remains a separate, explicit owner-triggered action.
 
 ### Exact artifact checkpoint
 

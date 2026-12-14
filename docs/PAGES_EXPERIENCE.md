@@ -9,12 +9,13 @@
 
 The Signal Laboratory is a first-person spatial teaching environment for bounded AI endpoint invocation. It is not a chat application, live provider console, browser agent, or execution service.
 
-Visitors activate three domain-specific relays:
+Visitors activate four domain-specific relays:
 1. **Composition:** Profile → Adapter → Template → Agent over a host-injected HttpClient.
-2. **Protocol gallery:** deterministic, explicitly illustrative panels for OpenAI Responses, Gemini generateContent, and Anthropic Messages, including their distinct completion gates.
-3. **Authority boundary:** the host owns intent, credentials, memory, validation, permissions, budgets, and consequential actions; HeadlessAi owns configured HTTP invocation and protocol adaptation; the provider performs inference.
+2. **Canonical request identity:** `HeadlessAiRequestSnapshot` captures an already-bounded immutable input as canonical UTF-8 JSON with fixed schema/version, ordinal metadata ordering, and a SHA-256 fingerprint. The fingerprint identifies these provider-neutral bytes; it is not authentication, authorization, provider-wire identity, or proof of execution.
+3. **Protocol gallery:** deterministic, explicitly illustrative panels for OpenAI Responses, Gemini generateContent, and Anthropic Messages, including their distinct completion gates.
+4. **Authority boundary:** the host owns intent, credentials, memory, validation, permissions, budgets, and consequential actions; HeadlessAi owns configured HTTP invocation, request identity, and protocol adaptation; the provider performs inference.
 
-The gateway opens after all three relays are activated. Its final rule is **response data is not authority**.
+The gateway opens after all four relays are activated. Its final rule is **response data is not authority**.
 
 ## Cinematic and controls
 
