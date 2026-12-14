@@ -42,7 +42,7 @@ Canonical implementation work is on `development`. The permanent branch model is
 
 Current observed inventory:
 
-- Latest verified implementation source: `1639f1769a50ae9c77a175c17ae344504be0faae`; exact-head verification: run #49221458428 passed.
+- Latest verified implementation source: `1639f1769a50ae9c77a175c17ae344504be0faae`; latest exact-head documentation source: `e4d90eeb25194fe6fd751953a6048f58cec3ba52`; run #49222179114 passed.
 - `master`: last recorded immutable package branch head `0427d4d9040d739c8d1b22cf0a5dd27940ba61a1`.
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus branch; current head not revalidated in this checkpoint.
@@ -86,7 +86,7 @@ The candidate's historical passing checks do not verify current development and 
 - **Verified implementation, package, and Pages checkpoint:** `1639f1769a50ae9c77a175c17ae344504be0faae`.
 - **Build/Test/Coverage/Pack:** [exact-head run #49221458428](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49221458428) passed restore, Release build, tests with coverage, coverage preparation/upload, package creation/audit, quickstart compilation against the packed package, and clean-consumer restore/build.
 - **NuGet verification artifact:** `headlessai-package` ID `16721321180`, 158,912 bytes, SHA-256 `6e11e4c40739a9b746756627d3184501f33eb09e93db9ed1ea22537a6297b0e6`; verification only, not published.
-- **Pages artifact:** `github-pages` ID `16720144057`, 13,870 bytes, SHA-256 `06340f956a2a5a6f1a059be4ad7d34a5992ff87217df54a7a83c437ef8e9b9a0`. Exact source provenance is `1639f1769a50ae9c77a175c17ae344504be0faae`, run #49221458428. Pages packaging, provenance, destination, first-person mode, five-beat cinematic, accessibility/reduced-motion, StoryBuilder/Jazz Hands markers, and JavaScript syntax checks passed. Artifact only, not deployed. Retention expires 2026-12-15T05:43:20Z.
+- **Pages artifact:** `github-pages` ID `16720334951`, 13,869 bytes, SHA-256 `720977b8c91fa7c7c66f6fc2d2a6d5661d47ae4970c8d281233e54072d0d8a49`. Exact source provenance is `e4d90eeb25194fe6fd751953a6048f58cec3ba52`, run #49222179114. Pages packaging, provenance, destination, first-person mode, five-beat cinematic, accessibility/reduced-motion, StoryBuilder/Jazz Hands markers, and JavaScript syntax checks passed. Artifact only, not deployed. Retention expires 2026-12-15T05:49:14Z.
 - **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped.
 - **Historical checkpoints:** runs #1096 and #1097 remain historical evidence only.
 - **Sith Policy:** [run #49221458291](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49221458291) remains non-compliant because four branches exist; preserve the two surplus branches for owner review. No branch deletion or merge occurred. The intended permanent branch pair remains `development` + `master`.
