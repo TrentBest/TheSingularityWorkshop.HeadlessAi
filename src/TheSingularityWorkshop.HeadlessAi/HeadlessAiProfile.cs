@@ -98,7 +98,7 @@ public sealed class HeadlessAiProfile
             "token", "xamzcredential", "xamzsignature"
         };
 
-        foreach (var pair in endpoint.Query.TrimStart('?').Split('&', ';', StringSplitOptions.RemoveEmptyEntries))
+        foreach (var pair in endpoint.Query.TrimStart('?').Split(new[] { '&', ';' }, StringSplitOptions.RemoveEmptyEntries))
         {
             var separator = pair.IndexOf('=');
             var encodedName = separator < 0 ? pair : pair[..separator];
