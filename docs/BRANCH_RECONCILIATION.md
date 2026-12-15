@@ -16,10 +16,10 @@
 
 | Branch | Current SHA | Role |
 |---|---|---|
-| `development` | `83a3794d14e3dd3a98fdbe3a8b90ae4a450c6e31` | Active implementation and documentation |
+| `development` | `67273554d7d6f24071ed16685bcd11042a421236` | Active implementation and documentation |
 | `master` | `6642a80433a06ddc519b3c3149412d9973d9b521` | Preserve; do not rewrite or advance automatically |
 
-The comparison is **428 commits ahead / 56 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Verify authoritative package publication history before assigning release semantics to either tree. Keep `master` untouched.
+The comparison is **429 commits ahead / 56 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Verify authoritative package publication history before assigning release semantics to either tree. Keep `master` untouched.
 
 ## Live branch inventory
 
@@ -27,10 +27,10 @@ There are four persistent branches; the target remains exactly two.
 
 | Branch | Current SHA | Open review | Relationship to current development | Initial disposition |
 |---|---|---|---|---|
-| `development` | `83a3794d14e3dd3a98fdbe3a8b90ae4a450c6e31` | — | Canonical | **KEEP** |
-| `master` | `6642a80433a06ddc519b3c3149412d9973d9b521` | — | 428 ahead / 56 behind | **PRESERVE**; owner-controlled baseline |
-| `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | [Draft PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) | 349 ahead / 260 behind; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | **SALVAGE FIRST** |
-| `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | [Draft PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) | 8 ahead / 260 behind; same merge base | **PRESERVE DOCUMENT, THEN RETIRE** |
+| `development` | `67273554d7d6f24071ed16685bcd11042a421236` | — | Canonical | **KEEP** |
+| `master` | `6642a80433a06ddc519b3c3149412d9973d9b521` | — | 429 ahead / 56 behind | **PRESERVE**; owner-controlled baseline |
+| `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | [Draft PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) | 349 ahead / 261 behind; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | **SALVAGE FIRST** |
+| `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | [Draft PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) | 8 ahead / 261 behind; same merge base | **PRESERVE DOCUMENT, THEN RETIRE** |
 
 ### PR #13 — resumable agent turns
 
@@ -56,18 +56,18 @@ PR #16 is open, draft, and unmerged. Its unique payload is one 338-line document
 
 ## Exact-head verification
 
-Canonical `development` head at audit time: `83a3794d14e3dd3a98fdbe3a8b90ae4a450c6e31`.
+Canonical `development` head at audit time: `67273554d7d6f24071ed16685bcd11042a421236`.
 
-- [Build, Test, Coverage, and Pack — run #1234](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49491364403): **PASS** on the exact head above.
+- [Build, Test, Coverage, and Pack — run #1235](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49491985167): **PASS** on the exact head above.
 - Source verification and Pages package validation passed.
-- Package and Pages outputs are verification artifacts only; no NuGet publication or Pages deployment is implied.
-- Four branches remain, so Sith Policy is correctly non-compliant until the two surplus branches are safely dispositioned.
+- Package artifact [16855818407](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49491985167) (169,456 bytes) and Pages artifact [16855838436](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49491985167) (14,666 bytes) are review/verification artifacts only. NuGet publication and Pages deployment were skipped.
+- [Sith Policy run #639](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49491984852) **FAIL** is expected: four branches remain, so the fail-closed exact-pair evaluator correctly reports non-compliance until the two surplus branches are safely dispositioned.
 
 ## ADP Sith Policy
 
 The repository's `.github/workflows/sith-policy.yml` enumerates the live GitHub branch inventory and passes only when the exact sorted branch set is `development` and `master`. It runs on branch pushes/deletions, on schedule, and by manual dispatch. It reports evidence and fails closed; it does not delete branches.
 
-The same exact-two-branch rule is intended to be enforced across the ADP cohort by CiAi as ADP authority. Local repository checks are evidence of each repository's branch state, not substitutes for the central ADP gate. HeadlessAi remains a capability provider and does not own ADP orchestration.
+The latest owner direction pins every explicitly enrolled ADP Participant to Sith with no participant-level custom-policy override or opt-out; CiAi tracks the governing contract in [issue #100](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/100). Membership must come from the canonical CiAi manifest/cluster declaration, not repo names, workflow presence, dependency edges, or Atlas proximity. Repositories outside the explicit ADP Participant cohort may use custom profiles/opt-out. Local repository checks are evidence of each repository's branch state, not substitutes for central ADP membership and policy evaluation. HeadlessAi remains a capability provider and does not own ADP orchestration.
 
 ## Ordered reduction sequence
 
