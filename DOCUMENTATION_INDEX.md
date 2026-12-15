@@ -34,6 +34,7 @@ These source-checked pages explain the public core and provider-adapter contract
 | Type | Contract and purpose | UML and use cases |
 |---|---|---|
 | HeadlessAiAgent | [Type guide](docs/types/HeadlessAiAgent.md) | [UML](docs/UML/HeadlessAiAgentUML.md) |
+| HeadlessAiInvocationDiagnostic / IHeadlessAiDiagnostics | [Type guide](docs/types/HeadlessAiInvocationDiagnostic.md) | Content-free invocation observability |
 | HeadlessAiAgentTemplate | [Type guide](docs/types/HeadlessAiAgentTemplate.md) | [UML](docs/UML/HeadlessAiAgentTemplateUML.md) |
 | HeadlessAiProfile | [Type guide](docs/types/HeadlessAiProfile.md) | [UML](docs/UML/HeadlessAiProfileUML.md) |
 | HeadlessAiInput | [Type guide](docs/types/HeadlessAiInput.md) | [UML](docs/UML/HeadlessAiInputUML.md) |
