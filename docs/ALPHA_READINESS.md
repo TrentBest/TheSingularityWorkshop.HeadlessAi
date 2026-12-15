@@ -19,7 +19,7 @@ The run produced package artifact `16725030639` and Pages artifact `16725180040`
 
 [Sith Policy run #49228449482](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49228449482) failed because four branches remain: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. The permanent branch pair remains `development` + `master`; surplus branches require owner disposition and were not deleted.
 
-The current documentation refresh is being committed separately and will receive its own exact-head CI. The current canonical branch head and workflow status should be checked before treating this document as the latest verified checkpoint.
+A follow-up security candidate expands the credential-query denylist to common `x-api-key`, Google API-key, subscription-key, and AWS security-token aliases, with dedicated regression fixtures and aligned security/domain documentation. Current candidate: `2a0108f03d15f67df299dd534d0c55d6f9d259f5`; exact-head CI is pending, so the preceding green run does not yet verify this addition.
 
 The built-in OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters now reject non-completed/refusal/tool-action outcomes and malformed response shapes rather than treating partial text as a successful answer. Gemini's accepted `finish_reason` is exposed as normalized metadata. The Signal Laboratory shows each protocol's illustrative request and accepted response envelope, with its completion gate. The browser experience remains deterministic and offline; it does not call live providers or execute tools.
 
