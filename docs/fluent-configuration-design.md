@@ -44,6 +44,7 @@ The following is the implemented public API shape. It makes the endpoint and pro
 var caller = HeadlessAi.Configure("research", endpointUri, protocolAdapter)
     .WithSetting("model", configuredModelId)
     .WithHeaderProvider(hostCredentialSource)
+    .WithDiagnostics(hostDiagnostics)
     .WithTimeout(TimeSpan.FromSeconds(30))
     .WithMaxResponseBytes(1_000_000)
     .Build(httpClient);
@@ -76,6 +77,7 @@ HeadlessAi should remain usable as a small standalone .NET library. Neither FSM_
 - The builder delegates final validation and immutable snapshots to `HeadlessAiProfile`; endpoint URI, method, timeout, and response bounds retain the existing validation guarantees.
 - Protocol selection is explicit; endpoint URL changes alone never imply protocol compatibility.
 - `WithHeaderProvider` stores only the provider reference; secret material is resolved at request time. `WithDefaultHeader` is documented for non-secret defaults.
+- `WithDiagnostics` stores an optional content-free observer. Each invocation reports a correlation ID, profile/adapter identity, outcome, duration, optional HTTP status, and stable error code; no prompt, response body, endpoint, headers, credentials, or exception text is exposed.
 - A host injects and reuses its `HttpClient`; the fluent API does not create a hidden pool per logical caller.
 - The core API does not require a provider SDK or a type for any particular LLM/model.
 - Provider-specific adapters remain replaceable and can be supplied by a separate optional assembly/package in a future design if that separation proves useful.
