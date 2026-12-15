@@ -12,7 +12,7 @@ Reusable profile/adapter configuration from which lightweight agent callers can 
 - **Declaration:** public class.
 - **Source:** [src/TheSingularityWorkshop.HeadlessAi/HeadlessAiAgentTemplate.cs](../../src/TheSingularityWorkshop.HeadlessAi/HeadlessAiAgentTemplate.cs).
 - **Related types:** HeadlessAiAgent; HeadlessAiProfile; IHeadlessAiAdapter; IHeadlessAiRequestHeaderProvider.
-- **Responsibilities:** Owns reusable profile, adapter, and optional request-time header provider; CreateAgent receives the host's HttpClient.
+- **Responsibilities:** Owns reusable profile, adapter, optional request-time header provider, and optional content-free diagnostics observer; CreateAgent receives the host's HttpClient.
 - **Non-goals:** It does not own the HTTP connection pool, host scheduling, task policy, or credential storage.
 
 ## Contract notes
