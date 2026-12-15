@@ -3,10 +3,13 @@ using System.Text;
 namespace TheSingularityWorkshop.HeadlessAi;
 
 /// <summary>Minimal UTF-8 text adapter. Structured providers need their own protocol adapter.</summary>
-public sealed class RawTextHeadlessAiAdapter : IHeadlessAiAdapter
+public sealed class RawTextHeadlessAiAdapter : IHeadlessAiAdapter, IHeadlessAiAdapterCapabilities
 {
     /// <inheritdoc />
     public string Id => "raw-text";
+
+    /// <inheritdoc />
+    public HeadlessAiAdapterCapabilities Capabilities => HeadlessAiAdapterCapabilities.TextInput | HeadlessAiAdapterCapabilities.TextOutput;
 
     /// <inheritdoc />
     public HttpRequestMessage CreateRequest(HeadlessAiProfile profile, HeadlessAiInput input)
