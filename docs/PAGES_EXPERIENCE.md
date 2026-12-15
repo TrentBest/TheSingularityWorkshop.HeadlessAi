@@ -13,13 +13,14 @@ Visitors activate four domain-specific relays:
 1. **Composition:** Profile → Adapter → Template → Agent over a host-injected HttpClient.
 2. **Canonical request identity:** `HeadlessAiRequestSnapshot` captures an already-bounded immutable input as canonical UTF-8 JSON with fixed schema/version, ordinal metadata ordering, and a SHA-256 fingerprint. The fingerprint identifies these provider-neutral bytes; it is not authentication, authorization, provider-wire identity, or proof of execution.
 3. **Protocol gallery:** deterministic, explicitly illustrative panels for OpenAI Responses, Gemini generateContent, and Anthropic Messages, including their distinct completion gates.
-4. **Authority boundary:** the host owns intent, credentials, memory, validation, permissions, budgets, and consequential actions; HeadlessAi owns configured HTTP invocation, request identity, and protocol adaptation; the provider performs inference.
+4. **Content-free observability:** an optional `IHeadlessAiDiagnostics` observer reports correlation ID, profile/adapter identity, outcome, duration, HTTP status, and stable error code without exposing prompts, responses, endpoints, headers, or credentials.
+5. **Authority boundary:** the host owns intent, credentials, memory, validation, permissions, budgets, and consequential actions; HeadlessAi owns configured HTTP invocation, request identity, protocol adaptation, and optional content-free invocation diagnostics; the provider performs inference.
 
 The gateway opens after all four relays are activated. Its final rule is **response data is not authority**.
 
 ## Cinematic and controls
 
-The silent five-beat opening targets 25 seconds and has immediate Skip / Explore now and Replay controls.
+The silent six-beat opening targets 30 seconds and has immediate Skip / Explore now and Replay controls.
 - Desktop: WASD or arrow keys move; mouse looks after visitor activation; left-click or E inspects; Escape pauses; R replays; F1 opens the accessible guide.
 - Touch: on-screen directional pad, look buttons, and ACT control.
 - Reduced motion: scene animation is held still and cinematic camera transitions become cuts.
