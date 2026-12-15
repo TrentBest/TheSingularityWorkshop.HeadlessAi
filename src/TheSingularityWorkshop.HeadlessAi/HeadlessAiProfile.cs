@@ -94,8 +94,9 @@ public sealed class HeadlessAiProfile
         {
             "accesskey", "accesstoken", "apikey", "authtoken", "authorization",
             "bearertoken", "clientassertion", "clientsecret", "credential",
-            "key", "password", "privatekey", "secret", "signature", "sig",
-            "token", "xamzcredential", "xamzsignature"
+            "key", "ocpapisubscriptionkey", "password", "privatekey", "secret", "signature", "sig",
+            "subscriptionkey", "token", "xapikey", "xamzcredential", "xamzsecuritytoken",
+            "xamzsignature", "xgoogapikey"
         };
 
         foreach (var pair in endpoint.Query.TrimStart('?').Split(new[] { '&', ';' }, StringSplitOptions.RemoveEmptyEntries))
