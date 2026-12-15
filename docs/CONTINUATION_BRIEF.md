@@ -15,7 +15,7 @@ Canonical `development` is at `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`. Exact-
 - Pages artifact: `github-pages` ID `16831008471`, 14,091 bytes; SHA-256 `eb1284032dde91341b72caa93425dff80aad0ce15da2b405ef103133ee91bfc1`. ZIP and nested TAR inspected; embedded provenance matches source `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`, run `49434702033`, and destination `headlessai-signal-laboratory`.
 - Credential-bearing endpoint query names are screened after normalization and bounded percent-decoding. The current denylist includes generic key/token/secret forms, API-key aliases, Google API-key, Azure subscription-key, AWS security-token/signature/credential aliases, and access-token forms.
 - Sith Policy [run #563](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434701589) fails closed on four branches: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. No branch was deleted.
-- PR #13 remains draft/open/unmerged and divergent: 349 commits ahead / 185 behind. Do not merge wholesale.
+- PR #13 remains draft/open/unmerged and divergent: 349 commits ahead / 187 behind. Do not merge wholesale.
 - `publish_nuget` and `pages-deploy` were skipped. No release or public deployment is claimed; browser/device acceptance and independent public-route observation remain outstanding.
 
 The canonical public route remains unset and readiness remains partial. Preserve the owner-controlled branch, merge, release, publication, and deployment gates.
@@ -57,13 +57,13 @@ Current observed inventory:
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus documentation branch; owner disposition remains outstanding.
 
-Sith Policy [run #563](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434701589) fails closed because four branches remain. The current compare from `development` to the resumable-turn feature branch is divergent: 349 commits ahead and 185 behind. Do not merge the candidate wholesale. Preserve both surplus branches for owner review; do not delete or merge them autonomously.
+Sith Policy [run #563](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434701589) fails closed because four branches remain. The current compare from `development` to the resumable-turn feature branch is divergent: 349 commits ahead and 187 behind. Do not merge the candidate wholesale. Preserve both surplus branches for owner review; do not delete or merge them autonomously.
 
 ## Open review candidates
 
 ### PR #13 — resumable agent-turn contracts
 
-[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. Its head is `c8d4002d17754f9c68331d4c8042c08109a97168`; GitHub compare checked 2026-12-14 confirms a divergent history with 349 candidate-only commits; the behind count is intentionally treated as volatile as `development` advances; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). The PR is not mergeable. Its description's earlier 319/0 comparison is stale. The candidate changes 47 files (+7,448 / -363).
+[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. Its head is `c8d4002d17754f9c68331d4c8042c08109a97168`; GitHub compare checked 2026-12-15 confirms a divergent history with 349 candidate-only commits; the behind count is intentionally treated as volatile as `development` advances; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). The PR is not mergeable. Its description's earlier 319/0 comparison is stale. The candidate changes 47 files (+7,448 / -363).
 
 The candidate introduces a substantial, separately testable domain. A narrow provider-neutral request snapshot now exists on canonical development; the remaining envelope, executor, attributed result, evidence contexts, comparison, and binary framing are still candidate-only:
 
@@ -101,7 +101,7 @@ The candidate's historical passing checks do not verify current development and 
 - **Documentation refresh:** commit `59f6570ac7b0573999b5016904b020024a20cc84` updates the domain, continuation, and alpha checkpoint notes. Its exact-head Build/Test/Coverage/Pack run [#1160](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49442123640) has passed the `verify` job; Pages packaging is tracked separately.
 - **Publication/deployment:** NuGet publication was skipped. No public Pages deployment, live provider call, browser/device acceptance, merge, release, or branch deletion is claimed.
 - **Sith Policy:** [run #564](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49442123286) failed closed on the four-branch inventory. Preserve the two surplus branches for owner disposition.
-- **PR #13:** draft/open/unmerged, 349 commits ahead / 185 behind, divergent. Selective review only.
+- **PR #13:** draft/open/unmerged, 349 commits ahead / 187 behind, divergent. Selective review only.
 - **StoryBuilder:** latest exact-head evidence and request for destination/roster refresh posted in [issue #26 comment #7720424264](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7720424264). The destination register currently contains the ID but has stale evidence; the roster lacks a HeadlessAi row. StoryBuilder owns those shared records.
 
 Run #1159 verifies the implementation source and its generated artifact. Run #1160 verifies the subsequent documentation refresh's `verify` job. Neither run verifies live provider behavior, browser/device acceptance, or public deployment.
