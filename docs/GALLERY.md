@@ -19,6 +19,10 @@ The page carries the shared Workshop **👐 JAZZ HANDS** signature, linking visi
 
 The current Pages experience is deliberately offline and first-person. Visitors activate four spatial relays—including the canonical request snapshot—inspect provider-specific pylons, experience a cinematic content-free diagnostics beat, and cross the host-authority gate. The pinned Three.js module renders the browser scene; no Renderer or Visualize runtime integration is claimed. The three provider pylons are deterministic examples; no provider credentials or live network calls are used. Pages deployment remains a separate, explicit owner-triggered action.
 
+### Latest verified artifact — run #1228
+
+[Build/Test/Coverage/Pack run #1228](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49490885307) passed on source `5f51978009c5958a09117096eb01d55bb7d6fd40`. The verified package artifact is `headlessai-package` ID `16855078537` (168,278 bytes); the six-beat diagnostics-enhanced Pages artifact is `github-pages` ID `16854893657` (14,644 bytes). Both `verify` and `pages-package` passed. NuGet publication and Pages deployment were skipped. The artifact is available for offline review only; it does not establish browser/device acceptance or a public route.
+
 ### Exact artifact checkpoint
 
 The packaged artifact from [Build/Test/Coverage/Pack run #1083](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49189426487) was downloaded and inspected. GitHub artifact `github-pages` ID `16707796654` is 13,766 bytes with SHA-256 `31120d9c545774b777d5269fdf426683914680feff8c85fba6290bb35606536a`. Its embedded `build.json` matches repository `TrentBest/TheSingularityWorkshop.HeadlessAi`, ref `refs/heads/development`, source SHA `bcd92858004dbe6e93ba469713aa4b83f1f2d1af`, run ID `49189426487`, attempt 1, and the exact workflow URL. The artifact contains the first-person scene, exact build manifest, and generated StoryBuilder `experience.json`; its embedded module passes Node syntax validation. Browser/device acceptance remains pending, and the artifact is not a public deployment.
