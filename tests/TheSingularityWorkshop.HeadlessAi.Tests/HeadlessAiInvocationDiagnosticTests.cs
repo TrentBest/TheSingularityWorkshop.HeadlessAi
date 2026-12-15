@@ -1,0 +1,96 @@
+using System.Net;
+using TheSingularityWorkshop.HeadlessAi;
+using Xunit;
+
+namespace TheSingularityWorkshop.HeadlessAi.Tests;
+
+public sealed class HeadlessAiInvocationDiagnosticTests
+{
+    [Fact]
+    public async Task Agent_ReportsContentFreeSuccessDiagnostic()
+    {
+        var observer = new RecordingDiagnostics();
+        using var client = new HttpClient(new StubHandler((_, _) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("response-secret")
+            })));
+        var agent = new HeadlessAiAgent(client,
+            new HeadlessAiProfile("diagnostic-profile", new Uri("https://example.test")),
+            new RawTextHeadlessAiAdapter(), diagnostics: observer);
+
+        var output = await agent.SendAsync(new HeadlessAiInput("prompt-secret"));
+
+        var diagnostic = Assert.Single(observer.Diagnostics);
+        Assert.Equal("response-secret", output.Content);
+        Assert.NotEqual(Guid.Empty, diagnostic.CorrelationId);
+        Assert.Equal("diagnostic-profile", diagnostic.ProfileId);
+        Assert.Equal("raw-text", diagnostic.AdapterId);
+        Assert.Equal(HeadlessAiInvocationOutcome.Succeeded, diagnostic.Outcome);
+        Assert.Equal(HttpStatusCode.OK, diagnostic.StatusCode);
+        Assert.Null(diagnostic.ErrorCode);
+        Assert.True(diagnostic.Duration >= TimeSpan.Zero);
+    }
+
+    [Fact]
+    public async Task Agent_ReportsHttpFailureWithoutCopyingResponseExcerptIntoDiagnostic()
+    {
+        var observer = new RecordingDiagnostics();
+        using var client = new HttpClient(new StubHandler((_, _) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.TooManyRequests)
+            {
+                Content = new StringContent("provider-secret-response")
+            })));
+        var agent = new HeadlessAiAgent(client,
+            new HeadlessAiProfile("diagnostic-profile", new Uri("https://example.test")),
+            new RawTextHeadlessAiAdapter(), diagnostics: observer);
+
+        var exception = await Assert.ThrowsAsync<HeadlessAiHttpException>(() =>
+            agent.SendAsync(new HeadlessAiInput("prompt-secret")));
+
+        var diagnostic = Assert.Single(observer.Diagnostics);
+        Assert.Equal("provider-secret-response", exception.ResponseExcerpt);
+        Assert.Equal(HeadlessAiInvocationOutcome.HttpError, diagnostic.Outcome);
+        Assert.Equal(HttpStatusCode.TooManyRequests, diagnostic.StatusCode);
+        Assert.Equal("http_error", diagnostic.ErrorCode);
+        Assert.DoesNotContain("secret", diagnostic.ToString(), StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Agent_DiagnosticsObserverFailureDoesNotReplaceSuccessfulOutput()
+    {
+        using var client = new HttpClient(new StubHandler((_, _) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("ok")
+            })));
+        var agent = new HeadlessAiAgent(client,
+            new HeadlessAiProfile("diagnostic-profile", new Uri("https://example.test")),
+            new RawTextHeadlessAiAdapter(), diagnostics: new ThrowingDiagnostics());
+
+        var output = await agent.SendAsync(new HeadlessAiInput("task"));
+
+        Assert.Equal("ok", output.Content);
+    }
+
+    private sealed class RecordingDiagnostics : IHeadlessAiDiagnostics
+    {
+        public List<HeadlessAiInvocationDiagnostic> Diagnostics { get; } = [];
+
+        public void OnInvocationCompleted(HeadlessAiInvocationDiagnostic diagnostic)
+            => Diagnostics.Add(diagnostic);
+    }
+
+    private sealed class ThrowingDiagnostics : IHeadlessAiDiagnostics
+    {
+        public void OnInvocationCompleted(HeadlessAiInvocationDiagnostic diagnostic)
+            => throw new InvalidOperationException("observer failure");
+    }
+
+    private sealed class StubHandler(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> send)
+        : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => send(request, cancellationToken);
+    }
+}
