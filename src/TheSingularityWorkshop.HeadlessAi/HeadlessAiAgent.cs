@@ -19,6 +19,7 @@ public sealed class HeadlessAiAgent
     /// <param name="profile">Endpoint settings for this agent.</param>
     /// <param name="adapter">Protocol-specific request and response mapping.</param>
     /// <param name="headerProvider">Optional request-time header source, commonly backed by a host secret provider.</param>
+    /// <param name="diagnostics">Optional observer for content-free invocation outcomes.</param>
     public HeadlessAiAgent(HttpClient httpClient, HeadlessAiProfile profile, IHeadlessAiAdapter adapter,
         IHeadlessAiRequestHeaderProvider? headerProvider = null, IHeadlessAiDiagnostics? diagnostics = null)
     {
