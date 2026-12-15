@@ -11,17 +11,19 @@
 
 
 
-## Current development checkpoint — 2026-12-13 UTC
+## Current development checkpoint — 2026-12-14 UTC
 
-The verified canonical development head is `2c0a7746c05aa5ce3ef3cbe9334a5f60d38bc3d4`, validated by exact-head [Build, Test, Coverage, and Pack run #1039](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922628). Restore, .NET 10 Release build, tests with coverage, Codecov upload, package pack/audit, quickstart compilation against the packed artifact, clean-consumer verification, and Pages artifact packaging all passed.
+The latest verified implementation head is `6709b91b02a7fe86adbf54e19eed02d09e4183b3`, validated by exact-head [Build, Test, Coverage, and Pack run #49228449733](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49228449733). The run passed build, tests, coverage, package verification, clean-consumer checks, and Pages packaging. The profile security boundary now rejects credential-bearing query aliases after up to eight percent-decoding passes and rejects ambiguous excessive nesting; regression tests cover multiply encoded API-key, access-token, signature aliases, and over-limit nesting.
 
-The same run packaged a `github-pages` artifact; it did **not** deploy the public site. The preceding documentation candidate was also verified by [run #1044](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49150086462); this readiness refresh will receive its own exact-head CI. NuGet publication remains deliberately disabled by the workflow. The Pages deployment gate and deploy job were skipped. The packed package is a verification artifact, not a published release.
+The run produced package artifact `16725030639` and Pages artifact `16725180040`. The Pages ZIP and nested TAR were unpacked; `build.json` and `experience.json` both match source SHA `6709b91b02a7fe86adbf54e19eed02d09e4183b3` and run `49228449733`. This remains an offline review artifact, not a public deployment. NuGet publication and Pages deployment remain disabled/skipped; a packed package is not a published release.
 
-[Sith Policy run #441](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49149922363) failed because four branches remain: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. The permanent branch pair remains `development` + `master`; surplus branches were preserved for owner review.
+[Sith Policy run #49228449482](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49228449482) failed because four branches remain: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. The permanent branch pair remains `development` + `master`; surplus branches require owner disposition and were not deleted.
+
+The current documentation refresh is being committed separately and will receive its own exact-head CI. The current canonical branch head and workflow status should be checked before treating this document as the latest verified checkpoint.
 
 The built-in OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters now reject non-completed/refusal/tool-action outcomes and malformed response shapes rather than treating partial text as a successful answer. Gemini's accepted `finish_reason` is exposed as normalized metadata. The Signal Laboratory shows each protocol's illustrative request and accepted response envelope, with its completion gate. The browser experience remains deterministic and offline; it does not call live providers or execute tools.
 
-Human API/contract/security/package review remains required. PR #13 is still a separate draft candidate. GitHub compare last checked 2026-12-13 reports it 349 commits ahead and substantially diverged from development; the behind count changes as development advances. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). It is not suitable for wholesale integration. StoryBuilder's destination remains `readiness: partial` and `canonicalRoute: null`; its registry evidence must be refreshed to this verified source before any deployment readiness claim.
+Human API/contract/security/package review remains required. PR #13 is still a separate draft candidate, 349 commits ahead and materially divergent; its behind count changes as development advances. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). It is not suitable for wholesale integration. StoryBuilder issue #26 received refreshed exact-head evidence in [comment #7719138773](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7719138773); destination-register ownership remains with StoryBuilder. Readiness remains `partial` and `canonicalRoute: null` pending browser/device review, separately authorized deployment, and independent public-route observation.
 
 A green CI run is not release approval. No NuGet publication, public Pages deployment, PR merge, or branch deletion was performed.
 ## Release ambition
@@ -48,7 +50,7 @@ The current implementation includes:
 - Normalized content and provider usage metadata where the response supplies it.
 - Deterministic fixture tests, a BenchmarkDotNet baseline project, coverage reporting, and package packing in CI.
 
-The built-in provider adapters are currently text-focused and non-streaming. The list above describes the present foundation, not a claim that the whole useful HeadlessAi domain is finished.
+The profile security boundary also rejects credential-bearing query parameter names after separator normalization and up to eight percent-decoding rounds; excessive nested escapes are rejected as ambiguous. This is defense in depth, not a substitute for host-owned endpoint allowlists or outbound-network policy. The built-in provider adapters are currently text-focused and non-streaming. The list above describes the present foundation, not a claim that the whole useful HeadlessAi domain is finished.
 
 ## Domain-completeness questions
 
