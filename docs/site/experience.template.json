@@ -3,14 +3,15 @@
   "destinationId": "headlessai-signal-laboratory",
   "repository": "TrentBest/TheSingularityWorkshop.HeadlessAi",
   "sourceRevision": "__BUILD_SOURCE_SHA__",
-  "purpose": "A first-person offline teaching expedition through HeadlessAi bounded provider invocation, canonical request identity, and explicit HTTP protocol adapters.",
+  "purpose": "A first-person offline teaching expedition through HeadlessAi bounded provider invocation, explicit HTTP protocols, canonical request identity, and content-free invocation observability.",
   "ownership": {
     "owns": [
       "configured endpoint invocation",
       "provider-specific HTTP request/response adaptation",
       "bounded response extraction",
       "normalized response metadata",
-      "immutable provider-neutral input snapshots and deterministic SHA-256 fingerprints"
+      "immutable provider-neutral input snapshots and deterministic SHA-256 fingerprints",
+      "content-free invocation outcome diagnostics and correlation identifiers"
     ],
     "doesNotOwn": [
       "task intent and conversation lifecycle",
@@ -39,6 +40,11 @@
       "id": "proof",
       "title": "The response returns as data",
       "caption": "A canonical snapshot identifies immutable normalized input bytes; bounded extraction rejects incomplete outcomes. Browser fixtures remain deterministic and offline."
+    },
+    {
+      "id": "diagnostics",
+      "title": "Trace the attempt. Never the prompt.",
+      "caption": "A correlation ID, adapter/profile identity, outcome, duration, and stable error code make the invocation observable without exposing prompts, responses, headers, or credentials."
     },
     {
       "id": "handoff",
@@ -76,6 +82,11 @@
       "claim": "Canonical request snapshot and deterministic SHA-256 fingerprint",
       "classification": "implemented",
       "source": "src/TheSingularityWorkshop.HeadlessAi/HeadlessAiRequestSnapshot.cs"
+    },
+    {
+      "claim": "Content-free invocation diagnostics and safe observer behavior",
+      "classification": "implemented-pending-exact-head-ci",
+      "source": "src/TheSingularityWorkshop.HeadlessAi/HeadlessAiInvocationDiagnostic.cs"
     }
   ],
   "interactionMode": "first-person",
