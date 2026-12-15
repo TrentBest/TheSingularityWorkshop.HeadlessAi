@@ -7,7 +7,7 @@ namespace TheSingularityWorkshop.HeadlessAi;
 /// <summary>
 /// Direct HTTP adapter for Anthropic's Messages API. Configure x-api-key and anthropic-version through profile or dynamic headers.
 /// </summary>
-public sealed class AnthropicMessagesAdapter : IHeadlessAiAdapter
+public sealed class AnthropicMessagesAdapter : IHeadlessAiAdapter, IHeadlessAiAdapterCapabilities
 {
     private readonly JsonHeadlessAiAdapter _inner = new(
         "anthropic-messages",
@@ -17,6 +17,9 @@ public sealed class AnthropicMessagesAdapter : IHeadlessAiAdapter
 
     /// <inheritdoc />
     public string Id => _inner.Id;
+
+    /// <inheritdoc />
+    public HeadlessAiAdapterCapabilities Capabilities => HeadlessAiAdapterCapabilities.TextInput | HeadlessAiAdapterCapabilities.TextOutput;
 
     /// <inheritdoc />
     public HttpRequestMessage CreateRequest(HeadlessAiProfile profile, HeadlessAiInput input)
