@@ -9,16 +9,16 @@
 
 ## Current checkpoint — 2026-12-15 UTC
 
-Canonical `development` is at `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`. Exact-head [Build/Test/Coverage/Pack run #1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed; both `verify` and `pages-package` jobs succeeded. Build, tests, coverage, package audit, quickstart compilation, clean-consumer verification, Pages manifest validation, and artifact upload completed successfully.
+Canonical `development` is at `8f05f4c1e553da075109a3dc407d7f5a17df3262`. Exact-head [Build/Test/Coverage/Pack run #1163](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49459034101) passed. Both `verify` and `pages-package` succeeded, including build, tests/coverage, package audit, quickstart compilation, clean-consumer verification, exact-source Pages validation, embedded 3D scene syntax check, and artifact upload.
 
-- Package artifact: `headlessai-package` ID `16831484563`, 159,956 bytes; SHA-256 `b30182b9574f05368490b8cb11a529a1922c846b669e41877d9780c380ea8e74`. Verification only, not published.
-- Pages artifact: `github-pages` ID `16831008471`, 14,091 bytes; SHA-256 `eb1284032dde91341b72caa93425dff80aad0ce15da2b405ef103133ee91bfc1`. ZIP and nested TAR inspected; embedded provenance matches source `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`, run `49434702033`, and destination `headlessai-signal-laboratory`.
-- Credential-bearing endpoint query names are screened after normalization and bounded percent-decoding. The current denylist includes generic key/token/secret forms, API-key aliases, Google API-key, Azure subscription-key, AWS security-token/signature/credential aliases, and access-token forms.
-- Sith Policy [run #563](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434701589) fails closed on four branches: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. No branch was deleted.
-- PR #13 remains draft/open/unmerged and divergent: 349 commits ahead / 187 behind. Do not merge wholesale.
+- Package artifact: `headlessai-package` ID `16840633601`, 159,280 bytes; SHA-256 `553f8b7bd31793c1e840ac8208078ecc84ab9b4914f3b0207252bdf44646634f`. Verification only, not published.
+- Pages artifact: `github-pages` ID `16841831621`, 14,192 bytes; SHA-256 `5eac9d46525531f25f513e6bd22848722947c48e54ab4818b750332aacb8b4f7`. Offline review artifact only, not deployed.
+- Sith Policy [run #567](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49459033693) fails closed on four branches: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. No branch was deleted.
+- PR #13 remains draft/open/unmerged and divergent: 349 commits ahead / 189 behind; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. Do not merge wholesale.
 - `publish_nuget` and `pages-deploy` were skipped. No release or public deployment is claimed; browser/device acceptance and independent public-route observation remain outstanding.
 
-The canonical public route remains unset and readiness remains partial. Preserve the owner-controlled branch, merge, release, publication, and deployment gates.
+The canonical public route remains unset and readiness remains partial. Preserve owner-controlled branch, merge, release, publication, and deployment gates.
+
 ## Mission and domain
 
 HeadlessAi is a standalone .NET 10 library for bounded, explicit HTTP invocation against configured AI-capable endpoints. It separates provider protocol mapping and transport safeguards from application policy. The current verified development line includes immutable request snapshots, provider-completion hardening, credential-bearing endpoint-query rejection with bounded repeated decoding, and the offline first-person Signal Laboratory. Exact-head run [#1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed against `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`; its Pages artifact was also inspected for exact source/run provenance.
@@ -52,7 +52,7 @@ Canonical implementation work is on `development`. The permanent branch model is
 
 Current observed inventory:
 
-- `development`: `78a6ba2e365edb56ff27e9d6a949fb968198e6e0` was the exact-head verified source at run #1159; the documentation-only continuation commit is tracked separately below.
+- `development`: `8f05f4c1e553da075109a3dc407d7f5a17df3262` is the current exact-head verified source at run #1163; the verification and Pages packaging jobs passed.
 - `master`: retained as the immutable package branch; no write or merge performed in this continuation.
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus documentation branch; owner disposition remains outstanding.
@@ -101,7 +101,7 @@ The candidate's historical passing checks do not verify current development and 
 - **Documentation refresh:** commit `59f6570ac7b0573999b5016904b020024a20cc84` updates the domain, continuation, and alpha checkpoint notes. Its exact-head Build/Test/Coverage/Pack run [#1160](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49442123640) has passed the `verify` job; Pages packaging is tracked separately.
 - **Publication/deployment:** NuGet publication was skipped. No public Pages deployment, live provider call, browser/device acceptance, merge, release, or branch deletion is claimed.
 - **Sith Policy:** [run #564](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49442123286) failed closed on the four-branch inventory. Preserve the two surplus branches for owner disposition.
-- **PR #13:** draft/open/unmerged, 349 commits ahead / 187 behind, divergent. Selective review only.
+- **PR #13:** draft/open/unmerged, 349 commits ahead / 189 behind, divergent. Selective review only.
 - **StoryBuilder:** latest exact-head evidence and request for destination/roster refresh posted in [issue #26 comment #7720424264](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7720424264). The destination register currently contains the ID but has stale evidence; the roster lacks a HeadlessAi row. StoryBuilder owns those shared records.
 
 Run #1159 verifies the implementation source and its generated artifact. Run #1160 verifies the subsequent documentation refresh's `verify` job. Neither run verifies live provider behavior, browser/device acceptance, or public deployment.
