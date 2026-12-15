@@ -94,7 +94,7 @@ public sealed class HeadlessAiProfile
         {
             "accesskey", "accesstoken", "apikey", "authtoken", "authorization",
             "bearertoken", "clientassertion", "clientsecret", "credential",
-            "key", "ocpapisubscriptionkey", "password", "privatekey", "secret", "signature", "sig",
+            "key", "ocpapimsubscriptionkey", "password", "privatekey", "secret", "signature", "sig",
             "subscriptionkey", "token", "xapikey", "xamzcredential", "xamzsecuritytoken",
             "xamzsignature", "xgoogapikey"
         };
