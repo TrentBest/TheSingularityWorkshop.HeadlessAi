@@ -10,7 +10,7 @@
 **Audit date:** 2026-12-15 UTC  
 **Repository:** `TrentBest/TheSingularityWorkshop.HeadlessAi`  
 **Policy:** exactly two persistent branches: `development` (active work) and `master` (immutable published-package baseline, subject to verified package history).  
-**Disposition:** salvage-first reduction plan recorded in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20). No branch has been merged, closed, deleted, or rewritten by this audit.
+**Disposition:** salvage-first reduction plan recorded in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20). PR #16 has been closed as superseded after its unique document was preserved in `development`; no branch has been deleted, merged, or rewritten.
 
 ## Canonical branch snapshot
 
@@ -19,7 +19,7 @@
 | `development` | `67273554d7d6f24071ed16685bcd11042a421236` | Active implementation and documentation |
 | `master` | `6642a80433a06ddc519b3c3149412d9973d9b521` | Preserve; do not rewrite or advance automatically |
 
-The comparison is **429 commits ahead / 56 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Verify authoritative package publication history before assigning release semantics to either tree. Keep `master` untouched.
+The comparison is **431 commits ahead / 56 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Verify authoritative package publication history before assigning release semantics to either tree. Keep `master` untouched.
 
 ## Live branch inventory
 
@@ -28,9 +28,9 @@ There are four persistent branches; the target remains exactly two.
 | Branch | Current SHA | Open review | Relationship to current development | Initial disposition |
 |---|---|---|---|---|
 | `development` | `67273554d7d6f24071ed16685bcd11042a421236` | — | Canonical | **KEEP** |
-| `master` | `6642a80433a06ddc519b3c3149412d9973d9b521` | — | 429 ahead / 56 behind | **PRESERVE**; owner-controlled baseline |
-| `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | [Draft PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) | 349 ahead / 261 behind; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | **SALVAGE FIRST** |
-| `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | [Draft PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) | 8 ahead / 261 behind; same merge base | **PRESERVE DOCUMENT, THEN RETIRE** |
+| `master` | `6642a80433a06ddc519b3c3149412d9973d9b521` | — | 431 ahead / 56 behind | **PRESERVE**; owner-controlled baseline |
+| `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | [Draft PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) | 349 ahead / 263 behind; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | **SALVAGE FIRST** |
+| `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | [Closed PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) | 8 ahead / 263 behind; same merge base | **READY FOR OWNER DELETION**; unique document preserved in development |
 
 ### PR #13 — resumable agent turns
 
@@ -50,18 +50,18 @@ PR #13 is open, draft, unmerged, and currently not mergeable. It contains 47 cha
 
 ### PR #16 — ecosystem adoption assessment
 
-PR #16 is open, draft, and unmerged. Its unique payload is one 338-line document: `docs/ecosystem/HEADLESSAI_ECOSYSTEM_ADOPTION_ASSESSMENT.md`. The assessment is useful as a dated advisory snapshot, with Yes/No/Defer decisions and confidence qualifiers. Preserve its original 2026-11-14 inventory date and metadata/README-based limitations; it is not a fresh audit of 105 repositories.
+PR #16 is closed as superseded (not merged). Its unique payload was one 338-line document: `docs/ecosystem/HEADLESSAI_ECOSYSTEM_ADOPTION_ASSESSMENT.md`. The assessment is useful as a dated advisory snapshot, with Yes/No/Defer decisions and confidence qualifiers. Preserve its original 2026-11-14 inventory date and metadata/README-based limitations; it is not a fresh audit of 105 repositories.
 
-**Disposition:** preserve and review the document in canonical development without merging the divergent branch history. Once the document is safely retained and issue #20 records the result, close the PR and retire the branch as an explicit final step. The rationale is preserved in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) and [PR #16's branch-reduction comment](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16#issuecomment-7727749109).
+**Disposition:** preserved in canonical development at commit `42defde9899102b0ac0ab5d944035b003590353a` as `docs/ecosystem/HEADLESSAI_ECOSYSTEM_ADOPTION_ASSESSMENT.md`, with a banner retaining its 2026-11-14 date and warning against treating it as a current roster/source audit. Exact-head run [#1237](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492373034) passed, including Pages packaging. PR #16 is closed as superseded. Its branch remains present and is **READY FOR OWNER DELETION**; the available GitHub action surface does not expose branch-ref deletion. The rationale is preserved in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) and [PR #16's preservation comment](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16#issuecomment-7727816780).
 
 ## Exact-head verification
 
-Canonical `development` head at audit time: `67273554d7d6f24071ed16685bcd11042a421236`.
+Canonical `development` head at audit time: `42defde9899102b0ac0ab5d944035b003590353a`.
 
-- [Build, Test, Coverage, and Pack — run #1235](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49491985167): **PASS** on the exact head above.
+- [Build, Test, Coverage, and Pack — run #1237](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492373034): **PASS** on the exact head above.
 - Source verification and Pages package validation passed.
-- Package artifact [16855818407](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49491985167) (169,456 bytes) and Pages artifact [16855838436](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49491985167) (14,666 bytes) are review/verification artifacts only. NuGet publication and Pages deployment were skipped.
-- [Sith Policy run #639](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49491984852) **FAIL** is expected: four branches remain, so the fail-closed exact-pair evaluator correctly reports non-compliance until the two surplus branches are safely dispositioned.
+- Package artifact [16855523250](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492373034) (181,304 bytes) and Pages artifact [16855069868](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492373034) (14,592 bytes) are review/verification artifacts only. NuGet publication and Pages deployment were skipped.
+- [Sith Policy run #641](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492372622) **FAIL** is expected: four branches remain, so the fail-closed exact-pair evaluator correctly reports non-compliance until the two surplus branches are safely dispositioned.
 
 ## ADP Sith Policy
 
