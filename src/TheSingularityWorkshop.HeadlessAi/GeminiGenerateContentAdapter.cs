@@ -7,7 +7,7 @@ namespace TheSingularityWorkshop.HeadlessAi;
 /// <summary>
 /// Direct HTTP adapter for Google's Gemini generateContent endpoint. Configure the exact model URL and credentials in the host.
 /// </summary>
-public sealed class GeminiGenerateContentAdapter : IHeadlessAiAdapter
+public sealed class GeminiGenerateContentAdapter : IHeadlessAiAdapter, IHeadlessAiAdapterCapabilities
 {
     private readonly JsonHeadlessAiAdapter _inner = new(
         "gemini-generate-content",
@@ -17,6 +17,9 @@ public sealed class GeminiGenerateContentAdapter : IHeadlessAiAdapter
 
     /// <inheritdoc />
     public string Id => _inner.Id;
+
+    /// <inheritdoc />
+    public HeadlessAiAdapterCapabilities Capabilities => HeadlessAiAdapterCapabilities.TextInput | HeadlessAiAdapterCapabilities.TextOutput;
 
     /// <inheritdoc />
     public HttpRequestMessage CreateRequest(HeadlessAiProfile profile, HeadlessAiInput input)
