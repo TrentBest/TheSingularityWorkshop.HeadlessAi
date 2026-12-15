@@ -59,6 +59,10 @@ Reference: [Anthropic Messages API](https://platform.claude.com/docs/en/api/http
 
 The agent applies the profile endpoint and method after request construction, so the profile remains the authority for where the request is sent. These built-in adapters cover simple text requests only. They do not execute provider tools or automatically continue truncated/paused responses; the host must decide what to do with those outcomes. Multi-turn histories, images/audio/video, streaming, and provider-specific structured-output features remain explicit future work or custom-adapter responsibilities.
 
+## Invocation diagnostics
+
+Pass an optional `IHeadlessAiDiagnostics` observer to `HeadlessAiAgent` / `HeadlessAiAgentTemplate`, or configure it with `HeadlessAi.Configure(...).WithDiagnostics(observer)`. The observer receives one `HeadlessAiInvocationDiagnostic` per invocation with a correlation ID, profile/adapter IDs, outcome, duration, optional HTTP status, and stable error code. It never receives prompt or response content, provider error excerpts, endpoint URIs, headers, credentials, or exception messages. Observer failures are suppressed and do not alter the invocation result. Hosts own telemetry persistence, retention, and access controls. See [Provider Failure Contract](provider-failure-contract.md).
+
 ## Design rule
 
 Providers and model versions differ in message roles, system instructions, content blocks, model identifiers, generation options, tools, token accounting, and response envelopes. Do not pretend they share one schema. Validate current official provider documentation before extending an adapter.
