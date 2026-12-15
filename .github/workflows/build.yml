@@ -244,10 +244,10 @@ jobs:
           assert experience["destinationId"] == "headlessai-signal-laboratory"
           assert experience["sourceRevision"] == os.environ["GITHUB_SHA"]
           assert experience["interactionMode"] == "first-person"
-          assert len(experience["beats"]) == 5
+          assert len(experience["beats"]) == 6
           assert any(item.get("claim") == "Canonical request snapshot and deterministic SHA-256 fingerprint" and item.get("classification") == "implemented" for item in experience["proof"])
           assert experience["buildEvidence"]["runId"] == int(os.environ["GITHUB_RUN_ID"])
-          print("PASS: exact source/run provenance, destination declaration, first-person scene, five beats, Jazz Hands handoff, and reduced-motion support.")
+          print("PASS: exact source/run provenance, destination declaration, first-person scene, six beats, Jazz Hands handoff, and reduced-motion support.")
           PY
       - name: Syntax-check the embedded 3D scene module
         shell: bash
