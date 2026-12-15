@@ -31,7 +31,7 @@ The target is a **useful first release with honest boundaries**: implement the c
 - [ ] Document and test configuration defaults, request headers, timeout/cancellation, response bounds, and error handling as one coherent developer journey.
 - [x] Implement and test a small fluent configuration facade that composes the existing profile/template contracts; the constructor API remains supported. See [Fluent Configuration](fluent-configuration-design.md).
 - [ ] Add end-to-end fake-server examples showing the library from profile creation through normalized result and failure diagnosis.
-- [x] Verify package contents, XML docs, examples, provider setup instructions, and clean-install experience. Exact-head run [#1175](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49468645327) passed package audit, quickstart compilation, and clean-consumer restore/build for its source revision. The adapter-capability implementation passed exact-head run [#1201](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49479244594). The subsequent invocation-diagnostics implementation and focused tests are pending exact-head validation.
+- [x] Verify package contents, XML docs, examples, provider setup instructions, and clean-install experience. Exact-head run [#1228](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49490885307) passed package audit, quickstart compilation, clean-consumer restore/build, diagnostics regression tests, and six-beat Pages artifact validation on source `5f51978009c5958a09117096eb01d55bb7d6fd40`. Package and Pages artifacts are review-only; publication and deployment were skipped.
 
 ## CiAi ADP — bounded provider turns
 
