@@ -52,14 +52,14 @@ The current provider adapters are text-oriented and fail closed on incomplete/re
 
 Canonical implementation work is on `development`. The permanent branch model is exactly `development` and `master`.
 
-Current observed inventory:
+Current observed inventory at `development` HEAD `add562386495e7d696a094ac129db5d61b214da3`:
 
-- `development`: `8f05f4c1e553da075109a3dc407d7f5a17df3262` is the current exact-head verified source at run #1163; the verification and Pages packaging jobs passed.
-- `master`: retained as the immutable package branch; no write or merge performed in this continuation.
+- `development`: canonical active implementation and documentation branch.
+- `master`: retained as the immutable published-package branch; no write or merge performed.
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus documentation branch; owner disposition remains outstanding.
 
-Sith Policy [run #567](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49459033693) fails closed because four branches remain. The compare from `development` to the resumable-turn feature branch is divergent with 349 candidate-only commits; the behind count is volatile. Use the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). Do not merge the candidate wholesale. Preserve both surplus branches for owner review; do not delete or merge them autonomously.
+Sith Policy [run #579](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49468644829) fails closed because four branches remain. The live inventory is exactly the four names above. Both surplus branches require owner disposition; no branch was deleted. The compare from `development` to the resumable-turn feature branch is divergent with 349 candidate-only commits and 197 commits behind at the latest observed comparison; the behind count will change as `development` advances. Use the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). Do not merge the candidate wholesale. Preserve both surplus branches for owner review; do not delete or merge them autonomously.
 
 ## Open review candidates
 
