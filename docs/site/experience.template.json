@@ -85,8 +85,9 @@
     },
     {
       "claim": "Content-free invocation diagnostics and safe observer behavior",
-      "classification": "implemented-pending-exact-head-ci",
-      "source": "src/TheSingularityWorkshop.HeadlessAi/HeadlessAiInvocationDiagnostic.cs"
+      "classification": "verified-by-exact-head-ci",
+      "source": "src/TheSingularityWorkshop.HeadlessAi/HeadlessAiInvocationDiagnostic.cs; tests/TheSingularityWorkshop.HeadlessAi.Tests/HeadlessAiInvocationDiagnosticTests.cs",
+      "evidence": "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49490885307"
     }
   ],
   "interactionMode": "first-person",
