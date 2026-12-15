@@ -12,12 +12,12 @@ Per-invocation HTTP caller composed from a host-provided HttpClient, endpoint pr
 - **Declaration:** public class.
 - **Source:** [src/TheSingularityWorkshop.HeadlessAi/HeadlessAiAgent.cs](../../src/TheSingularityWorkshop.HeadlessAi/HeadlessAiAgent.cs).
 - **Related types:** HeadlessAiAgentTemplate; HeadlessAiProfile; IHeadlessAiAdapter; HeadlessAiInput; HeadlessAiOutput.
-- **Responsibilities:** Creates the adapter-specific request, sends it through the injected transport, applies bounded response handling, and returns normalized output or a defined failure.
+- **Responsibilities:** Creates the adapter-specific request, sends it through the injected transport, applies bounded response handling, and returns normalized output or a defined failure. An optional diagnostics observer receives content-free per-attempt outcome metadata.
 - **Non-goals:** It is not a dedicated thread, model, memory store, autonomous loop, or permission system.
 
 ## Contract notes
 
-The host owns task planning, credentials, permissions, response validation, budgets, retries where appropriate, and consequential actions. A successful HTTP exchange is not proof that a response is safe or correct.
+The host owns task planning, credentials, permissions, response validation, budgets, retries where appropriate, and consequential actions. Optional diagnostics expose correlation and coarse outcome metadata only; they are not an audit authority. A successful HTTP exchange is not proof that a response is safe or correct.
 
 ## Verification
 
@@ -25,6 +25,7 @@ Relevant evidence: [tests/TheSingularityWorkshop.HeadlessAi.Tests/HeadlessAiTest
 
 ## Related documentation
 
+- [Invocation diagnostics](HeadlessAiInvocationDiagnostic.md)
 - [Problem domain](../problem-domain.md)
 - [Architecture boundaries](../architecture-boundaries.md)
 - [Usage guide](../usage.md)
