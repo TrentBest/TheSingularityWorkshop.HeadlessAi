@@ -9,17 +9,17 @@
 
 ## Current checkpoint — 2026-12-15 UTC
 
-Canonical implementation work remains on `development`. The latest exact-head Build/Test/Coverage/Pack validation is [run #1201](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49479244594), which passed on source `b52a4e544509999d5ec96276eb5d5e46ccfba42f`. The run completed both `verify` and `pages-package`; the `github-pages` artifact is ID `16850357555` (14,096 bytes), and the package verification artifact is ID `16851216885` (163,038 bytes). Neither artifact was deployed or published.
+Exact-head Build/Test/Coverage/Pack run [#1228](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49490885307) passed on `5f51978009c5958a09117096eb01d55bb7d6fd40`. Both `verify` and `pages-package` passed: build, tests/coverage, package audit, quickstart compilation, clean-consumer verification, six-beat Signal Laboratory validation, and embedded scene syntax validation.
 
-The verified development source includes the additive adapter-capability declaration contract and explicit text-only declarations on the built-in raw-text/JSON/OpenAI/Gemini/Anthropic adapters. The next source slice is safe, content-free invocation diagnostics: per-attempt correlation ID, profile/adapter identity, outcome category, elapsed duration, optional HTTP status, and stable error code. This implementation and its regression tests are committed after run #1201 and are **pending exact-head validation**; do not report the diagnostics slice as verified until a new Build/Test/Coverage/Pack run passes on its exact HEAD.
-
-- **Prior verified Pages artifact:** `github-pages` ID `16850357555`, 14,096 bytes, from run #1201. Offline review artifact only; not deployed.
-- **Sith Policy:** [run #1201's companion policy run](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49479244448) fails closed because four branches remain: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. The two surplus branches require owner disposition; none were deleted.
-- **PR #13:** open/draft/unmerged and divergent. Keep its resumable-turn contracts separate from canonical development; do not merge wholesale.
-- **StoryBuilder:** exact-head evidence handoff for `headlessai-signal-laboratory` was updated in [issue #26 comment #7727331825](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7727331825). StoryBuilder owns destination registration and shared navigation. Its destination remains `canonicalRoute: null` and readiness `partial` until authorized deployment, browser/device acceptance, and independent public-route observation.
+- **Package artifact:** `headlessai-package` ID `16855078537` (168,278 bytes); verified, not published.
+- **Pages artifact:** `github-pages` ID `16854893657` (14,644 bytes); offline review only, not deployed.
+- **Invocation diagnostics:** verified optional content-free observer with correlation ID, profile/adapter IDs, outcome, duration, optional HTTP status, and stable error code. Tests cover success, HTTP failure, malformed provider response, timeout, caller cancellation, transport failure, and observer failure. No prompt/response content, endpoint URI, headers, credentials, or exception messages are exposed.
+- **Sith Policy:** [run #632](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49490884898) fails closed because four branches remain: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. No branch was deleted.
+- **PR #13:** open/draft/unmerged and divergent. Keep resumable-turn contracts separate from canonical development; do not merge wholesale.
+- **StoryBuilder:** the six-beat diagnostics-enhanced `headlessai-signal-laboratory` artifact is ready for evidence reconciliation. Preserve `canonicalRoute: null` and readiness `partial` until authorized deployment, browser/device acceptance, and independent public-route observation.
 - **Publication/deployment:** NuGet publication and Pages deployment were skipped. No merge, release, package publication, Pages deployment, or branch deletion is claimed.
 
-The exact-head pipeline validates source and generated artifacts only. It does not establish live-provider behavior, browser/device acceptance, public-route availability, or release approval. Preserve owner-controlled branch, merge, release, publication, and deployment gates.
+Exact-head CI does not establish live-provider behavior, browser/device acceptance, public-route availability, or release approval. Preserve owner-controlled branch, merge, release, publication, and deployment gates.
 
 ## Mission and domain
 
