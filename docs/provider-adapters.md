@@ -63,6 +63,14 @@ The agent applies the profile endpoint and method after request construction, so
 
 Providers and model versions differ in message roles, system instructions, content blocks, model identifiers, generation options, tools, token accounting, and response envelopes. Do not pretend they share one schema. Validate current official provider documentation before extending an adapter.
 
+## Capability declarations
+
+Built-in adapters that can describe their behavior implement the optional `IHeadlessAiAdapterCapabilities` interface. Its flags describe what the adapter can faithfully represent through the current public contract; they do not claim that every model or endpoint configuration enables the feature.
+
+The current built-in adapters declare only `TextInput | TextOutput`. They do not claim streaming, multimodal input/output, structured output, or provider-native tool-call representation. The generic `DelegateHeadlessAiAdapter` intentionally leaves capabilities unknown because its behavior is supplied by host code. A custom adapter may opt into the declaration interface when it can make a precise statement.
+
+`NativeToolCalls`, when a future adapter declares it, means tool-call payloads can be preserved as untrusted data. It never means HeadlessAi executes a tool or grants authority. An adapter that does not implement the optional declaration interface has unknown capabilities; callers must not interpret that absence as an assertion that the adapter supports nothing.
+
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
