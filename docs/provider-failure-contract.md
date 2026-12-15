@@ -50,6 +50,10 @@ Callers should handle failures at the host boundary, where they can decide wheth
 5. Add fixture tests whenever an adapter changes its accepted request or response schema.
 6. Verify fixtures against current official provider documentation instead of treating a sample payload as a complete schema.
 
+## Content-free invocation diagnostics
+
+An optional `IHeadlessAiDiagnostics` observer receives one `HeadlessAiInvocationDiagnostic` after each `SendAsync` attempt. The record contains a fresh correlation ID, profile and adapter identifiers, an outcome category, elapsed duration, optional HTTP status, and a stable error code. It intentionally excludes prompts, normalized output, provider response excerpts, endpoint URIs, request headers, credentials, and exception messages. Observer exceptions are suppressed so telemetry cannot replace or mask the invocation result. Hosts remain responsible for thread safety, persistence, retention, access control, and any broader audit trail. A correlation ID identifies a local invocation attempt; it does not prove provider execution, response correctness, or authorization.
+
 ## Deliberate gaps
 
 The following remain release-hardening work rather than implied support: comprehensive official-schema fixtures for success variants and error envelopes; safe correlation-aware diagnostics; and a fake-server example that exercises a complete invocation and failure diagnosis without a live provider. Stop-state handling is intentionally conservative: these adapters accept plain-text completions only and do not execute provider tools, continue paused turns, or reinterpret refusals as ordinary text.
