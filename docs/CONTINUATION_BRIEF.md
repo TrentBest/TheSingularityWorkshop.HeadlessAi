@@ -42,7 +42,7 @@ Canonical implementation work is on `development`. The permanent branch model is
 
 Current observed inventory:
 
-- Latest verified implementation and Pages source before the current documentation refresh: `6709b91b02a7fe86adbf54e19eed02d09e4183b3`; exact-head run #49228449733 passed. Pages artifact `16725180040` (14,190 bytes) was provenance-inspected; retention expires `2026-12-15T06:47:47Z`. The current docs refresh commit is `21bc7694f3017a4baf2a257d73236795320d39b7`; exact-head verification is queued.
+- Latest verified implementation and Pages source before the current documentation refresh: `6709b91b02a7fe86adbf54e19eed02d09e4183b3`; exact-head run #49228449733 passed. Pages artifact `16725180040` (14,190 bytes) was provenance-inspected; retention expires `2026-12-15T06:47:47Z`. The current candidate `2a0108f03d15f67df299dd534d0c55d6f9d259f5` expands the credential-query denylist to common `x-api-key`, Google API-key, subscription-key, and AWS security-token aliases, adds regression cases, and aligns security/domain documentation. Its exact-head Build/Test/Coverage/Pack and Sith Policy runs are pending; prior green evidence does not verify this candidate.
 - `master`: current observed immutable package branch head `6642a80433a06ddc519b3c3149412d9973d9b521`.
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus branch; current head not revalidated in this checkpoint.
