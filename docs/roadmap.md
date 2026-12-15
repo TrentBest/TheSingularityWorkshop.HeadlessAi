@@ -31,7 +31,7 @@ The target is a **useful first release with honest boundaries**: implement the c
 - [ ] Document and test configuration defaults, request headers, timeout/cancellation, response bounds, and error handling as one coherent developer journey.
 - [x] Implement and test a small fluent configuration facade that composes the existing profile/template contracts; the constructor API remains supported. See [Fluent Configuration](fluent-configuration-design.md).
 - [ ] Add end-to-end fake-server examples showing the library from profile creation through normalized result and failure diagnosis.
-- [ ] Verify package contents, XML docs, examples, provider setup instructions, and clean-install experience.
+- [x] Verify package contents, XML docs, examples, provider setup instructions, and clean-install experience. Exact-head run [#1175](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49468645327) passed package audit, quickstart compilation, and clean-consumer restore/build; later documentation-only changes are being revalidated.
 
 ## CiAi ADP — bounded provider turns
 
@@ -54,7 +54,7 @@ The intended HeadlessAi turn contract is deliberately smaller than the pipeline 
 Review each capability by asking: Does it materially help a developer build a useful headless AI integration? Does it belong in this package, or should it remain an adapter/host concern? Can we define and test its contract now?
 
 - [ ] Provider-neutral request/result contracts that preserve provider-specific information when normalization would lose meaning.
-- [ ] Explicit capability declarations for text, streaming, multimodal input/output, structured output, and provider-native tools; do not imply every adapter supports every capability.
+- [x] Add optional adapter capability declarations for text, streaming, multimodal input/output, structured output, and provider-native tool-call representation. Current built-in adapters declare text input/output only; unsupported features remain unclaimed.
 - [ ] Streaming support where it can be implemented with clear cancellation, disposal, error, and partial-result semantics.
 - [ ] Provider-native tool/function-call representation without silently executing tools or granting authority to model output.
 - [ ] Structured-output and schema-validation extension points, with no claim that a schema guarantees semantic correctness.
@@ -120,3 +120,9 @@ A passing build is necessary but not sufficient. Alpha readiness means a user ca
 </p>
 
 <p align="center"><em>The Singularity Workshop — Tools for the curious, the bold, and the systemically inclined.</em><br><strong>Because state shouldn't be a mess.</strong><br><em>And because static boundaries are invitations to cause trouble.</em></p>
+
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
