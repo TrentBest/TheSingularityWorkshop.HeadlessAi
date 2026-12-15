@@ -52,12 +52,12 @@ Canonical implementation work is on `development`. The permanent branch model is
 
 Current observed inventory:
 
-- Latest verified implementation and Pages source before the current documentation refresh: `6709b91b02a7fe86adbf54e19eed02d09e4183b3`; exact-head run #49228449733 passed. Pages artifact `16725180040` (14,190 bytes) was provenance-inspected; retention expires `2026-12-15T06:47:47Z`. The current candidate `2a0108f03d15f67df299dd534d0c55d6f9d259f5` expands the credential-query denylist to common `x-api-key`, Google API-key, subscription-key, and AWS security-token aliases, adds regression cases, and aligns security/domain documentation. Its exact-head Build/Test/Coverage/Pack and Sith Policy runs are pending; prior green evidence does not verify this candidate.
-- `master`: current observed immutable package branch head `6642a80433a06ddc519b3c3149412d9973d9b521`.
+- `development`: `78a6ba2e365edb56ff27e9d6a949fb968198e6e0` was the exact-head verified source at run #1159; the documentation-only continuation commit is tracked separately below.
+- `master`: retained as the immutable package branch; no write or merge performed in this continuation.
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
-- `docs/headlessai-ecosystem-adoption-assessment`: surplus branch; current head not revalidated in this checkpoint.
+- `docs/headlessai-ecosystem-adoption-assessment`: surplus documentation branch; owner disposition remains outstanding.
 
-Sith Policy [run #49228449482](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49228449482) is non-compliant because four branches remain: `development`, `master`, `feature/resumable-agent-turn-integration`, and `docs/headlessai-ecosystem-adoption-assessment`. Preserve the two surplus branches for owner review; do not delete or merge them autonomously.
+Sith Policy [run #563](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434701589) fails closed because four branches remain. The current compare from `development` to the resumable-turn feature branch is divergent: 349 commits ahead and 185 behind. Do not merge the candidate wholesale. Preserve both surplus branches for owner review; do not delete or merge them autonomously.
 
 ## Open review candidates
 
@@ -85,19 +85,24 @@ The candidate's historical passing checks do not verify current development and 
 
 ## Latest verified source change
 
-- `HeadlessAiRequestSnapshot.cs` and deterministic tests were added on `development`.
+- `HeadlessAiRequestSnapshot.cs` and deterministic tests provide canonical provider-neutral input identity.
 - Canonical JSON fixes schema/version/property order and sorts metadata keys ordinally; `sha256:` fingerprints the exact canonical UTF-8 bytes. Returned bytes are defensive copies.
 - The fingerprint excludes endpoint profiles, provider-specific wire bodies, headers, credentials, and responses. It proves neither execution nor authority.
-- The updated domain-completeness plan and this brief distinguish the implemented input snapshot from the still-proposed full agent-turn envelope.
-- The current canonical source before the documentation refresh, including nested-encoding credential screening and regression coverage, is verified by exact-head run [#49228449733](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49228449733) on `6709b91b02a7fe86adbf54e19eed02d09e4183b3`.
+- Credential-bearing endpoint query names are screened after separator normalization and up to eight rounds of percent-decoding. The denylist includes generic key/token/secret forms, API-key aliases, Google API-key, Azure subscription-key, AWS security-token/signature/credential, and access-token forms.
+- The Azure subscription-key normalization correction is included in the verified development history. Exact-head run [#1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed against `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`, including build, tests, package verification, quickstart compilation, clean-consumer verification, and Pages artifact packaging.
+- The latest documentation reconciliation is tracked separately at `59f6570ac7b0573999b5016904b020024a20cc84`; its exact-head verification is run #1160.
 
 ## Exact canonical verification checkpoint
 
-- **Verified implementation, package, and Pages checkpoint before the documentation refresh:** `6709b91b02a7fe86adbf54e19eed02d09e4183b3`.
-- **Build/Test/Coverage/Pack:** [exact-head run #49228449733](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49228449733) passed build, tests, coverage, package creation/verification, clean-consumer checks, and Pages packaging.
-- **NuGet verification artifact:** `headlessai-package` ID `16725030639`, 157,479 bytes; verification only, not published.
-- **Pages artifact:** `github-pages` ID `16725180040`, 14,190 bytes. Exact source provenance is `6709b91b02a7fe86adbf54e19eed02d09e4183b3`, run #49228449733. The ZIP and nested TAR were unpacked; `build.json` and `experience.json` both matched the source SHA and run ID. The offline Signal Laboratory artifact is reviewable but not deployed. Retention expires `2026-12-15T06:47:47Z`.
-- **Publication/deployment:** NuGet publication and Pages deployment jobs were skipped.
-- **Historical checkpoints:** runs #1096, #1097, and #49221458428 remain historical evidence only.
-- **Sith Policy:** [run #49228449482](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49228449482) failed because the same four branches remain; preserve the two surplus branches for owner review. No branch deletion or merge occurred. The intended permanent branch pair remains `development` + `master`.
-- **Verification freshness:** run #49228449733 verifies only source `6709b91b02a7fe86adbf54e19eed02d09e4183b3`. It does not imply browser/device acceptance, live provider access, or public deployment. The subsequent documentation-only commit `21bc7694f3017a4baf2a257d73236795320d39b7` awaits its own exact-head workflow result.
+- **Verified implementation source:** `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`.
+- **Build/Test/Coverage/Pack:** [exact-head run #1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed; `verify` and `pages-package` both succeeded.
+- **NuGet verification artifact:** `headlessai-package` ID `16831484563`, 159,956 bytes; SHA-256 `b30182b9574f05368490b8cb11a529a1922c846b669e41877d9780c380ea8e74`. Not published.
+- **Pages artifact:** `github-pages` ID `16831008471`, 14,091 bytes; SHA-256 `eb1284032dde91341b72caa93425dff80aad0ce15da2b405ef103133ee91bfc1`. ZIP and nested TAR inspected; `build.json` and `experience.json` match source SHA `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`, run `49434702033`, and destination `headlessai-signal-laboratory`. Offline review artifact only.
+- **Documentation refresh:** commit `59f6570ac7b0573999b5016904b020024a20cc84` updates the domain, continuation, and alpha checkpoint notes. Its exact-head Build/Test/Coverage/Pack run [#1160](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49442123640) has passed the `verify` job; Pages packaging is tracked separately.
+- **Publication/deployment:** NuGet publication was skipped. No public Pages deployment, live provider call, browser/device acceptance, merge, release, or branch deletion is claimed.
+- **Sith Policy:** [run #564](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49442123286) failed closed on the four-branch inventory. Preserve the two surplus branches for owner disposition.
+- **PR #13:** draft/open/unmerged, 349 commits ahead / 185 behind, divergent. Selective review only.
+- **StoryBuilder:** latest exact-head evidence and request for destination/roster refresh posted in [issue #26 comment #7720424264](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7720424264). The destination register currently contains the ID but has stale evidence; the roster lacks a HeadlessAi row. StoryBuilder owns those shared records.
+
+Run #1159 verifies the implementation source and its generated artifact. Run #1160 verifies the subsequent documentation refresh's `verify` job. Neither run verifies live provider behavior, browser/device acceptance, or public deployment.
+
