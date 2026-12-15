@@ -1,4 +1,6 @@
 using System.Buffers;
+using System.Diagnostics;
+using System.Net;
 using System.Text;
 
 namespace TheSingularityWorkshop.HeadlessAi;
@@ -10,6 +12,7 @@ public sealed class HeadlessAiAgent
     private readonly HeadlessAiProfile _profile;
     private readonly IHeadlessAiAdapter _adapter;
     private readonly IHeadlessAiRequestHeaderProvider? _headerProvider;
+    private readonly IHeadlessAiDiagnostics? _diagnostics;
 
     /// <summary>Creates an agent that uses the supplied shared transport and endpoint protocol.</summary>
     /// <param name="httpClient">Reusable transport owned by the host, not by this agent.</param>
@@ -17,12 +20,13 @@ public sealed class HeadlessAiAgent
     /// <param name="adapter">Protocol-specific request and response mapping.</param>
     /// <param name="headerProvider">Optional request-time header source, commonly backed by a host secret provider.</param>
     public HeadlessAiAgent(HttpClient httpClient, HeadlessAiProfile profile, IHeadlessAiAdapter adapter,
-        IHeadlessAiRequestHeaderProvider? headerProvider = null)
+        IHeadlessAiRequestHeaderProvider? headerProvider = null, IHeadlessAiDiagnostics? diagnostics = null)
     {
         _httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
         _profile = profile ?? throw new ArgumentNullException(nameof(profile));
         _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));
         _headerProvider = headerProvider;
+        _diagnostics = diagnostics;
         ArgumentException.ThrowIfNullOrWhiteSpace(adapter.Id);
     }
 
@@ -43,6 +47,12 @@ public sealed class HeadlessAiAgent
     public async Task<HeadlessAiOutput> SendAsync(HeadlessAiInput input, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
+        var correlationId = Guid.NewGuid();
+        var started = Stopwatch.GetTimestamp();
+        var outcome = HeadlessAiInvocationOutcome.InvocationFailed;
+        var errorCode = (string?)null;
+        HttpStatusCode? statusCode = null;
+
         using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         if (_profile.Timeout != System.Threading.Timeout.InfiniteTimeSpan)
             timeoutSource.CancelAfter(_profile.Timeout);
@@ -64,6 +74,7 @@ public sealed class HeadlessAiAgent
 
             using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead,
                 timeoutSource.Token).ConfigureAwait(false);
+            statusCode = response.StatusCode;
             if (!response.IsSuccessStatusCode)
             {
                 var excerpt = await ReadBoundedExcerptAsync(response.Content, timeoutSource.Token).ConfigureAwait(false);
@@ -71,13 +82,64 @@ public sealed class HeadlessAiAgent
             }
 
             await BufferResponseAsync(response, _profile.MaxResponseBytes, timeoutSource.Token).ConfigureAwait(false);
-            return await _adapter.ReadResponseAsync(response, timeoutSource.Token).ConfigureAwait(false)
+            var output = await _adapter.ReadResponseAsync(response, timeoutSource.Token).ConfigureAwait(false)
                 ?? throw new InvalidDataException($"Adapter '{_adapter.Id}' returned a null normalized output.");
+            outcome = HeadlessAiInvocationOutcome.Succeeded;
+            return output;
         }
         catch (OperationCanceledException) when (
             !cancellationToken.IsCancellationRequested && timeoutSource.IsCancellationRequested)
         {
+            outcome = HeadlessAiInvocationOutcome.TimedOut;
+            errorCode = "timeout";
             throw new TimeoutException($"The request for profile '{_profile.Id}' exceeded its configured timeout.");
+        }
+        catch (HeadlessAiHttpException)
+        {
+            outcome = HeadlessAiInvocationOutcome.HttpError;
+            errorCode = "http_error";
+            throw;
+        }
+        catch (HeadlessAiProviderResponseException exception)
+        {
+            outcome = HeadlessAiInvocationOutcome.ProviderResponseError;
+            errorCode = exception.ErrorCode;
+            throw;
+        }
+        catch (OperationCanceledException)
+        {
+            outcome = HeadlessAiInvocationOutcome.Cancelled;
+            errorCode = "cancelled";
+            throw;
+        }
+        catch (HttpRequestException)
+        {
+            outcome = HeadlessAiInvocationOutcome.TransportError;
+            errorCode = "transport_error";
+            throw;
+        }
+        catch
+        {
+            outcome = HeadlessAiInvocationOutcome.InvocationFailed;
+            errorCode = "invocation_failed";
+            throw;
+        }
+        finally
+        {
+            if (_diagnostics is not null)
+            {
+                var diagnostic = new HeadlessAiInvocationDiagnostic(
+                    correlationId, _profile.Id, _adapter.Id, outcome,
+                    Stopwatch.GetElapsedTime(started), statusCode, errorCode);
+                try
+                {
+                    _diagnostics.OnInvocationCompleted(diagnostic);
+                }
+                catch
+                {
+                    // Diagnostics are observational; a faulty observer must not replace the invocation result.
+                }
+            }
         }
     }
 
