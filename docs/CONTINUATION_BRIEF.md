@@ -9,21 +9,19 @@
 
 ## Current checkpoint — 2026-12-15 UTC
 
-The credential-query denylist now includes normalized provider aliases for `x-api-key`, `x-goog-api-key`, `Ocp-Apim-Subscription-Key`, `subscription_key`, and `x-amz-security-token`, alongside the existing generic key/token, AWS signature/credential, access-token, and secret forms. The Azure alias normalization defect found by regression testing was corrected in source commit `6c5f2bc765937bce4edf2a40caa90d3fe9daa286`.
+Canonical `development` is at `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`. Exact-head [Build/Test/Coverage/Pack run #1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed; both `verify` and `pages-package` jobs succeeded. Build, tests, coverage, package audit, quickstart compilation, clean-consumer verification, Pages manifest validation, and artifact upload completed successfully.
 
-- **Implementation/test verification:** [Build/Test/Coverage/Pack run #49433688588](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49433688588) has completed its `verify` job successfully against exact source SHA `6c5f2bc765937bce4edf2a40caa90d3fe9daa286`. The build, test suite, package verification, quickstart compilation, and clean-consumer check passed.
-- **Package artifact:** `headlessai-package` artifact `16830037460` was produced by that run. It is a verification artifact only; no NuGet publication.
-- **Pages packaging:** the `pages-package` job is still queued; no new Pages artifact is claimed. The previously inspected offline Signal Laboratory artifact remains the last known Pages artifact and is not deployed.
-- **Sith Policy:** the branch-policy gate remains blocked by four branches: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. The two surplus branches require owner disposition; none were deleted.
-- **Publication and deployment:** no merge, release, NuGet publication, Pages deployment, or branch deletion is authorized or claimed.
+- Package artifact: `headlessai-package` ID `16831484563`, 159,956 bytes; SHA-256 `b30182b9574f05368490b8cb11a529a1922c846b669e41877d9780c380ea8e74`. Verification only, not published.
+- Pages artifact: `github-pages` ID `16831008471`, 14,091 bytes; SHA-256 `eb1284032dde91341b72caa93425dff80aad0ce15da2b405ef103133ee91bfc1`. ZIP and nested TAR inspected; embedded provenance matches source `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`, run `49434702033`, and destination `headlessai-signal-laboratory`.
+- Credential-bearing endpoint query names are screened after normalization and bounded percent-decoding. The current denylist includes generic key/token/secret forms, API-key aliases, Google API-key, Azure subscription-key, AWS security-token/signature/credential aliases, and access-token forms.
+- Sith Policy [run #563](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434701589) fails closed on four branches: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. No branch was deleted.
+- PR #13 remains draft/open/unmerged and divergent: 349 commits ahead / 185 behind. Do not merge wholesale.
+- `publish_nuget` and `pages-deploy` were skipped. No release or public deployment is claimed; browser/device acceptance and independent public-route observation remain outstanding.
 
-The source correction and regression tests are verified. Documentation has been refreshed to enumerate the provider aliases. The exact source SHA above is the verified implementation checkpoint; subsequent documentation-only commits must not be represented as having the same exact-head verification until their own run completes.
-
+The canonical public route remains unset and readiness remains partial. Preserve the owner-controlled branch, merge, release, publication, and deployment gates.
 ## Mission and domain
 
-HeadlessAi is a standalone .NET 10 library for bounded, explicit HTTP invocation against configured AI-capable endpoints. It separates provider protocol mapping and transport safeguards from application policy.
-
-The canonical development implementation includes request snapshots, provider-completion hardening, credential-bearing endpoint-query rejection with bounded repeated decoding, and the four-relay offline Signal Laboratory. Source `6709b91b02a7fe86adbf54e19eed02d09e4183b3` passed exact-head [Build/Test/Coverage/Pack run #49228449733](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49228449733). The Pages artifact provenance was inspected. A subsequent documentation-evidence refresh is now on development and has its own exact-head CI pending.
+HeadlessAi is a standalone .NET 10 library for bounded, explicit HTTP invocation against configured AI-capable endpoints. It separates provider protocol mapping and transport safeguards from application policy. The current verified development line includes immutable request snapshots, provider-completion hardening, credential-bearing endpoint-query rejection with bounded repeated decoding, and the offline first-person Signal Laboratory. Exact-head run [#1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed against `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`; its Pages artifact was also inspected for exact source/run provenance.
 
 - Immutable endpoint profiles and reusable agent templates.
 - Constructor-based composition and the additive `HeadlessAi.Configure(...)` fluent facade.

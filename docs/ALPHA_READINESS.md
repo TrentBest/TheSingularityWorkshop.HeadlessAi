@@ -9,16 +9,16 @@
 
 ## Current checkpoint — 2026-12-15 UTC
 
-The credential-query denylist now includes normalized provider aliases for `x-api-key`, `x-goog-api-key`, `Ocp-Apim-Subscription-Key`, `subscription_key`, and `x-amz-security-token`, alongside the existing generic key/token, AWS signature/credential, access-token, and secret forms. The Azure alias normalization defect found by regression testing was corrected in source commit `6c5f2bc765937bce4edf2a40caa90d3fe9daa286`.
+Canonical `development` is at `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`. Exact-head [Build, Test, Coverage, and Pack run #1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed. Both the verification and Pages packaging jobs succeeded, including package audit, quickstart compilation, clean-consumer verification, exact-source Pages validation, and artifact upload.
 
-- **Implementation/test verification:** [Build/Test/Coverage/Pack run #49433688588](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49433688588) has completed its `verify` job successfully against exact source SHA `6c5f2bc765937bce4edf2a40caa90d3fe9daa286`. The build, test suite, package verification, quickstart compilation, and clean-consumer check passed.
-- **Package artifact:** `headlessai-package` artifact `16830037460` was produced by that run. It is a verification artifact only; no NuGet publication.
-- **Pages packaging:** the `pages-package` job is still queued; no new Pages artifact is claimed. The previously inspected offline Signal Laboratory artifact remains the last known Pages artifact and is not deployed.
-- **Sith Policy:** the branch-policy gate remains blocked by four branches: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. The two surplus branches require owner disposition; none were deleted.
-- **Publication and deployment:** no merge, release, NuGet publication, Pages deployment, or branch deletion is authorized or claimed.
+- Package artifact `16831484563` is a 159,956-byte verification artifact; SHA-256 `b30182b9574f05368490b8cb11a529a1922c846b669e41877d9780c380ea8e74`. It was not published.
+- Pages artifact `16831008471` is 14,091 bytes; SHA-256 `eb1284032dde91341b72caa93425dff80aad0ce15da2b405ef103133ee91bfc1`. The ZIP and nested TAR were inspected; embedded `build.json` and `experience.json` match source SHA `78a6ba2e365edb56ff27e9d6a949fb968198e6e0` and run `49434702033`. This is an offline review artifact, not a public deployment.
+- Credential-bearing endpoint query aliases include generic key/token/secret forms, `x-api-key`, `x-goog-api-key`, Azure subscription-key forms, and AWS security-token/signature/credential forms; validation uses bounded decoding and normalization.
+- Sith Policy [run #563](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434701589) fails closed on four branches. The two surplus branches remain owner-controlled and were not deleted.
+- PR #13 remains draft/open/unmerged and divergent (349 ahead / 185 behind); do not merge wholesale.
+- NuGet publication and Pages deployment were skipped. Browser/device acceptance and independent public-route observation remain open. Readiness remains `partial` and `canonicalRoute: null`.
 
-The source correction and regression tests are verified. Documentation has been refreshed to enumerate the provider aliases. The exact source SHA above is the verified implementation checkpoint; subsequent documentation-only commits must not be represented as having the same exact-head verification until their own run completes.
-
+A passing verification run and review artifacts are not release or deployment approval.
 > **Purpose:** prepare a first release that is genuinely useful, understandable, and testable. “Alpha” describes maturity and the need for real-world feedback; it is not a reason to artificially withhold coherent functionality.
 
 
