@@ -28,7 +28,7 @@ Use the optional constructor parameter, pass the observer through `HeadlessAiAge
 
 ## Verification
 
-Focused deterministic coverage is in [HeadlessAiInvocationDiagnosticTests.cs](../../tests/TheSingularityWorkshop.HeadlessAi.Tests/HeadlessAiInvocationDiagnosticTests.cs). Exact-head CI verification is pending for the current implementation revision; this page does not claim the new diagnostics slice has passed CI.
+Focused deterministic coverage is in [HeadlessAiInvocationDiagnosticTests.cs](../../tests/TheSingularityWorkshop.HeadlessAi.Tests/HeadlessAiInvocationDiagnosticTests.cs). Exact-head [Build/Test/Coverage/Pack run #1228](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49490885307) passed on source `5f51978009c5958a09117096eb01d55bb7d6fd40`, including the diagnostics regression suite.
 
 ---
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
