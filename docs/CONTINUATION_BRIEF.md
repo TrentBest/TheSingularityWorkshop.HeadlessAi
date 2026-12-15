@@ -14,7 +14,7 @@ Canonical `development` is at `8f05f4c1e553da075109a3dc407d7f5a17df3262`. Exact-
 - Package artifact: `headlessai-package` ID `16840633601`, 159,280 bytes; SHA-256 `553f8b7bd31793c1e840ac8208078ecc84ab9b4914f3b0207252bdf44646634f`. Verification only, not published.
 - Pages artifact: `github-pages` ID `16841831621`, 14,192 bytes; SHA-256 `5eac9d46525531f25f513e6bd22848722947c48e54ab4818b750332aacb8b4f7`. Offline review artifact only, not deployed.
 - Sith Policy [run #567](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49459033693) fails closed on four branches: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. No branch was deleted.
-- PR #13 remains draft/open/unmerged and divergent: 349 commits ahead; the behind count is volatile as canonical development advances. See the live [compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration).; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. Do not merge wholesale.
+- PR #13 remains draft/open/unmerged and divergent: 349 commits ahead; the behind count is volatile as canonical development advances. See the live [compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). Merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. Do not merge wholesale.
 - `publish_nuget` and `pages-deploy` were skipped. No release or public deployment is claimed; browser/device acceptance and independent public-route observation remain outstanding.
 
 The canonical public route remains unset and readiness remains partial. Preserve owner-controlled branch, merge, release, publication, and deployment gates.
@@ -57,7 +57,7 @@ Current observed inventory:
 - `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
 - `docs/headlessai-ecosystem-adoption-assessment`: surplus documentation branch; owner disposition remains outstanding.
 
-Sith Policy [run #563](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434701589) fails closed because four branches remain. The current compare from `development` to the resumable-turn feature branch is divergent: 349 commits ahead and 187 behind. Do not merge the candidate wholesale. Preserve both surplus branches for owner review; do not delete or merge them autonomously.
+Sith Policy [run #567](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49459033693) fails closed because four branches remain. The compare from `development` to the resumable-turn feature branch is divergent with 349 candidate-only commits; the behind count is volatile. Use the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). Do not merge the candidate wholesale. Preserve both surplus branches for owner review; do not delete or merge them autonomously.
 
 ## Open review candidates
 
@@ -83,7 +83,7 @@ The candidate's historical passing checks do not verify current development and 
 
 [PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) is a draft/open documentation candidate. Its recommendations are advisory. It does not authorize changes to consumer repositories or new package dependencies.
 
-## Latest verified source change
+## Prior implementation checkpoint (historical — run #1159)
 
 - `HeadlessAiRequestSnapshot.cs` and deterministic tests provide canonical provider-neutral input identity.
 - Canonical JSON fixes schema/version/property order and sorts metadata keys ordinally; `sha256:` fingerprints the exact canonical UTF-8 bytes. Returned bytes are defensive copies.
@@ -92,7 +92,7 @@ The candidate's historical passing checks do not verify current development and 
 - The Azure subscription-key normalization correction is included in the verified development history. Exact-head run [#1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed against `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`, including build, tests, package verification, quickstart compilation, clean-consumer verification, and Pages artifact packaging.
 - The latest documentation reconciliation is tracked separately at `59f6570ac7b0573999b5016904b020024a20cc84`; its exact-head verification is run #1160.
 
-## Exact canonical verification checkpoint
+## Prior canonical verification checkpoint (historical — runs #1159 and #1160)
 
 - **Verified implementation source:** `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`.
 - **Build/Test/Coverage/Pack:** [exact-head run #1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed; `verify` and `pages-package` both succeeded.
@@ -104,5 +104,5 @@ The candidate's historical passing checks do not verify current development and 
 - **PR #13:** draft/open/unmerged, 349 commits ahead; the behind count is volatile as canonical development advances. See the live [compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration)., divergent. Selective review only.
 - **StoryBuilder:** latest exact-head evidence and request for destination/roster refresh posted in [issue #26 comment #7720424264](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7720424264). The destination register currently contains the ID but has stale evidence; the roster lacks a HeadlessAi row. StoryBuilder owns those shared records.
 
-Run #1159 verifies the implementation source and its generated artifact. Run #1160 verifies the subsequent documentation refresh's `verify` job. Neither run verifies live provider behavior, browser/device acceptance, or public deployment.
+Runs #1159 and #1160 are historical checkpoints for the source and documentation revisions identified above. The current source checkpoint is recorded at the top of this brief; neither historical run verifies live provider behavior, browser/device acceptance, or public deployment.
 
