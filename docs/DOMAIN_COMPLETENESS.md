@@ -9,7 +9,7 @@
 
 ## Current checkpoint — 2026-12-15 UTC
 
-Canonical `development` is at `d2b0ab0900b73120bd21e2b6e8e2ea6c662f7a23`. Exact-head [Build/Test/Coverage/Pack run #1175](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49468645327) passed on this SHA. Both `verify` and `pages-package` succeeded: restore, build, tests/coverage, package audit, quickstart compilation, clean-consumer verification, exact-source Pages validation, embedded 3D scene syntax check, and artifact upload.
+Current `development` HEAD is `a128815cbb4e435aaa8e4feb9f0fa338462e63d8`. The latest verified source revision is `d2b0ab0900b73120bd21e2b6e8e2ea6c662f7a23`; exact-head [Build/Test/Coverage/Pack run #1175](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49468645327) passed on that revision. The two subsequent documentation-only commits (`68a0438` and `a128815`) correct stale checkpoint and StoryBuilder evidence text; their exact-head runs #1178/#1179 are queued and have not yet verified the current HEAD. Both `verify` and `pages-package` succeeded: restore, build, tests/coverage, package audit, quickstart compilation, clean-consumer verification, exact-source Pages validation, embedded 3D scene syntax check, and artifact upload.
 
 - **Package artifact:** `headlessai-package` ID `16845852445`, 159,758 bytes. Verification only; not published.
 - **Pages artifact:** `github-pages` ID `16845194822`, 14,191 bytes. Offline review artifact only; not deployed.
