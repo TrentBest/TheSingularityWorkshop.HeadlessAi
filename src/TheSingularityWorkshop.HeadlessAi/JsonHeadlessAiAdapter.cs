@@ -8,7 +8,7 @@ namespace TheSingularityWorkshop.HeadlessAi;
 /// JSON-focused adapter that keeps provider-specific request shape and response extraction explicit
 /// while handling UTF-8 JSON content and parsing centrally.
 /// </summary>
-public sealed class JsonHeadlessAiAdapter : IHeadlessAiAdapter
+public sealed class JsonHeadlessAiAdapter : IHeadlessAiAdapter, IHeadlessAiAdapterCapabilities
 {
     private readonly Func<HeadlessAiProfile, HeadlessAiInput, JsonNode?> _requestFactory;
     private readonly Func<JsonElement, string> _responseSelector;
@@ -34,6 +34,9 @@ public sealed class JsonHeadlessAiAdapter : IHeadlessAiAdapter
 
     /// <inheritdoc />
     public string Id { get; }
+
+    /// <inheritdoc />
+    public HeadlessAiAdapterCapabilities Capabilities => HeadlessAiAdapterCapabilities.TextInput | HeadlessAiAdapterCapabilities.TextOutput;
 
     /// <inheritdoc />
     public HttpRequestMessage CreateRequest(HeadlessAiProfile profile, HeadlessAiInput input)
