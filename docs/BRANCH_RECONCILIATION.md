@@ -7,64 +7,87 @@
 
 # Branch Reconciliation Ledger
 
-**Audit date:** 2026-12-13 UTC  
+**Audit date:** 2026-12-15 UTC  
 **Repository:** `TrentBest/TheSingularityWorkshop.HeadlessAi`  
-**Policy:** exactly two persistent branches: `development` (active work) and `master` (released baseline, subject to verified package history).  
-**Disposition:** inventory and evidence refresh only. No merge, branch deletion, ref rewrite, release, publication, or deployment performed.
+**Policy:** exactly two persistent branches: `development` (active work) and `master` (immutable published-package baseline, subject to verified package history).  
+**Disposition:** salvage-first reduction plan recorded in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20). No branch has been merged, closed, deleted, or rewritten by this audit.
 
 ## Canonical branch snapshot
 
 | Branch | Current SHA | Role |
 |---|---|---|
-| `development` | `107e7fef68bded67d8280651799a6e553b3b84f2` | Active implementation and documentation |
-| `master` | `0427d4d9040d739c8d1b22cf0a5dd27940ba61a1` | Preserve; do not rewrite or advance automatically |
+| `development` | `83a3794d14e3dd3a98fdbe3a8b90ae4a450c6e31` | Active implementation and documentation |
+| `master` | `6642a80433a06ddc519b3c3149412d9973d9b521` | Preserve; do not rewrite or advance automatically |
 
-The current comparison is **187 commits ahead / 54 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This is a divergence report, not authorization to reconcile the refs. The package's authoritative publication history must be checked before assigning release semantics to either tree.
+The comparison is **428 commits ahead / 56 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Verify authoritative package publication history before assigning release semantics to either tree. Keep `master` untouched.
 
 ## Live branch inventory
 
-There are four persistent branches:
+There are four persistent branches; the target remains exactly two.
 
-| Branch | Current SHA | Open review | Current relationship to development | Disposition |
+| Branch | Current SHA | Open review | Relationship to current development | Initial disposition |
 |---|---|---|---|---|
-| `development` | `107e7fef68bded67d8280651799a6e553b3b84f2` | — | Canonical | Retain |
-| `master` | `0427d4d9040d739c8d1b22cf0a5dd27940ba61a1` | — | 187 ahead / 54 behind | Preserve; owner-controlled |
-| `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | [Draft PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) | Feature branch is 349 commits ahead / 19 behind; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | Preserve for deliberate review; not ready for deletion or blind merge |
-| `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | [Draft PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) | Documentation branch is 8 commits ahead / 19 behind; same merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | Preserve for deliberate review; not ready for deletion or blind merge |
+| `development` | `83a3794d14e3dd3a98fdbe3a8b90ae4a450c6e31` | — | Canonical | **KEEP** |
+| `master` | `6642a80433a06ddc519b3c3149412d9973d9b521` | — | 428 ahead / 56 behind | **PRESERVE**; owner-controlled baseline |
+| `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | [Draft PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) | 349 ahead / 260 behind; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094` | **SALVAGE FIRST** |
+| `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | [Draft PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) | 8 ahead / 260 behind; same merge base | **PRESERVE DOCUMENT, THEN RETIRE** |
 
-Both review branches contain unique work and are open draft PRs. PR #13 contains resumable-turn contracts, provider-response handling, evidence-context types, extensive tests, and a Signal Laboratory experience revision. PR #16 contains the ecosystem adoption assessment. Their divergence from current development means neither is a safe routine merge. Review their unique changes against current source and contracts before any integration decision.
+### PR #13 — resumable agent turns
+
+PR #13 is open, draft, unmerged, and currently not mergeable. It contains 47 changed files (7,448 additions / 363 deletions). Its unique work is substantive:
+
+- bounded one-shot agent-turn contracts and executor;
+- immutable/provenance-bound request snapshots and canonical fingerprints;
+- provider-attributed results and comparison snapshots;
+- versioned binary framing over FSM_Serialization, with bounds, digest, and version validation;
+- accepted-CiAi-report and source-artifact contexts (integrity/candidate binding only; HeadlessAi does not authenticate host acceptance);
+- untrusted operation proposals and branch-name validation;
+- provider-response failure handling and adapter updates;
+- extensive contract, codec, executor, comparison, adapter, and failure tests;
+- resumability documentation, workflow/readiness material, and a Signal Laboratory revision.
+
+**Disposition:** retain the PR and branch temporarily. Review capabilities against current development, current APIs/dependencies, and HeadlessAi's ownership boundary. Extract only still-valid, independently tested slices with exact-head CI. Do not merge or cherry-pick the divergent history wholesale. The salvage inventory and rationale are preserved in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) and [PR #13's branch-reduction comment](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13#issuecomment-7727748512).
+
+### PR #16 — ecosystem adoption assessment
+
+PR #16 is open, draft, and unmerged. Its unique payload is one 338-line document: `docs/ecosystem/HEADLESSAI_ECOSYSTEM_ADOPTION_ASSESSMENT.md`. The assessment is useful as a dated advisory snapshot, with Yes/No/Defer decisions and confidence qualifiers. Preserve its original 2026-11-14 inventory date and metadata/README-based limitations; it is not a fresh audit of 105 repositories.
+
+**Disposition:** preserve and review the document in canonical development without merging the divergent branch history. Once the document is safely retained and issue #20 records the result, close the PR and retire the branch as an explicit final step. The rationale is preserved in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) and [PR #16's branch-reduction comment](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16#issuecomment-7727749109).
 
 ## Exact-head verification
 
-Current canonical `development` head: `107e7fef68bded67d8280651799a6e553b3b84f2`.
+Canonical `development` head at audit time: `83a3794d14e3dd3a98fdbe3a8b90ae4a450c6e31`.
 
-- [Build, Test, Coverage, and Pack — run #993](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49076195877): **PASS**.
-- The workflow's verification and Pages artifact packaging jobs passed.
-- The package was built and audited; a clean .NET 10 consumer restored and built it with zero warnings and zero errors.
-- Package artifact upload succeeded. This is a review artifact, not a publication.
-- NuGet publication was skipped.
-- Public Pages deployment was skipped.
-- [Sith Policy — run #395](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49076195741): **FAIL**, correctly reporting four branches rather than exactly two.
+- [Build, Test, Coverage, and Pack — run #1234](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49491364403): **PASS** on the exact head above.
+- Source verification and Pages package validation passed.
+- Package and Pages outputs are verification artifacts only; no NuGet publication or Pages deployment is implied.
+- Four branches remain, so Sith Policy is correctly non-compliant until the two surplus branches are safely dispositioned.
 
-## Owner-controlled actions
+## ADP Sith Policy
 
-The following branches are **not** marked ready for deletion:
+The repository's `.github/workflows/sith-policy.yml` enumerates the live GitHub branch inventory and passes only when the exact sorted branch set is `development` and `master`. It runs on branch pushes/deletions, on schedule, and by manual dispatch. It reports evidence and fails closed; it does not delete branches.
 
-- `TrentBest/TheSingularityWorkshop.HeadlessAi:feature/resumable-agent-turn-integration`
-- `TrentBest/TheSingularityWorkshop.HeadlessAi:docs/headlessai-ecosystem-adoption-assessment`
+The same exact-two-branch rule is intended to be enforced across the ADP cohort by CiAi as ADP authority. Local repository checks are evidence of each repository's branch state, not substitutes for the central ADP gate. HeadlessAi remains a capability provider and does not own ADP orchestration.
 
-Before any manual deletion, the owner should decide whether to selectively preserve useful work in canonical development, retain a review branch temporarily, or explicitly discard it. Do not merge either full branch snapshot solely to make the branch count green. Do not delete branches, close PRs, rewrite refs, merge, publish, release, or deploy without the corresponding explicit owner authorization.
+## Ordered reduction sequence
 
-## Next reconciliation work
+1. Keep `development` and `master` as the canonical pair; do not rewrite `master`.
+2. Review PR #13's unique source, tests, docs, and Pages changes in bounded slices; retain only what remains correct and belongs to HeadlessAi.
+3. Preserve PR #16's useful assessment as a dated advisory document with its original evidence limitations.
+4. Update [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) with each salvage decision and exact-head validation.
+5. Keep StoryBuilder's destination/route evidence tied to the verified canonical Pages artifact, never to a surplus feature branch.
+6. Close surplus PRs only after their useful content is preserved or explicitly rejected; delete surplus branches only after a fresh inventory and explicit final disposition.
+7. Re-run Sith Policy and verify exactly `development` + `master`.
 
-1. Reconcile PR #13's unique source, tests, docs, and Pages changes in small, source-reviewed slices; do not merge its divergent history wholesale.
-2. Review PR #16's assessment for still-valid recommendations, preserving its advisory status and original audit-date limitations.
-3. Verify package publication history from the authoritative NuGet feed before classifying `master` as a published-package baseline.
-4. Refresh this ledger after every owner-approved branch disposition.
-5. Keep the Sith Policy check fail-closed until the actual branch inventory contains only `master` and `development`.
+## Guardrails
+
+- No blind merge of either divergent branch merely to make the branch count green.
+- No force-push, ref rewrite, merge to `master`, package publication, release, or Pages deployment as part of this plan.
+- No automatic branch deletion. Preserve unique implementation, tests, docs, and the reasoning behind every salvage/rejection.
+- A green Sith check proves only the exact branch inventory, not implementation correctness.
+- Branch cleanup remains a deliberate owner-approved lifecycle operation.
 
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
-
