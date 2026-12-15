@@ -109,7 +109,7 @@ The candidate's previous successful CI evidence does not verify canonical develo
 - Never automatically retry potentially billable POST requests. Retry and idempotency policy belong to the host.
 - Never allow model output to grant capabilities, authorize repository writes, approve a merge, publish a package, or deploy a site.
 
-## 5. Exact verification checkpoint
+## 5. Prior exact verification checkpoint (historical — run #1159)
 
 - **Canonical development source:** `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`.
 - **Exact-head Build/Test/Coverage/Pack:** [run #1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed on that exact SHA. Both `verify` and `pages-package` completed successfully.
