@@ -28,6 +28,7 @@ public sealed class HeadlessAiConfigurationBuilder
     private int _maxResponseBytes = 4 * 1024 * 1024;
     private bool _allowInsecureHttp;
     private IHeadlessAiRequestHeaderProvider? _headerProvider;
+    private IHeadlessAiDiagnostics? _diagnostics;
 
     internal HeadlessAiConfigurationBuilder(string profileId, Uri endpoint, IHeadlessAiAdapter adapter)
     {
@@ -69,6 +70,13 @@ public sealed class HeadlessAiConfigurationBuilder
         return this;
     }
 
+    /// <summary>Sets the optional observer for content-free invocation diagnostics.</summary>
+    public HeadlessAiConfigurationBuilder WithDiagnostics(IHeadlessAiDiagnostics diagnostics)
+    {
+        _diagnostics = diagnostics ?? throw new ArgumentNullException(nameof(diagnostics));
+        return this;
+    }
+
     /// <summary>Sets the per-request timeout. Infinite is permitted explicitly.</summary>
     public HeadlessAiConfigurationBuilder WithTimeout(TimeSpan timeout)
     {
@@ -95,7 +103,7 @@ public sealed class HeadlessAiConfigurationBuilder
     {
         var profile = new HeadlessAiProfile(_profileId, _endpoint, _method, _headers,
             _timeout, _allowInsecureHttp, _settings, _maxResponseBytes);
-        return new HeadlessAiAgentTemplate(profile, _adapter, _headerProvider);
+        return new HeadlessAiAgentTemplate(profile, _adapter, _headerProvider, _diagnostics);
     }
 
     /// <summary>Builds a lightweight caller using the supplied host-owned HTTP transport.</summary>
