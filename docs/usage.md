@@ -146,3 +146,34 @@ These commands verify the repository's code and tests; they do not validate a li
 </p>
 
 <p align="center"><em>The Singularity Workshop — Tools for the curious, the bold, and the systemically inclined.</em><br><strong>Because state shouldn't be a mess.</strong><br><em>And because static boundaries are invitations to cause trouble.</em></p>
+
+
+## Content-free invocation diagnostics
+
+Hosts that need operational visibility can supply an optional `IHeadlessAiDiagnostics` observer. It receives a single immutable diagnostic record after each invocation attempt; it does not receive prompt or response content.
+
+```csharp
+var agent = HeadlessAi.Configure(
+        "research",
+        new Uri("https://api.openai.com/v1/responses"),
+        new OpenAiResponsesAdapter())
+    .WithSetting("model", "your-model")
+    .WithHeaderProvider(new EnvironmentBearerHeaderProvider())
+    .WithDiagnostics(new ConsoleInvocationDiagnostics())
+    .Build(httpClient);
+
+sealed class ConsoleInvocationDiagnostics : IHeadlessAiDiagnostics
+{
+    public void OnInvocationCompleted(HeadlessAiInvocationDiagnostic diagnostic)
+    {
+        Console.WriteLine(
+            $"{diagnostic.CorrelationId} {diagnostic.ProfileId}/{diagnostic.AdapterId} " +
+            $"{diagnostic.Outcome} {diagnostic.Duration.TotalMilliseconds:F0}ms " +
+            $"HTTP={(int?)diagnostic.StatusCode} code={diagnostic.ErrorCode ?? "none"}");
+    }
+}
+```
+
+The diagnostic includes a fresh correlation ID, profile/adapter identifiers, outcome category, elapsed duration, optional HTTP status, and stable error code. It excludes prompts, normalized output, provider error excerpts, endpoint URIs, headers, credentials, and exception messages. Observer exceptions are suppressed so telemetry cannot mask the invocation result. The host owns observer thread safety, persistence, retention, and access control. A correlation ID identifies a local attempt; it is not proof of provider execution or authorization.
+
+See [HeadlessAiInvocationDiagnostic](types/HeadlessAiInvocationDiagnostic.md) and the [provider failure contract](provider-failure-contract.md).
