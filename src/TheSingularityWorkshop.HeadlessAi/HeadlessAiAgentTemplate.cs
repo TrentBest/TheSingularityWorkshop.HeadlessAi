@@ -7,6 +7,7 @@ public sealed class HeadlessAiAgentTemplate
     /// <param name="profile">Reusable endpoint and non-secret provider configuration.</param>
     /// <param name="adapter">Endpoint-specific request and response mapping.</param>
     /// <param name="headerProvider">Optional request-time credential/header resolver.</param>
+    /// <param name="diagnostics">Optional observer for content-free invocation outcomes.</param>
     public HeadlessAiAgentTemplate(HeadlessAiProfile profile, IHeadlessAiAdapter adapter,
         IHeadlessAiRequestHeaderProvider? headerProvider = null, IHeadlessAiDiagnostics? diagnostics = null)
     {
