@@ -9,16 +9,16 @@
 
 ## Current checkpoint — 2026-12-15 UTC
 
-Canonical `development` is at `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`. Exact-head [Build/Test/Coverage/Pack run #1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) completed successfully on that SHA. Both the `verify` and `pages-package` jobs passed, including build, tests, coverage, package audit, quickstart compilation, clean-consumer verification, exact-source Pages validation, and artifact upload.
+Canonical `development` is at `8f05f4c1e553da075109a3dc407d7f5a17df3262`. Exact-head [Build/Test/Coverage/Pack run #1163](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49459034101) passed on this SHA. The `verify` and `pages-package` jobs both succeeded: restore, build, tests/coverage, package audit, quickstart compilation, clean-consumer verification, exact-source Pages validation, embedded 3D scene syntax check, and artifact upload.
 
-- **Package artifact:** `headlessai-package` ID `16831484563`, 159,956 bytes, SHA-256 `b30182b9574f05368490b8cb11a529a1922c846b669e41877d9780c380ea8e74`. Verification artifact only; not published.
-- **Pages artifact:** `github-pages` ID `16831008471`, 14,091 bytes, SHA-256 `eb1284032dde91341b72caa93425dff80aad0ce15da2b405ef103133ee91bfc1`. The ZIP and nested TAR were inspected; `build.json` and `experience.json` both identify source SHA `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`, run `49434702033`, and destination `headlessai-signal-laboratory`.
-- **Security:** endpoint-query validation rejects normalized provider credential aliases including `x-api-key`, `x-goog-api-key`, Azure `Ocp-Apim-Subscription-Key` / `subscription_key`, and `x-amz-security-token`, alongside generic key/token, AWS signature/credential, access-token, and secret forms. The Azure normalization correction is included in the verified source history.
-- **Sith Policy:** [run #563](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434701589) fails closed because four branches remain: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. The two surplus branches require owner disposition; none were deleted.
-- **PR #13:** remains open/draft/unmerged and divergent. 2026-12-15 live comparison is 349 commits ahead / 187 behind; do not merge wholesale. Continue selective contract review.
-- **Publication/deployment:** `publish_nuget` and `pages-deploy` were skipped. The Pages artifact is an offline review build, not a public deployment. No merge, release, NuGet publication, Pages deployment, or branch deletion is claimed.
+- **Package artifact:** `headlessai-package` ID `16840633601`, 159,280 bytes, SHA-256 `553f8b7bd31793c1e840ac8208078ecc84ab9b4914f3b0207252bdf44646634f`. Verification only; not published.
+- **Pages artifact:** `github-pages` ID `16841831621`, 14,192 bytes, SHA-256 `5eac9d46525531f25f513e6bd22848722947c48e54ab4818b750332aacb8b4f7`. Offline review artifact only; not deployed.
+- **Sith Policy:** [run #567](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49459033693) fails closed because four branches remain: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. The two surplus branches require owner disposition; none were deleted.
+- **PR #13:** open/draft/unmerged and divergent. The live compare checked 2026-12-15 is 349 commits ahead / 189 behind; merge base remains `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. Do not merge wholesale; continue selective contract review.
+- **Publication/deployment:** `publish_nuget` and `pages-deploy` were skipped. The Pages artifact is not a public deployment. No merge, release, NuGet publication, Pages deployment, or branch deletion is claimed.
 
-The exact-head run verifies this source revision and its generated artifacts. It does not establish live-provider behavior, browser/device acceptance, public-route availability, or release approval.
+The exact-head run verifies the current source revision and generated artifacts. It does not establish live-provider behavior, browser/device acceptance, public-route availability, or release approval.
+
 **Purpose:** define the full domain HeadlessAi should own inside the Workshop, distinguish implemented behavior from proposed capability, and make every public promise traceable to source, tests, and exact-head CI evidence. This is an engineering plan, not a claim that every target capability is complete.
 
 ## 1. Domain definition
