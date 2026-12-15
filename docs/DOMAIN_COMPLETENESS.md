@@ -35,6 +35,7 @@ For the Workshop ADP, HeadlessAi's intended extension is a **bounded, provenance
 |---|---|---|
 | Profile | Immutable endpoint URI, HTTP method, headers, timeout, response bound, non-secret protocol settings | Not a secret vault, endpoint allowlist, or trust decision |
 | Adapter | Maps normalized input to one explicit endpoint protocol and extracts normalized response content/metadata | Not universal provider equivalence |
+| Adapter capabilities | Optional, explicit flags for text, streaming, multimodal, structured output, and native tool-call representation | Describes adapter contract only; current built-ins declare text input/output; no tool execution or provider-wide guarantee |
 | Header provider | Resolves request-time headers through a host-supplied provider | Host owns secret storage, rotation authority, and authorization |
 | Template | Reusable profile + adapter + optional header provider | Configuration, not a running autonomous agent |
 | Agent | Sends one invocation through host-injected HTTP transport | Not a thread, model, memory, or permission grant |
