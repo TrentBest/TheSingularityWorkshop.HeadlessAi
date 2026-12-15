@@ -9,12 +9,12 @@
 
 ## Current checkpoint — 2026-12-15 UTC
 
-Canonical `development` is at `37a3d187a5317f3b9e555242431cdaab0b2aa1c6`. Exact-head [Build/Test/Coverage/Pack run #1169](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49460403116) passed. Both `verify` and `pages-package` succeeded, including build, tests/coverage, package audit, quickstart compilation, clean-consumer verification, exact-source Pages validation, embedded 3D scene syntax check, and artifact upload.
+Canonical `development` is at `5cd10c30772a6968da2f66b754b0600e4e4d6fb1`. Exact-head [Build/Test/Coverage/Pack run #1171](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49462732172) passed. Both `verify` and `pages-package` succeeded, including build, tests/coverage, package audit, quickstart compilation, clean-consumer verification, exact-source Pages validation, embedded 3D scene syntax check, and artifact upload.
 
-- Package artifact: `headlessai-package` ID `16843280407`, 159,659 bytes; SHA-256 `c187c03ec8f06de4ff2e69018e0dc24b6fb9c4081601f7dd4fa6e92f4bf025ab`. Verification only, not published.
-- Pages artifact: `github-pages` ID `16842892135`, 14,189 bytes; SHA-256 `da63631c57fb0e65ceedf2f70aaa64fb2614264b278a7c45546fcb98d534e27c`. Offline review artifact only, not deployed.
-- Sith Policy [run #573](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49460402559) fails closed on four branches: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. No branch was deleted.
-- PR #13 remains open/unmerged and divergent: 349 commits ahead and 195 behind; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. See the live [compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). Do not merge wholesale.
+- Package artifact: `headlessai-package` ID `16844253616`, 159,689 bytes; SHA-256 `8e348b119c7ac06fccbfdf2e5279a0be8592d8981a8876caef073a297b4fffa4`. Verification only, not published.
+- Pages artifact: `github-pages` ID `16844390935`, 14,087 bytes; SHA-256 `108bed0a5782b4f1fa4b573e901354b5a1f920cc3cf2f946742a8f68f1f61c40`. Offline review artifact only, not deployed.
+- Sith Policy [run #575](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49462731907) fails closed on four branches: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. No branch was deleted.
+- PR #13 remains open/draft/unmerged and divergent: 349 commits ahead and 197 behind; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. See the live [compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). Do not merge wholesale.
 - `publish_nuget` and `pages-deploy` were skipped. No release or public deployment is claimed; browser/device acceptance and independent public-route observation remain outstanding.
 
 The canonical public route remains unset and readiness remains partial. Preserve owner-controlled branch, merge, release, publication, and deployment gates.
