@@ -68,7 +68,7 @@ Sith Policy [run #643](https://github.com/TrentBest/TheSingularityWorkshop.Headl
 
 ### PR #13 — resumable agent-turn contracts
 
-[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. Its head is `c8d4002d17754f9c68331d4c8042c08109a97168`; GitHub compare checked 2026-12-15 confirms a divergent history with 349 candidate-only commits; the behind count is intentionally treated as volatile as `development` advances; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). The PR is not mergeable. Its description's earlier 319/0 comparison is stale. The candidate changes 47 files (+7,448 / -363).
+[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. Its head is `c8d4002d17754f9c68331d4c8042c08109a97168`; GitHub compare checked 2026-12-16 confirms a divergent history with 349 candidate-only commits and 264 commits behind current development; the behind count is intentionally treated as volatile as `development` advances; merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. See the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). The PR is not mergeable. Its description's earlier 319/0 comparison is stale. The candidate changes 47 files (+7,448 / -363).
 
 The candidate introduces a substantial, separately testable domain. A narrow provider-neutral request snapshot now exists on canonical development; the remaining envelope, executor, attributed result, evidence contexts, comparison, and binary framing are still candidate-only:
 
@@ -82,11 +82,15 @@ The candidate introduces a substantial, separately testable domain. A narrow pro
 
 **Do not merge the PR wholesale.** Review each contract and its tests against the current core. In particular, the binary codec introduces a compile-time `FSM_Serialization` dependency and the candidate workflow uses a separate development-source checkout plus an exact published-package verification path. Confirm that the dependency is approved, correctly versioned, and consistent with the Workshop package publication cascade before integrating it. The host must remain the authority for accepting CI evidence; a HeadlessAi value object can validate structure and binding but cannot authenticate the provider's verdict.
 
-The candidate's historical passing checks do not verify current development and do not authorize integration.
+The candidate's historical passing checks do not verify current development and do not authorize integration. A further hard blocker is that `AuthorizedBranch` requires a candidate feature ref, which conflicts with Sith's exact-two-branch model. Refactor provenance to immutable commit identities and host-verified ref facts without requiring HeadlessAi or the host to create a third persistent Git branch. The generic operation-proposal type also overlaps CommandAi's ownership, and the binary codec introduces an unapproved `FSM_Serialization` dependency.
+
+### PR #21 — read-only Sith evaluator
+
+[PR #21](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/21) is draft/open and changes `.github/workflows/sith-policy.yml` from `contents: write` to `contents: read`, removes the generated-evidence commit/push path, and retains JSON/SVG evidence as a 30-day Actions artifact even on failed evaluations. This protects immutable `master` from cleanup-triggered writes. Its exact-head Build/Test/Coverage/Pack run [#49494213371](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494213371) passed, but that run exercised the build workflow, not the modified Sith workflow. The PR's Sith workflow still needs an exact-head execution and artifact review before it can be considered validated. Do not merge, deploy, publish, or delete the temporary branch as part of this review.
 
 ### PR #16 — ecosystem adoption assessment
 
-[PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) is a draft/open documentation candidate. Its recommendations are advisory. It does not authorize changes to consumer repositories or new package dependencies.
+[PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) is closed as superseded, not merged. Its unique dated assessment is preserved in canonical development at `docs/ecosystem/HEADLESSAI_ECOSYSTEM_ADOPTION_ASSESSMENT.md`; the surplus branch is ready for owner deletion. Its recommendations remain advisory and do not authorize changes to consumer repositories or new package dependencies.
 
 ## Prior implementation checkpoint (historical — run #1159)
 
