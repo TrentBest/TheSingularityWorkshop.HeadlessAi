@@ -7,15 +7,15 @@
 
 # Alpha Readiness — HeadlessAi
 
-## Current checkpoint — 2026-12-15 UTC
+## Current checkpoint — 2026-12-16 UTC
 
-Canonical `development` is at `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`. Exact-head [Build, Test, Coverage, and Pack run #1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033) passed. Both the verification and Pages packaging jobs succeeded, including package audit, quickstart compilation, clean-consumer verification, exact-source Pages validation, and artifact upload.
+Canonical `development` is at `5d77fef55885837c5717f4353a87738e495b874b`. Exact-head [Build, Test, Coverage, and Pack run #1262](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49716381927) passed, including restore/build, tests/coverage, NuGet pack/archive audit, quickstart compilation against the packed package, clean-consumer verification, and Signal Laboratory Pages artifact validation.
 
-- Package artifact `16831484563` is a 159,956-byte verification artifact; SHA-256 `b30182b9574f05368490b8cb11a529a1922c846b669e41877d9780c380ea8e74`. It was not published.
-- Pages artifact `16831008471` is 14,091 bytes; SHA-256 `eb1284032dde91341b72caa93425dff80aad0ce15da2b405ef103133ee91bfc1`. The ZIP and nested TAR were inspected; embedded `build.json` and `experience.json` match source SHA `78a6ba2e365edb56ff27e9d6a949fb968198e6e0` and run `49434702033`. This is an offline review artifact, not a public deployment.
-- Credential-bearing endpoint query aliases include generic key/token/secret forms, `x-api-key`, `x-goog-api-key`, Azure subscription-key forms, and AWS security-token/signature/credential forms; validation uses bounded decoding and normalization.
-- Sith Policy [run #563](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434701589) fails closed on four branches. The two surplus branches remain owner-controlled and were not deleted.
-- PR #13 remains draft/open/unmerged and divergent (349 ahead / 185 behind); do not merge wholesale.
+- Package artifact [16962840662](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49716381927) is a 184,721-byte verification artifact; it was not published.
+- Pages artifact [16962232139](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49716381927) is a 14,593-byte offline review artifact; deployment was skipped.
+- The current source includes typed optional HTTP `Retry-After` metadata on `HeadlessAiHttpException`; the 429 regression verifies a 30-second delta and exactly one provider invocation. The host retains all retry decisions.
+- Development Sith Policy [run #49716381664](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49716381664) fails closed on five live branches. PR #21's separate read-only workflow passed its intended behavioral test: exact-head [run #49695875661](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695875661) failed on the five-branch inventory while successfully uploading inspectable evidence artifact [16954386159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695875661). This is not Sith compliance.
+- PR #13 remains draft/open/unmerged and divergent (349 ahead / 284 behind); do not merge wholesale.
 - NuGet publication and Pages deployment were skipped. Browser/device acceptance and independent public-route observation remain open. Readiness remains `partial` and `canonicalRoute: null`.
 
 A passing verification run and review artifacts are not release or deployment approval.
@@ -23,17 +23,15 @@ A passing verification run and review artifacts are not release or deployment ap
 
 
 
-## Current development checkpoint — 2026-12-15 UTC
+## Current development checkpoint — 2026-12-16 UTC
 
-The verified implementation source is `78a6ba2e365edb56ff27e9d6a949fb968198e6e0`, validated by exact-head [Build, Test, Coverage, and Pack run #1159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49434702033). The verification and Pages packaging jobs passed. The package artifact and offline Pages artifact were inspected; the latter's ZIP and nested TAR contain provenance records matching the exact source SHA and run ID. Neither artifact is a published package or public deployment.
+The verified implementation and Pages candidate is `c8ecfdc20d2b3d09d1406cb8a031358bb277613d`, validated by exact-head [run #1259](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695827339). The latest canonical development source `5d77fef55885837c5717f4353a87738e495b874b` adds two documentation-only commits and passed exact-head [run #1262](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49716381927). The package and offline Pages artifacts from #1262 were uploaded for review; neither is a published package or public deployment.
 
-The profile security boundary rejects credential-bearing query aliases after separator normalization and up to eight percent-decoding passes, and rejects ambiguous excessive nesting. Regression coverage includes API-key, Google API-key, Azure subscription-key, AWS security-token/signature, access-token, and over-limit nesting cases. The Azure alias normalization correction is included in the verified source history.
+The profile security boundary rejects credential-bearing query aliases after separator normalization and up to eight percent-decoding passes, and rejects ambiguous excessive nesting. The built-in OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters remain text-oriented. They reject non-completed/refusal/tool-action outcomes and malformed response shapes rather than treating partial text as a successful answer. The Signal Laboratory shows protocol-specific deterministic fixtures and the host-authority boundary; it remains offline and does not call live providers or execute tools.
 
-The built-in OpenAI Responses, Gemini generateContent, and Anthropic Messages adapters remain text-oriented. They reject non-completed/refusal/tool-action outcomes and malformed response shapes rather than treating partial text as a successful answer. The Signal Laboratory shows protocol-specific deterministic fixtures and the host-authority boundary; it remains offline and does not call live providers or execute tools.
+PR #13 remains a separate draft candidate, 349 commits ahead and 284 behind, with divergent history. Continue selective review rather than wholesale integration. StoryBuilder issue #26 has the latest exact-head evidence handoff; its destination register and roster still need refresh from the #1259 implementation/Pages artifact and #1262 documentation checkpoint. Readiness remains `partial` and `canonicalRoute: null` pending browser/device review, separately authorized deployment, and independent public-route observation.
 
-PR #13 remains a separate draft candidate, 349 commits ahead and 185 behind, with divergent history. Continue selective review rather than wholesale integration. StoryBuilder issue #26 received the latest exact-head artifact evidence and a request to refresh its destination record and roster in [comment #7720424264](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7720424264). Readiness remains `partial` and `canonicalRoute: null` pending browser/device review, separately authorized deployment, and independent public-route observation.
-
-Sith Policy still fails closed because four branches remain. No merge, NuGet publication, public Pages deployment, PR merge, or branch deletion was performed.
+Sith Policy still fails closed because five branches remain. PR #21's read-only workflow correctly uploads evidence on a non-compliant inventory but remains draft/open/unmerged. No merge, NuGet publication, public Pages deployment, PR merge, or branch deletion was performed.
 
 ## Release ambition
 
