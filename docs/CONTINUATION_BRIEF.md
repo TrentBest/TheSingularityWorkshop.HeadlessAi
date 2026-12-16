@@ -7,19 +7,20 @@
 
 # Continuation Brief — HeadlessAi
 
-## Current checkpoint — 2026-12-15 UTC
+## Current checkpoint — 2026-12-16 UTC
 
-Exact-head Build/Test/Coverage/Pack run [#1228](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49490885307) passed on `5f51978009c5958a09117096eb01d55bb7d6fd40`. Both `verify` and `pages-package` passed: build, tests/coverage, package audit, quickstart compilation, clean-consumer verification, six-beat Signal Laboratory validation, and embedded scene syntax validation.
+Canonical `development` is `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77`. Exact-head Build/Test/Coverage/Pack [run #1238](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879) passed `verify` and `pages-package`: build, tests/coverage, package audit, quickstart compilation, clean-consumer verification, six-beat Signal Laboratory checks, and embedded scene syntax validation.
 
-- **Package artifact:** `headlessai-package` ID `16855078537` (168,278 bytes); verified, not published.
-- **Pages artifact:** `github-pages` ID `16854893657` (14,644 bytes); offline review only, not deployed.
-- **Invocation diagnostics:** verified optional content-free observer with correlation ID, profile/adapter IDs, outcome, duration, optional HTTP status, and stable error code. Tests cover success, HTTP failure, malformed provider response, timeout, caller cancellation, transport failure, and observer failure. No prompt/response content, endpoint URI, headers, credentials, or exception messages are exposed.
-- **Sith Policy:** [run #632](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49490884898) fails closed because four branches remain: `development`, `master`, `docs/headlessai-ecosystem-adoption-assessment`, and `feature/resumable-agent-turn-integration`. No branch was deleted.
-- **PR #13:** open/draft/unmerged and divergent. Keep resumable-turn contracts separate from canonical development; do not merge wholesale.
-- **StoryBuilder:** the six-beat diagnostics-enhanced `headlessai-signal-laboratory` artifact is ready for evidence reconciliation. Preserve `canonicalRoute: null` and readiness `partial` until authorized deployment, browser/device acceptance, and independent public-route observation.
-- **Publication/deployment:** NuGet publication and Pages deployment were skipped. No merge, release, package publication, Pages deployment, or branch deletion is claimed.
+- **Package artifact:** [16856084130](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879), verification only; not published.
+- **Pages artifact:** [16856323336](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879), offline review only; not deployed.
+- **Canonical capabilities:** immutable provider-neutral request snapshots, explicit adapter capability declarations, and optional content-free invocation diagnostics are implemented. Diagnostics tests cover success, HTTP failure, malformed provider response, timeout, caller cancellation, transport failure, and observer failure.
+- **Sith Policy:** [run #643](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494140185) fails closed on five live branches. PR #21 proposes the read-only evaluator fix; its exact-head build/test/pack run [#49494213371](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494213371) passed, but the modified Sith workflow itself has not yet been executed.
+- **Branches:** keep `development` and immutable `master`; retain `feature/resumable-agent-turn-integration` for selective salvage; the closed-PR assessment branch is ready for owner deletion; retain temporary `fix/sith-policy-preserve-master` until PR #21 is resolved.
+- **PR #13:** open/draft/unmerged; 349 commits ahead and 264 behind current development. Do not merge wholesale. Its branch-specific candidate model must be reconciled with Sith's exact-two-branch rule before any turn contract is adopted.
+- **StoryBuilder:** `headlessai-signal-laboratory` remains partial with `canonicalRoute: null`. The six-beat exhibit is an offline teaching fixture, not live provider traffic or a deployed public route. StoryBuilder registry reconciliation, browser/device acceptance, authorized deployment, and independent public-route observation remain outstanding.
+- **Publication/deployment:** NuGet publication and Pages deployment were skipped. No merge, release, publication, deployment, or branch deletion is claimed.
 
-Exact-head CI does not establish live-provider behavior, browser/device acceptance, public-route availability, or release approval. Preserve owner-controlled branch, merge, release, publication, and deployment gates.
+Exact-head CI is not proof of live-provider behavior, browser/device acceptance, public-route availability, or release approval. Preserve owner-controlled branch, merge, release, publication, and deployment gates.
 
 ## Mission and domain
 
