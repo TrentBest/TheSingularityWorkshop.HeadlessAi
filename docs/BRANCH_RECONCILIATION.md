@@ -16,10 +16,10 @@
 
 | Branch | Current SHA | Role |
 |---|---|---|
-| `development` | `802d07b6a7f598dc0a6d3353591c264ccb0bf7a1` | Active implementation and documentation |
+| `development` | `59a73a8355fb1dc6ffb52af5f06104d599df77b4` | Active implementation and documentation |
 | `master` | `01ce4ab8774c1cc1eb2f9cd5f54999dba3872a3e` | Preserve as immutable published-package baseline; no rewrite |
 
-The comparison is **446 commits ahead / 57 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Keep `master` untouched.
+The comparison is **449 commits ahead / 57 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Keep `master` untouched.
 
 ## Live branch inventory
 
@@ -63,12 +63,12 @@ PR #16 is closed as superseded (not merged). Its unique payload was one 338-line
 
 ## Exact-head verification
 
-Last fully verified `development` source: `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77`. Current development head: `802d07b6a7f598dc0a6d3353591c264ccb0bf7a1`.
+Last fully verified `development` source: `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77`. Current development head: `59a73a8355fb1dc6ffb52af5f06104d599df77b4`.
 
-- [Build, Test, Coverage, and Pack — run #1238](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879): **PASS** on the last verified source `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77`; both `verify` and `pages-package` succeeded. Current head `802d07b6a7f598dc0a6d3353591c264ccb0bf7a1` run [#49695483702](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695483702) is queued; do not mark current code/docs validated yet.
+- [Build, Test, Coverage, and Pack — run #1238](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879): **PASS** on the last verified source `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77`; both `verify` and `pages-package` succeeded. Current head `59a73a8355fb1dc6ffb52af5f06104d599df77b4` requires a fresh exact-head Build/Test/Coverage/Pack run after this documentation synchronization; do not mark current code/docs validated yet.
 - Package artifact [16856084130](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879) and Pages artifact [16856323336](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879) are review/verification artifacts only. NuGet publication and Pages deployment were skipped.
 - [Sith Policy run #643](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494140185): **FAIL** on five branches, as required by the fail-closed exact-pair check. It ran the current development workflow, not the modified PR #21 workflow.
-- PR #21 exact-head [Build/Test/Coverage/Pack run](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494213371) passed. This is not a Sith workflow execution; latest PR #21 Sith run [#49695545261](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695545261) is pending; no evidence artifact has yet been observed.
+- PR #21 exact-head [Build/Test/Coverage/Pack run](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494213371) passed. This is not a Sith workflow execution; latest PR #21 Sith run [#49695545261](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695545261) was cancelled before a job started when a newer development push superseded it; re-trigger after this final documentation synchronization.
 
 ## ADP Sith Policy
 
