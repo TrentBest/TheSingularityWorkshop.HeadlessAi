@@ -9,14 +9,14 @@
 
 ## Current checkpoint — 2026-12-16 UTC
 
-Canonical `development` is `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77`. Exact-head Build/Test/Coverage/Pack [run #1238](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879) passed `verify` and `pages-package`: build, tests/coverage, package audit, quickstart compilation, clean-consumer verification, six-beat Signal Laboratory checks, and embedded scene syntax validation.
+Last fully verified source baseline is `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77`; exact-head Build/Test/Coverage/Pack [run #1238](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879) passed `verify` and `pages-package`. Current development head is `802d07b6a7f598dc0a6d3353591c264ccb0bf7a1`; exact-head run [#49695483702](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695483702) is queued, so the latest Retry-After implementation and documentation changes remain unverified.
 
 - **Package artifact:** [16856084130](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879), verification only; not published.
 - **Pages artifact:** [16856323336](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879), offline review only; not deployed.
 - **Canonical capabilities:** immutable provider-neutral request snapshots, explicit adapter capability declarations, and optional content-free invocation diagnostics are implemented. Diagnostics tests cover success, HTTP failure, malformed provider response, timeout, caller cancellation, transport failure, and observer failure.
 - **Sith Policy:** [run #643](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494140185) fails closed on five live branches. PR #21 proposes the read-only evaluator fix; its exact-head build/test/pack run [#49494213371](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494213371) passed, but the modified Sith workflow itself has not yet been executed.
 - **Branches:** keep `development` and immutable `master`; retain `feature/resumable-agent-turn-integration` for selective salvage; the closed-PR assessment branch is ready for owner deletion; retain temporary `fix/sith-policy-preserve-master` until PR #21 is resolved.
-- **PR #13:** open/draft/unmerged; 349 commits ahead and 264 behind current development. Do not merge wholesale. Its branch-specific candidate model must be reconciled with Sith's exact-two-branch rule before any turn contract is adopted.
+- **PR #13:** open/draft/unmerged; 349 commits ahead and 278 behind current development. Do not merge wholesale. Its branch-specific candidate model must be reconciled with Sith's exact-two-branch rule before any turn contract is adopted.
 - **StoryBuilder:** `headlessai-signal-laboratory` remains partial with `canonicalRoute: null`. The six-beat exhibit is an offline teaching fixture, not live provider traffic or a deployed public route. StoryBuilder registry reconciliation, browser/device acceptance, authorized deployment, and independent public-route observation remain outstanding.
 - **Publication/deployment:** NuGet publication and Pages deployment were skipped. No merge, release, publication, deployment, or branch deletion is claimed.
 
@@ -56,13 +56,13 @@ Canonical implementation work is on `development`; Sith requires exactly `develo
 
 Live inventory checked 2026-12-16:
 
-- `development`: `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77` — canonical active implementation.
+- `development`: `802d07b6a7f598dc0a6d3353591c264ccb0bf7a1` — canonical active implementation; exact-head CI is queued.
 - `master`: `01ce4ab8774c1cc1eb2f9cd5f54999dba3872a3e` — immutable published-package baseline; do not rewrite.
 - `feature/resumable-agent-turn-integration`: `c8d4002d17754f9c68331d4c8042c08109a97168` — PR #13, salvage first.
 - `docs/headlessai-ecosystem-adoption-assessment`: `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` — PR #16 closed; unique document preserved; branch ready for owner deletion.
-- `fix/sith-policy-preserve-master`: `1f477b26d94ac0d3a462df4835d902daf8ce6119` — temporary PR #21 branch; retain until the read-only workflow fix is resolved.
+- `fix/sith-policy-preserve-master`: `495bf92e528436f11789269736108e7e60272d2e` — temporary PR #21 branch; retain until the read-only workflow fix is resolved.
 
-Sith Policy [run #643](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494140185) fails closed on five refs. PR #21 removes write permission and the generated-evidence push to protect immutable `master`; its exact-head build/test/pack run passed, but its Sith workflow has not yet been executed. The [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration) reports PR #13 as divergent: 349 candidate-only commits, 264 behind, merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. Do not merge wholesale. Preserve candidate-only work while validating each slice against current APIs, ownership, dependency policy, and Sith's permanent branch model.
+Sith Policy [run #643](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494140185) fails closed on five refs. PR #21 removes write permission and the generated-evidence push to protect immutable `master`; its exact-head build/test/pack run passed, but its latest exact-head Sith run [#49695545261](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695545261) is pending; no evidence artifact has yet been inspected. The [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration) reports PR #13 as divergent: 349 candidate-only commits, 264 behind, merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. Do not merge wholesale. Preserve candidate-only work while validating each slice against current APIs, ownership, dependency policy, and Sith's permanent branch model.
 
 ## Open review candidates
 
