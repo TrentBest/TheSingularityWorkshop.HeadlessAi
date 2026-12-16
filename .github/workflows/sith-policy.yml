@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  # This evaluator is read-only; failed checks never write branch evidence to master.
+  # Read-only evidence check: never commit or push generated policy state to either permanent branch.
   contents: read
 
 concurrency:
