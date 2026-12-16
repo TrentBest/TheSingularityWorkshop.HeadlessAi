@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  # Branch inventory is evidence-only; even failed evaluations must never write to master.
+  # This evaluator is read-only; failed checks never write branch evidence to master.
   contents: read
 
 concurrency:
