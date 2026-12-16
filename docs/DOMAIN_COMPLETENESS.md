@@ -81,7 +81,7 @@ The canonical implementation remains `development`; PR #13 is separate and unmer
 
 ## 3. PR #13 selective reconciliation
 
-[PR #13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. It contains 47 changed files and is substantially divergent from canonical development. GitHub's 2026-12-14 comparison observed 349 candidate-only commits and a divergent history; the behind count changes as `development` advances. The [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration) is authoritative. The PR description's historical 319/0 figures are stale. Do not merge the candidate wholesale.
+[PR #13 — Integrate v1 resumable agent-turn contracts](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) is draft/open and is not canonical development. It contains 47 changed files and is substantially divergent from canonical development. GitHub's 2026-12-16 comparison reports 349 candidate-only commits and 264 commits behind current `development`; the live compare remains authoritative as the branch advances. The [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration) is authoritative. The PR description's historical 319/0 figures are stale. Do not merge the candidate wholesale.
 
 The candidate contains useful work to review in independently testable slices:
 
@@ -91,6 +91,8 @@ The candidate contains useful work to review in independently testable slices:
 4. Opaque host-accepted CiAi report and source-artifact context.
 5. Provider comparison snapshots and bounded binary framing.
 6. Deterministic tests and source-grounded documentation.
+
+A third hard blocker is the candidate envelope's required `AuthorizedBranch` feature ref: this would require a third Git branch during candidate work and conflicts with Sith's permanent exact-two-branch policy. Any resumable-turn design adopted here must bind immutable commit identities and rely on host-verified ref facts without requiring branch creation.
 
 Two explicit integration gates remain:
 
