@@ -9,11 +9,12 @@
     "development",
     "docs/headlessai-ecosystem-adoption-assessment",
     "feature/resumable-agent-turn-integration",
+    "fix/sith-policy-preserve-master",
     "master"
   ],
-  "branch_count": 4,
+  "branch_count": 5,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-14T20:56:10Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49390710596",
-  "triggering_commit": "f378f920249c43620b138a746a6ccdcc352c605e"
+  "evaluated_at": "2026-12-16T00:24:41Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49683057465",
+  "triggering_commit": "6642a80433a06ddc519b3c3149412d9973d9b521"
 }
