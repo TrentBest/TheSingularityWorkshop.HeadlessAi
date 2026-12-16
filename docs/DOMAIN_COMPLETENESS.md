@@ -19,7 +19,7 @@ PR #21 is draft/open and changes the local Sith workflow to read-only evidence a
 
 StoryBuilder's `headlessai-signal-laboratory` destination remains partial with `canonicalRoute: null`. The six-beat first-person scene is an offline teaching fixture, not live provider traffic or a deployed public route. Browser/device acceptance, StoryBuilder registry reconciliation, separately authorized deployment, and independent public-route observation remain outstanding.
 
-**Purpose:** define the full domain HeadlessAi should own inside the Workshop, distinguish implemented behavior from proposed capability, and make every public promise traceable to source, tests, and exact-head CI evidence. This is an engineering plan, not a claim that every target capability is complete. define the full domain HeadlessAi should own inside the Workshop, distinguish implemented behavior from proposed capability, and make every public promise traceable to source, tests, and exact-head CI evidence. This is an engineering plan, not a claim that every target capability is complete.
+**Purpose:** define the full domain HeadlessAi should own inside the Workshop, distinguish implemented behavior from proposed capability, and make every public promise traceable to source, tests, and exact-head CI evidence. This is an engineering plan, not a claim that every target capability is complete.
 
 ## 1. Domain definition
 
