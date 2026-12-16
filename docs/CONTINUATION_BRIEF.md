@@ -52,16 +52,17 @@ The current provider adapters are text-oriented and fail closed on incomplete/re
 
 ## Repository and branch posture
 
-Canonical implementation work is on `development`. The permanent branch model is exactly `development` and `master`.
+Canonical implementation work is on `development`; Sith requires exactly `development` and `master`.
 
-Current observed branch inventory (checked 2026-12-15; branch names and candidate heads):
+Live inventory checked 2026-12-16:
 
-- `development`: canonical active implementation and documentation branch.
-- `master`: retained as the immutable published-package branch; no write or merge performed.
-- `feature/resumable-agent-turn-integration`: candidate head `c8d4002d17754f9c68331d4c8042c08109a97168`.
-- `docs/headlessai-ecosystem-adoption-assessment`: surplus documentation branch; owner disposition remains outstanding.
+- `development`: `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77` — canonical active implementation.
+- `master`: `01ce4ab8774c1cc1eb2f9cd5f54999dba3872a3e` — immutable published-package baseline; do not rewrite.
+- `feature/resumable-agent-turn-integration`: `c8d4002d17754f9c68331d4c8042c08109a97168` — PR #13, salvage first.
+- `docs/headlessai-ecosystem-adoption-assessment`: `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` — PR #16 closed; unique document preserved; branch ready for owner deletion.
+- `fix/sith-policy-preserve-master`: `1f477b26d94ac0d3a462df4835d902daf8ce6119` — temporary PR #21 branch; retain until the read-only workflow fix is resolved.
 
-Sith Policy [run #579](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49468644829) fails closed because four branches remain. The live inventory is exactly the four names above. Both surplus branches require owner disposition; no branch was deleted. The compare from `development` to the resumable-turn feature branch is divergent with 349 candidate-only commits and 197 commits behind at the latest observed comparison; the behind count will change as `development` advances. Use the [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration). Do not merge the candidate wholesale. Preserve both surplus branches for owner review; do not delete or merge them autonomously.
+Sith Policy [run #643](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494140185) fails closed on five refs. PR #21 removes write permission and the generated-evidence push to protect immutable `master`; its exact-head build/test/pack run passed, but its Sith workflow has not yet been executed. The [live compare](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/compare/development...feature/resumable-agent-turn-integration) reports PR #13 as divergent: 349 candidate-only commits, 264 behind, merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. Do not merge wholesale. Preserve candidate-only work while validating each slice against current APIs, ownership, dependency policy, and Sith's permanent branch model.
 
 ## Open review candidates
 
