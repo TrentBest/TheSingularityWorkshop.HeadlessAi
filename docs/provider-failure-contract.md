@@ -35,11 +35,13 @@ The broader invocation contract also distinguishes important operational cases:
 - **Caller cancellation:** preserve the caller's cancellation signal; do not reinterpret it as a provider answer.
 - **Profile timeout:** surface timeout as a timeout failure rather than successful empty output.
 - **Transport failure:** allow `HttpRequestException` to propagate so the host can distinguish network failure from an HTTP response.
-- **Non-success HTTP status:** surface `HeadlessAiHttpException` with a bounded response excerpt. The excerpt is limited to 2048 bytes and can still contain sensitive provider text; redact it before persistence.
+- **Non-success HTTP status:** surface `HeadlessAiHttpException` with a bounded response excerpt and optional typed `RetryAfter` metadata copied from the HTTP `Retry-After` response header. The excerpt is limited to 2048 bytes and can still contain sensitive provider text; redact it before persistence. `RetryAfter` is server guidance only: HeadlessAi never sleeps or retries automatically, and the host still owns idempotency, deadlines, budgets, and the decision to repeat a request.
 - **Response too large:** enforce the configured `MaxResponseBytes` limit rather than buffering an unbounded successful body.
 - **Invalid configuration:** reject unusable profile settings before relying on a remote endpoint. Missing required settings and malformed typed settings fail during request construction with an `ArgumentException` that identifies the profile and setting; malformed values are not sent to the provider.
 
 Callers should handle failures at the host boundary, where they can decide whether to report, retry, abandon, or request human intervention. Do not automatically retry billable POST operations without a policy that accounts for idempotency, possible duplicate charges, cancellation, and partial results.
+
+`HeadlessAiHttpException.RetryAfter` preserves the endpoint's optional `Retry-After` delta or date value for host policy. It is deliberately not a retry command. A regression fixture verifies that a 429 response exposes the 30-second delta and that the agent performs exactly one HTTP attempt. The original three-argument exception constructor remains available for source/binary API compatibility.
 
 ## Recommended host handling
 
@@ -56,7 +58,7 @@ An optional `IHeadlessAiDiagnostics` observer receives one `HeadlessAiInvocation
 
 ## Deliberate gaps
 
-The following remain release-hardening work rather than implied support: comprehensive official-schema fixtures for success variants and error envelopes; safe correlation-aware diagnostics; and a fake-server example that exercises a complete invocation and failure diagnosis without a live provider. Stop-state handling is intentionally conservative: these adapters accept plain-text completions only and do not execute provider tools, continue paused turns, or reinterpret refusals as ordinary text.
+The following remain release-hardening work rather than implied support: comprehensive official-schema fixtures for success variants and error envelopes; host-owned correlation-aware diagnostic persistence and retention; and a fake-server example that exercises a complete invocation and failure diagnosis without a live provider. Stop-state handling is intentionally conservative: these adapters accept plain-text completions only and do not execute provider tools, continue paused turns, or reinterpret refusals as ordinary text.
 
 See [Provider Adapters](provider-adapters.md), [Security Model](security.md), [Architecture Boundaries](architecture-boundaries.md), and the [Roadmap](roadmap.md).
 
