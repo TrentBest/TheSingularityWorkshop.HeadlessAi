@@ -16,10 +16,10 @@
 
 | Branch | Current SHA | Role |
 |---|---|---|
-| `development` | `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77` | Active implementation and documentation |
+| `development` | `802d07b6a7f598dc0a6d3353591c264ccb0bf7a1` | Active implementation and documentation |
 | `master` | `01ce4ab8774c1cc1eb2f9cd5f54999dba3872a3e` | Preserve as immutable published-package baseline; no rewrite |
 
-The comparison is **432 commits ahead / 57 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Keep `master` untouched.
+The comparison is **446 commits ahead / 57 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Keep `master` untouched.
 
 ## Live branch inventory
 
@@ -27,11 +27,11 @@ There are **five** live branches; Sith requires exactly two.
 
 | Branch | Current SHA | Open review | Initial disposition |
 |---|---|---|---|
-| `development` | `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77` | — | **KEEP** |
+| `development` | `802d07b6a7f598dc0a6d3353591c264ccb0bf7a1` | — | **KEEP** |
 | `master` | `01ce4ab8774c1cc1eb2f9cd5f54999dba3872a3e` | — | **PRESERVE**; immutable baseline |
 | `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | [Draft PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) | **SALVAGE FIRST** |
 | `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | [Closed PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) | **READY FOR OWNER DELETION**; unique assessment is preserved in development |
-| `fix/sith-policy-preserve-master` | `1f477b26d94ac0d3a462df4835d902daf8ce6119` | [Draft PR #21](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/21) | **TEMPORARY**; retain until PR #21 is resolved, then owner-delete |
+| `fix/sith-policy-preserve-master` | `495bf92e528436f11789269736108e7e60272d2e` | [Draft PR #21](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/21) | **TEMPORARY**; retain until PR #21 is resolved, then owner-delete |
 
 ### PR #13 — resumable agent turns
 
@@ -63,12 +63,12 @@ PR #16 is closed as superseded (not merged). Its unique payload was one 338-line
 
 ## Exact-head verification
 
-Canonical `development` head: `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77`.
+Last fully verified `development` source: `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77`. Current development head: `802d07b6a7f598dc0a6d3353591c264ccb0bf7a1`.
 
-- [Build, Test, Coverage, and Pack — run #1238](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879): **PASS** on the exact head above; both `verify` and `pages-package` succeeded.
+- [Build, Test, Coverage, and Pack — run #1238](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879): **PASS** on the last verified source `a6be4bd759a0789b86f64056b9cc3eb97a4f0c77`; both `verify` and `pages-package` succeeded. Current head `802d07b6a7f598dc0a6d3353591c264ccb0bf7a1` run [#49695483702](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695483702) is queued; do not mark current code/docs validated yet.
 - Package artifact [16856084130](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879) and Pages artifact [16856323336](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492582879) are review/verification artifacts only. NuGet publication and Pages deployment were skipped.
 - [Sith Policy run #643](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494140185): **FAIL** on five branches, as required by the fail-closed exact-pair check. It ran the current development workflow, not the modified PR #21 workflow.
-- PR #21 exact-head [Build/Test/Coverage/Pack run](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494213371) passed. This is not a Sith workflow execution; no PR #21 Sith evidence artifact has been observed.
+- PR #21 exact-head [Build/Test/Coverage/Pack run](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494213371) passed. This is not a Sith workflow execution; latest PR #21 Sith run [#49695545261](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695545261) is pending; no evidence artifact has yet been observed.
 
 ## ADP Sith Policy
 
