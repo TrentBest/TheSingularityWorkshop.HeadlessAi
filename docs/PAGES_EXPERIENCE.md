@@ -13,9 +13,11 @@ Visitors activate four domain-specific relays:
 1. **Composition:** Profile → Adapter → Template → Agent over a host-injected HttpClient.
 2. **Canonical request identity:** `HeadlessAiRequestSnapshot` captures an already-bounded immutable input as canonical UTF-8 JSON with fixed schema/version, ordinal metadata ordering, and a SHA-256 fingerprint. The fingerprint identifies these provider-neutral bytes; it is not authentication, authorization, provider-wire identity, or proof of execution.
 3. **Protocol gallery:** deterministic, explicitly illustrative panels for OpenAI Responses, Gemini generateContent, and Anthropic Messages, including their distinct completion gates.
-4. **Content-free observability:** an optional `IHeadlessAiDiagnostics` observer reports correlation ID, profile/adapter identity, outcome, duration, HTTP status, and stable error code without exposing prompts, responses, endpoints, headers, or credentials.
+4. **Host authority:** the host owns intent, endpoint trust, credentials, memory, validation, permissions, budgets, and consequential actions; HeadlessAi owns bounded invocation and protocol adaptation; provider content remains untrusted.
 
-The **authority gateway** is the final, separate interaction: the host owns intent, credentials, memory, validation, permissions, budgets, and consequential actions; HeadlessAi owns configured HTTP invocation, request identity, protocol adaptation, and optional content-free invocation diagnostics; the provider performs inference. The gateway opens after all four relays are activated. Its final rule is **response data is not authority**.
+The fifth cinematic beat introduces **content-free observability** as a separate lesson: an optional `IHeadlessAiDiagnostics` observer reports correlation ID, profile/adapter identity, outcome, duration, HTTP status, and stable error code without exposing prompts, responses, endpoints, headers, or credentials. It is not a fifth spatial relay.
+
+The gateway opens after all four relays are activated. The host retains authority and the provider performs inference. Its final rule is **response data is not authority**.
 
 ## Cinematic and controls
 
