@@ -47,7 +47,13 @@ PR #13 is open, draft, unmerged, and currently not mergeable. It contains 47 cha
 - extensive contract, codec, executor, comparison, adapter, and failure tests;
 - resumability documentation, workflow/readiness material, and a Signal Laboratory revision.
 
-**Disposition:** retain the PR and branch temporarily. Review capabilities against current development, current APIs/dependencies, and HeadlessAi's ownership boundary. Extract only still-valid, independently tested slices with exact-head CI. Do not merge or cherry-pick the divergent history wholesale. The salvage inventory and rationale are preserved in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) and [PR #13's branch-reduction comment](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13#issuecomment-7727748512).
+**Disposition:** retain the PR and branch temporarily. Review capabilities against current development, current APIs/dependencies, and HeadlessAi's ownership boundary. Extract only still-valid, independently tested slices with exact-head CI. Do not merge or cherry-pick the divergent history wholesale. The salvage inventory and rationale are preserved in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) and [PR #13's branch-reduction comment](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13#issuecomment-7727748512). A concrete integration blocker is that the candidate envelope requires an `AuthorizedBranch` feature ref; this conflicts with Sith's exact-two-branch model. Refactor the provenance contract to immutable commit identities plus host-verified ref facts, without requiring a third branch. The candidate's generic operation-proposal vocabulary also overlaps CommandAi ownership, and its binary codec adds an unapproved `FSM_Serialization` dependency.
+
+### PR #21 — read-only Sith workflow
+
+[PR #21](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/21) is draft/open, based on `development`, with temporary head `1f477b26d94ac0d3a462df4835d902daf8ce6119`. It changes the local evaluator to `contents: read`, removes automatic evidence commits/pushes, and uploads JSON/SVG evidence as a 30-day artifact even when evaluation fails. This prevents a branch-cleanup event from writing to immutable `master`.
+
+Exact-head Build/Test/Coverage/Pack [run #49494213371](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494213371) passed, but this was not an execution of the changed Sith workflow. The workflow's exact-head evaluation and evidence artifact remain unverified. Retain this temporary branch until PR #21 is resolved; then it is ready for owner deletion. Do not claim Sith compliance from the build run.
 
 ### PR #16 — ecosystem adoption assessment
 
