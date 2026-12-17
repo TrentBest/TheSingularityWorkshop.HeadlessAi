@@ -82,8 +82,8 @@ sealed class FakeProviderHandler(
             RequestMessage = request
         };
 
-        if (retryAfter is not null)
-            response.Headers.RetryAfter = new RetryConditionHeaderValue(retryAfter.Value);
+        if (retryAfter is { } delay)
+            response.Headers.RetryAfter = new RetryConditionHeaderValue(delay);
 
         return Task.FromResult(response);
     }
