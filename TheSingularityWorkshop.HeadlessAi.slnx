@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/TheSingularityWorkshop.HeadlessAi.Quickstart/TheSingularityWorkshop.HeadlessAi.Quickstart.csproj" />
+    <Project Path="samples/TheSingularityWorkshop.HeadlessAi.FakeEndpoint/TheSingularityWorkshop.HeadlessAi.FakeEndpoint.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/TheSingularityWorkshop.HeadlessAi/TheSingularityWorkshop.HeadlessAi.csproj" />
