@@ -33,6 +33,20 @@ jobs:
         run: dotnet restore TheSingularityWorkshop.HeadlessAi.slnx
       - name: Build
         run: dotnet build TheSingularityWorkshop.HeadlessAi.slnx --configuration Release --no-restore
+      - name: Run offline fake-provider sample
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$(dotnet run --project samples/TheSingularityWorkshop.HeadlessAi.FakeEndpoint --configuration Release --no-build)"
+          printf '%s\n' "$output"
+          grep -Fq "SUCCESS: The fake provider completed the request." <<< "$output"
+          grep -Fq "EXPECTED FAILURE: HTTP 429" <<< "$output"
+          grep -Fq "Retry-After metadata:" <<< "$output"
+          attempts="$(grep -Fc "HTTP attempts: 1" <<< "$output")"
+          if [[ "$attempts" -ne 2 ]]; then
+            echo "Expected one HTTP attempt in each scenario; found $attempts matching lines."
+            exit 1
+          fi
       - name: Test with coverage
         run: dotnet test TheSingularityWorkshop.HeadlessAi.slnx --configuration Release --no-build --collect:"XPlat Code Coverage;Format=cobertura" --results-directory ./TestResults
       - name: Prepare coverage report
