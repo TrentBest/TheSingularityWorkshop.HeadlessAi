@@ -15,6 +15,7 @@ HeadlessAi gives a .NET application a direct HTTP path to an AI-capable endpoint
 |---|---|
 | Understand the problem and the boundary | [README](README.md) · [What is HeadlessAi?](docs/WHAT_IS_HEADLESSAI.md) |
 | Make a request with the current public API | [Usage guide](docs/usage.md) |
+| Exercise success and HTTP failure without credentials or network access | [Offline fake-provider example](samples/TheSingularityWorkshop.HeadlessAi.FakeEndpoint/README.md) |
 | Choose a supported endpoint protocol | [Provider adapters](docs/provider-adapters.md) |
 | Discover what an adapter can represent | [Adapter capability declarations](docs/types/HeadlessAiAdapterCapabilities.md) |
 | Understand response extraction and failures | [Provider failure contract](docs/provider-failure-contract.md) |
