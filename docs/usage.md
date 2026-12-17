@@ -64,6 +64,16 @@ sealed class EnvironmentBearerHeaderProvider : IHeadlessAiRequestHeaderProvider
 
 Before running it, replace `your-model` with a model available to your account and set `OPENAI_API_KEY` in the process environment. Keep credentials out of source control.
 
+## Offline fake-provider example
+
+To exercise the adapter and transport path without credentials or network access, run the deterministic [FakeEndpoint sample](../samples/TheSingularityWorkshop.HeadlessAi.FakeEndpoint/README.md):
+
+```bash
+dotnet run --project samples/TheSingularityWorkshop.HeadlessAi.FakeEndpoint
+```
+
+It injects an in-memory HTTP handler, demonstrates one successful response and one synthetic HTTP 429, and prints the typed `Retry-After` guidance and one-attempt count. It does not contact a provider, and HeadlessAi does not retry automatically.
+
 In plain language, the profile records where and how to call; the adapter speaks the endpoint's request/response protocol; the template packages that reusable configuration; and the agent sends an individual request. Reuse the injected `HttpClient`; do not create a separate connection pool for every logical caller.
 
 **Changing providers means changing the protocol configuration, not just swapping the URL.** Use a matching adapter when available, or provide a custom adapter for the endpoint's documented HTTP contract. HeadlessAi's core contracts do not need to know which model a service runs. A provider-specific adapter may need a model identifier as endpoint configuration, but that identifier remains data—not a HeadlessAi model type.
