@@ -16,10 +16,10 @@
 
 | Branch | Current SHA | Role |
 |---|---|---|
-| `development` | `739db1fed65159005ebcc45e21f36691da6dec7a` | Active implementation and documentation; exact-head CI pending after CS8629 correction |
+| `development` | `b13b2c057c8f074f13a9c24201a50f0d134cc0c5` | Active implementation and documentation; exact-head Build/Test/Coverage/Pack run #1295 queued |
 | `master` | `431932ce0f62d84a507ec9664ef2e60d5bfe5c45` | Preserve as immutable published-package baseline; no rewrite |
 
-The comparison is **476 commits ahead / 58 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Keep `master` untouched.
+The comparison is **485 commits ahead / 58 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Keep `master` untouched.
 
 ## Live branch inventory
 
@@ -27,7 +27,7 @@ There are **five** live branches; Sith requires exactly two. Inventory observed 
 
 | Branch | Current SHA | Open review | Initial disposition |
 |---|---|---|---|
-| `development` | Current documentation checkpoint after fake-provider sample candidate `ecaa93d` | — | **KEEP** |
+| `development` | `b13b2c057c8f074f13a9c24201a50f0d134cc0c5` | — | **KEEP** |
 | `master` | `431932ce0f62d84a507ec9664ef2e60d5bfe5c45` | — | **PRESERVE**; immutable baseline |
 | `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | [Draft PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) | **SALVAGE FIRST** |
 | `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | [Closed PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) | **READY FOR OWNER DELETION**; unique assessment is preserved in development |
@@ -47,7 +47,7 @@ PR #13 is open, draft, unmerged, and currently not mergeable. It contains 47 cha
 - extensive contract, codec, executor, comparison, adapter, and failure tests;
 - resumability documentation, workflow/readiness material, and a Signal Laboratory revision.
 
-**Disposition:** retain the PR and branch temporarily. Review capabilities against current development, current APIs/dependencies, and HeadlessAi's ownership boundary. Extract only still-valid, independently tested slices with exact-head CI. Do not merge or cherry-pick the divergent history wholesale. The salvage inventory and rationale are preserved in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) and [PR #13's branch-reduction comment](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13#issuecomment-7727748512). A concrete integration blocker is that the candidate envelope requires an `AuthorizedBranch` feature ref; this conflicts with Sith's exact-two-branch model. Refactor the provenance contract to immutable commit identities plus host-verified ref facts, without requiring a third branch. The candidate's generic operation-proposal vocabulary also overlaps CommandAi ownership, and its binary codec adds an unapproved `FSM_Serialization` dependency.
+**Disposition:** retain the PR and branch temporarily. Review capabilities against current development, current APIs/dependencies, and HeadlessAi's ownership boundary. Extract only still-valid, independently tested slices with exact-head CI. Do not merge or cherry-pick the divergent history wholesale. The salvage inventory and rationale are preserved in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) and [PR #13's branch-reduction comment](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13#issuecomment-7727748512). A concrete integration blocker is that the candidate envelope requires an `AuthorizedBranch` feature ref; this conflicts with Sith's exact-two-branch model. Refactor the provenance contract to immutable commit identities plus host-verified ref facts, without requiring a third branch. The candidate's generic operation-proposal vocabulary also overlaps CommandAi ownership, and its binary codec adds an unapproved `FSM_Serialization` dependency. The current live comparison is 349 candidate-only commits / 317 commits behind development; review only bounded source/test slices.
 
 ### PR #21 — read-only Sith workflow
 
@@ -64,8 +64,8 @@ PR #16 is closed as superseded (not merged). Its unique payload was one 338-line
 ## Exact-head verification
 
 - Latest fully passing development checkpoint: `8adb16fb07ff870e340c3af37a0f283b52d32214`, [Build/Test/Coverage/Pack #1266](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49717663428). The `verify` job passed restore, build, tests/coverage, package audit, quickstart and clean-consumer builds; `pages-package` passed provenance, shared 3D FPS, embedded-scene validation, and artifact upload. NuGet publication and Pages deployment were skipped.
-- New fake-provider sample candidate `5847a47` was included in the solution and failed its first exact-head build (#1274) on nullable-flow warning CS8629. The warning was corrected in `ecaa93dc00279265abeb0dcd0b3d94aae12b240d`; exact-head CI for the corrected sample and subsequent documentation refresh is still pending. Do not call the new sample verified until that run passes.
-- Development Sith Policy [run #49717663130](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49717663130) failed on exact development head `8adb16f`, correctly reporting the five-branch inventory as non-compliant.
+- New fake-provider sample candidate `5847a47` failed its first exact-head build (#1274) on nullable-flow warning CS8629. The warning was corrected in `739db1fed65159005ebcc45e21f36691da6dec7a`; the exact-head Build/Test/Coverage/Pack run [#1295](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49965481434) for current development `b13b2c057c8f074f13a9c24201a50f0d134cc0c5` is queued. Do not call the sample verified until that run passes.
+- Development Sith Policy [run #702](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49965481101) failed on exact development head `b13b2c057c8f074f13a9c24201a50f0d134cc0c5`, correctly reporting the five-branch inventory as non-compliant.
 - PR #21's separate changed Sith workflow was validated on its exact head by [run #49695875661](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695875661): expected policy failure, successful artifact upload, and inspected JSON/SVG evidence. PR #21 remains draft/open/unmerged.
 
 ## ADP Sith Policy
