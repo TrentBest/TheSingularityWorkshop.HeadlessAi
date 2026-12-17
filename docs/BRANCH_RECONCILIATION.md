@@ -19,7 +19,7 @@
 | `development` | Current docs checkpoint follows implementation candidate `ecaa93d` | Active implementation and documentation; exact-head CI pending |
 | `master` | `431932ce0f62d84a507ec9664ef2e60d5bfe5c45` | Preserve as immutable published-package baseline; no rewrite |
 
-The comparison is **449 commits ahead / 57 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Keep `master` untouched.
+The comparison is **472 commits ahead / 58 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Keep `master` untouched.
 
 ## Live branch inventory
 
