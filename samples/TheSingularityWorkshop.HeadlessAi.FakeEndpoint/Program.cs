@@ -54,7 +54,7 @@ using (var failureClient = new HttpClient(failureHandler))
     catch (HeadlessAiHttpException exception)
     {
         Console.WriteLine($"EXPECTED FAILURE: HTTP {(int)exception.StatusCode}");
-        Console.WriteLine($"Retry-After metadata: {exception.RetryAfter?.Delta}");
+        Console.WriteLine($"Retry-After metadata: {exception.RetryAfter?.ToString() ?? "not supplied"}");
         Console.WriteLine($"HTTP attempts: {failureHandler.RequestCount}");
         Console.WriteLine("No retry was attempted; the host owns any retry decision.");
     }
