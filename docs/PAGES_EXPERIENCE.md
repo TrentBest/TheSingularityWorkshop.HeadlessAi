@@ -28,7 +28,7 @@ The silent six-beat opening targets 30 seconds and has immediate Skip / Explore 
 - Accessibility: visible captions, keyboard controls, a text equivalent for all relays, and a WebGL fallback guide.
 - Audio: intentionally silent; no autoplay or media rights dependency.
 
-The page uses a pinned Three.js browser module (0.180.0) from jsDelivr. This is a browser rendering asset, not a .NET package dependency. The fallback screen identifies renderer-load failures.
+The page currently uses a pinned Three.js browser module (0.180.0) from jsDelivr. This is a provisional browser teaching renderer, not an accepted production Workshop rendering integration and not a .NET package dependency. It does not satisfy the Workshop's custom Renderer/Visualize stack requirement. Treat it as a temporary review instrument only; before production Pages acceptance, replace it with a Workshop-owned rendering path and demonstrate the actual Renderer/Visualize integration, with Physics owning physical behavior and GUI/host owning input routing. Do not imply that a link, scene fixture, or browser module establishes those integrations. The fallback screen identifies renderer-load failures.
 
 ## Truth and evidence
 
