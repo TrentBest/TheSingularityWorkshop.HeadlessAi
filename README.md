@@ -34,6 +34,10 @@ Use it when a .NET application needs a direct input-to-response HTTP path withou
 
 **Explore the Workshop:** [Find packages on NuGet](https://www.nuget.org/packages?q=TheSingularityWorkshop) · [Browse the repository guide](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/WORKSHOP_REPOSITORIES.md)
 
+## Offline example — no credentials, no network
+
+Run the [FakeEndpoint sample](samples/TheSingularityWorkshop.HeadlessAi.FakeEndpoint/README.md) to see a completed provider-shaped response and a synthetic HTTP 429 handled through the real HeadlessAi adapter and transport path. It uses an in-memory HTTP handler, performs no network calls, and demonstrates that retry decisions remain with the host.
+
 ## 🟦 02 What is HeadlessAi?
 
 **HeadlessAi gives a .NET application a headless input-to-response connection to a configured AI-capable HTTP endpoint.** The host supplies the input; HeadlessAi sends the request and returns extracted response content. No browser window, GUI automation, or provider SDK is required for the current direct-HTTP path.
