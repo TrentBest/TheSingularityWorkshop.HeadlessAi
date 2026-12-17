@@ -16,8 +16,8 @@
 
 | Branch | Current SHA | Role |
 |---|---|---|
-| `development` | `5d77fef55885837c5717f4353a87738e495b874b` | Active implementation and documentation |
-| `master` | `01ce4ab8774c1cc1eb2f9cd5f54999dba3872a3e` | Preserve as immutable published-package baseline; no rewrite |
+| `development` | Current docs checkpoint follows implementation candidate `ecaa93d` | Active implementation and documentation; exact-head CI pending |
+| `master` | `431932ce0f62d84a507ec9664ef2e60d5bfe5c45` | Preserve as immutable published-package baseline; no rewrite |
 
 The comparison is **449 commits ahead / 57 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Keep `master` untouched.
 
@@ -27,8 +27,8 @@ There are **five** live branches; Sith requires exactly two. Inventory observed 
 
 | Branch | Current SHA | Open review | Initial disposition |
 |---|---|---|---|
-| `development` | `5d77fef55885837c5717f4353a87738e495b874b` | — | **KEEP** |
-| `master` | `01ce4ab8774c1cc1eb2f9cd5f54999dba3872a3e` | — | **PRESERVE**; immutable baseline |
+| `development` | Current documentation checkpoint after fake-provider sample candidate `ecaa93d` | — | **KEEP** |
+| `master` | `431932ce0f62d84a507ec9664ef2e60d5bfe5c45` | — | **PRESERVE**; immutable baseline |
 | `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | [Draft PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) | **SALVAGE FIRST** |
 | `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | [Closed PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) | **READY FOR OWNER DELETION**; unique assessment is preserved in development |
 | `fix/sith-policy-preserve-master` | `2650aadbe07498ba96f73995522b53398f85797c` | [Draft PR #21](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/21) | **TEMPORARY**; retain until PR #21 is resolved, then owner-delete |
@@ -63,11 +63,9 @@ PR #16 is closed as superseded (not merged). Its unique payload was one 338-line
 
 ## Exact-head verification
 
-Current development source: `5d77fef55885837c5717f4353a87738e495b874b`.
-
-- [Build, Test, Coverage, and Pack — run #1262](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49716381927): **PASS** on exact source `5d77fef55885837c5717f4353a87738e495b874b`. The `verify` job passed restore, build, tests/coverage, pack, archive audit, quickstart compilation against the packed artifact, and clean-consumer verification. The `pages-package` job passed exact-source provenance stamping, shared 3D FPS experience validation, embedded scene syntax validation, and artifact upload. This source adds two documentation-only commits to the implementation/Pages candidate validated by run #1259.
-- Run #1262 review artifacts: package [16962840662](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49716381927), 184,721 bytes; Pages [16962232139](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49716381927), 14,593 bytes. Both are review-only; NuGet publication and Pages deployment were skipped. The earlier #1259 artifact hashes remain historical evidence for the prior source revision.
-- Development Sith Policy [run #49716381664](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49716381664) failed on exact development head `5d77fef55885837c5717f4353a87738e495b874b`, correctly reporting the five-branch inventory as non-compliant.
+- Latest fully passing development checkpoint: `8adb16fb07ff870e340c3af37a0f283b52d32214`, [Build/Test/Coverage/Pack #1266](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49717663428). The `verify` job passed restore, build, tests/coverage, package audit, quickstart and clean-consumer builds; `pages-package` passed provenance, shared 3D FPS, embedded-scene validation, and artifact upload. NuGet publication and Pages deployment were skipped.
+- New fake-provider sample candidate `5847a47` was included in the solution and failed its first exact-head build (#1274) on nullable-flow warning CS8629. The warning was corrected in `ecaa93dc00279265abeb0dcd0b3d94aae12b240d`; exact-head CI for the corrected sample and subsequent documentation refresh is still pending. Do not call the new sample verified until that run passes.
+- Development Sith Policy [run #49717663130](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49717663130) failed on exact development head `8adb16f`, correctly reporting the five-branch inventory as non-compliant.
 - PR #21's separate changed Sith workflow was validated on its exact head by [run #49695875661](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695875661): expected policy failure, successful artifact upload, and inspected JSON/SVG evidence. PR #21 remains draft/open/unmerged.
 
 ## ADP Sith Policy
