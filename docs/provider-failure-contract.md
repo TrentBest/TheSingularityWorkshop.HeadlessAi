@@ -58,7 +58,7 @@ An optional `IHeadlessAiDiagnostics` observer receives one `HeadlessAiInvocation
 
 ## Deliberate gaps
 
-The following remain release-hardening work rather than implied support: comprehensive official-schema fixtures for success variants and error envelopes; host-owned correlation-aware diagnostic persistence and retention; and a fake-server example that exercises a complete invocation and failure diagnosis without a live provider. Stop-state handling is intentionally conservative: these adapters accept plain-text completions only and do not execute provider tools, continue paused turns, or reinterpret refusals as ordinary text.
+The fake-endpoint example is now implemented at [samples/TheSingularityWorkshop.HeadlessAi.FakeEndpoint](../samples/TheSingularityWorkshop.HeadlessAi.FakeEndpoint/README.md). It injects an in-memory `HttpMessageHandler`, exercises a completed Responses-shaped success and a synthetic HTTP 429, prints typed `Retry-After` metadata, and reports the exact request count. It makes no network calls and requires no credentials. This closes the example gap only; it is not a live-provider compatibility test. Remaining release-hardening work includes comprehensive official-schema fixtures for success variants and error envelopes, plus host-owned correlation-aware diagnostic persistence and retention. Stop-state handling is intentionally conservative: these adapters accept plain-text completions only and do not execute provider tools, continue paused turns, or reinterpret refusals as ordinary text.
 
 See [Provider Adapters](provider-adapters.md), [Security Model](security.md), [Architecture Boundaries](architecture-boundaries.md), and the [Roadmap](roadmap.md).
 
