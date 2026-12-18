@@ -17,10 +17,10 @@ One host-supplied request content value with optional metadata.
 
 ## Contract notes
 
-- `MaxContentCharacters`: 1,048,576 UTF-16 characters.
+- `MaxContentCharacters`: 1,048,576 UTF-16 code units (the public limit is a character count, not a UTF-8 byte limit).
 - `MaxMetadataEntries`: 128.
-- `MaxMetadataKeyCharacters`: 256 UTF-16 characters; keys must be non-whitespace.
-- `MaxMetadataValueCharacters`: 8,192 UTF-16 characters; values cannot be null.
+- `MaxMetadataKeyCharacters`: 256 UTF-16 code units; keys must be non-whitespace.
+- `MaxMetadataValueCharacters`: 8,192 UTF-16 code units; values cannot be null.
 - Metadata is copied into a read-only ordinal-keyed dictionary. Null metadata becomes empty; the original dictionary cannot mutate the input after construction.
 - Record `with` initializers re-run the same content and metadata validation/copying.
 
