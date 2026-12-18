@@ -21,12 +21,12 @@ The live GitHub branch inventory contains five refs:
 | Branch | Disposition |
 |---|---|
 | `development` | Canonical active source |
-| `master` | Preserve as immutable published baseline |
+| `master` | Policy breach observed: current head `7116a33701a90b747a18a067ccd7f58ba824a8cd` is one bot commit beyond recorded baseline `431932ce0f62d84a507ec9664ef2e60d5bfe5c45`; do not rewrite without owner approval |
 | `feature/resumable-agent-turn-integration` | Retain for selective salvage; PR #13 remains draft/open/unmerged |
 | `docs/headlessai-ecosystem-adoption-assessment` | Assessment is preserved in development; surplus ref awaits owner deletion |
 | `fix/sith-policy-preserve-master` | Temporary PR #21 review ref; read-only evidence proposal remains unmerged |
 
-Sith run [#708](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50199469026) correctly fails closed while the five-ref inventory violates the exact `development` + `master` rule. No branch was deleted. No pull request was merged, and `master` was not modified.
+Sith run [#708](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50199469026) correctly fails closed while the five-ref inventory violates the exact `development` + `master` rule. No branch was deleted and no pull request was merged. **Master immutability incident:** live history shows bot commit [`7116a337`](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/7116a33701a90b747a18a067ccd7f58ba824a8cd), `chore: refresh Sith policy evidence`, directly on `master`, parented by `431932ce0f62d84a507ec9664ef2e60d5bfe5c45`. The commit changes only `assets/sith-policy.json` (three additions and three deletions) and was authored by `github-actions[bot]`. This violates the immutable-master rule even though it is generated evidence. Do not force-reset or otherwise rewrite the ref without explicit owner authorization. The corrective design is the read-only PR #21 workflow, which remains unmerged; verify that every active workflow path no longer writes generated evidence to `master` before considering any future branch cleanup.
 
 The live compare for PR #13 now reports 349 candidate-only commits and 322 commits behind `development` (merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`). Treat it as a divergent salvage source, not a merge candidate. Preserve bounded turn/executor, provenance, comparison, and test ideas only through independently reviewed slices. Keep generic command-proposal ownership in CommandAi, avoid the candidate's branch-ref requirement under Sith, and verify FSM_Serialization's public/package contract before considering its codec.
 
