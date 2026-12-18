@@ -5,7 +5,7 @@ This is an evidence snapshot, not a release or deployment authorization.
 ## Canonical source and CI
 
 - Branch: `development`
-- Exact source SHA: [`ab02c75eb3db6af1fd401943fbc86eb2b84da3c2`](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/c6f895b7ff8e492630f2031315361df752463f30)
+- Exact source SHA: [`5f44a221e4a697034c77ba2cda86fda8ec9cef1e`](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/c6f895b7ff8e492630f2031315361df752463f30)
 - Exact-head Build/Test/Coverage/Pack: [run #50200280128](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50206533398), run number 1308 — passed.
 - Verified: restore, .NET 10 build, offline FakeEndpoint sample, tests/coverage, Codecov, package audit, quickstart compilation against the packed NuGet artifact, clean-consumer verification, and Pages artifact packaging.
 - Pages packaging verified exact-source provenance, six-beat first-person scene declaration, shared Workshop/Jazz Hands contract, reduced-motion support, embedded module syntax, and artifact upload.
@@ -17,7 +17,7 @@ The FakeEndpoint sample uses an in-memory HTTP handler, no credentials, and no n
 
 The Signal Laboratory is a first-person teaching experience, not a live provider console or .NET runtime execution. Its browser scene is deterministic fixture content. The current pinned Three.js browser renderer is explicitly provisional and does not satisfy the Workshop-owned Renderer/Visualize production requirement. Physics owns physical behavior; GUI/host owns input routing; StoryBuilder owns shared narrative and navigation.
 
-StoryBuilder's `headlessai-signal-laboratory` destination remains `partial` with `canonicalRoute: null`. The exact-head handoff is [StoryBuilder issue #26 comment #7827691591](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7826687394). Production acceptance requires Workshop Renderer/Visualize integration, Physics/GUI/host integration, browser/device checks, explicit owner-authorized deployment, and independent public-route observation. No public Pages deployment is claimed.
+StoryBuilder's `headlessai-signal-laboratory` destination remains `partial` with `canonicalRoute: null`. The exact-head handoff is [StoryBuilder issue #26 comment #7828021758](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7826687394). Production acceptance requires Workshop Renderer/Visualize integration, Physics/GUI/host integration, browser/device checks, explicit owner-authorized deployment, and independent public-route observation. No public Pages deployment is claimed.
 
 ## Branch and governance state
 

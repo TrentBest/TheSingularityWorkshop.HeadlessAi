@@ -12,10 +12,17 @@ One host-supplied request content value with optional metadata.
 - **Declaration:** public record.
 - **Source:** [src/TheSingularityWorkshop.HeadlessAi/HeadlessAiInput.cs](../../src/TheSingularityWorkshop.HeadlessAi/HeadlessAiInput.cs).
 - **Related types:** HeadlessAiAgent; IHeadlessAiAdapter.
-- **Responsibilities:** Carries content and optional metadata into the selected adapter.
+- **Responsibilities:** Carries content and optional metadata into the selected adapter; snapshots both at construction and on record `with` initialization.
 - **Non-goals:** It does not authorize endpoint access to host data or tools.
 
 ## Contract notes
+
+- `MaxContentCharacters`: 1,048,576 UTF-16 characters.
+- `MaxMetadataEntries`: 128.
+- `MaxMetadataKeyCharacters`: 256 UTF-16 characters; keys must be non-whitespace.
+- `MaxMetadataValueCharacters`: 8,192 UTF-16 characters; values cannot be null.
+- Metadata is copied into a read-only ordinal-keyed dictionary. Null metadata becomes empty; the original dictionary cannot mutate the input after construction.
+- Record `with` initializers re-run the same content and metadata validation/copying.
 
 The host owns task planning, credentials, permissions, response validation, budgets, retries where appropriate, and consequential actions. A successful HTTP exchange is not proof that a response is safe or correct.
 

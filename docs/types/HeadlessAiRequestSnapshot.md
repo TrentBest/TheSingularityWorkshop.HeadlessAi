@@ -32,7 +32,7 @@ The digest identifies the exact provider-neutral input snapshot only. It does no
 
 ## Verification
 
-Six deterministic tests cover metadata-order determinism, content/metadata sensitivity, schema/version encoding, defensive byte copies, immutable input retention, and null rejection. Exact-head [Build/Test/Coverage/Pack run #1063](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49179910557) passed on implementation SHA `d06c1ca0a74e3c5a499f0de82d17e890ec274d13`.
+Six deterministic tests cover metadata-order determinism, content/metadata sensitivity, schema/version encoding, defensive byte copies, immutable input retention, and null rejection. Exact-head [Build/Test/Coverage/Pack run #1316](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50208937902) passed on implementation SHA `5f44a221e4a697034c77ba2cda86fda8ec9cef1e`.
 
 ## Related pages
 
