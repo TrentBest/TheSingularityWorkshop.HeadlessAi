@@ -87,7 +87,7 @@
       "claim": "Content-free invocation diagnostics and safe observer behavior",
       "classification": "verified-by-exact-head-ci",
       "source": "src/TheSingularityWorkshop.HeadlessAi/HeadlessAiInvocationDiagnostic.cs; tests/TheSingularityWorkshop.HeadlessAi.Tests/HeadlessAiInvocationDiagnosticTests.cs",
-      "evidence": "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49490885307"
+      "evidence": "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50200280128"
     }
   ],
   "interactionMode": "first-person",
@@ -105,7 +105,7 @@
     "skip": true,
     "replay": true,
     "reducedMotion": true,
-    "captions": "Visible text captions for all five cinematic beats.",
+    "captions": "Visible text captions for all six cinematic beats.",
     "accessibleGuide": true,
     "keyboard": true,
     "touchControls": true,
