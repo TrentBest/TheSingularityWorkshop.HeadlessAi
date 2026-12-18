@@ -21,7 +21,7 @@ The gateway opens after all four relays are activated. The host retains authorit
 
 ## Cinematic and controls
 
-The silent six-beat opening targets 30 seconds and has immediate Skip / Explore now and Replay controls.
+The silent six-beat opening targets 25 seconds and has immediate Skip / Explore now and Replay controls.
 - Desktop: WASD or arrow keys move; mouse looks after visitor activation; left-click or E inspects; Escape pauses; R replays; F1 opens the accessible guide.
 - Touch: on-screen directional pad, look buttons, and ACT control.
 - Reduced motion: scene animation is held still and cinematic camera transitions become cuts.
