@@ -7,92 +7,82 @@
 
 # Branch Reconciliation Ledger
 
-**Audit date:** 2026-12-16 UTC  
+**Audit date:** 2026-12-17 UTC  
 **Repository:** `TrentBest/TheSingularityWorkshop.HeadlessAi`  
-**Policy:** exactly two persistent branches: `development` (active work) and `master` (immutable published-package baseline, subject to verified package history).  
-**Disposition:** salvage-first reduction plan recorded in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20). PR #16 is closed as superseded and its unique document is preserved in `development`; its branch remains for owner deletion. PR #13 remains salvage-only. PR #21 is the temporary read-only Sith workflow fix. No branch has been deleted, merged, or rewritten.
+**Policy:** exactly two persistent branches: `development` (active work) and `master` (immutable published-package baseline).  
+**Authority:** branch deletion, ref rewriting, PR merge, package publication, and Pages deployment remain owner-controlled.
 
-## Canonical branch snapshot
+## Current live snapshot
 
-| Branch | Current SHA | Role |
+The live GitHub inventory contains **five** branches. Sith requires exactly `development` and `master`.
+
+| Branch | Current SHA | Role / disposition |
 |---|---|---|
-| `development` | `b13b2c057c8f074f13a9c24201a50f0d134cc0c5` | Active implementation and documentation; exact-head Build/Test/Coverage/Pack run #1295 queued |
-| `master` | `431932ce0f62d84a507ec9664ef2e60d5bfe5c45` | Preserve as immutable published-package baseline; no rewrite |
+| `development` | `8919af47c7bb64f8c6f023e99587ad52eb61661f` | **KEEP** — canonical active implementation and documentation |
+| `master` | `7116a33701a90b747a18a067ccd7f58ba824a8cd` | **PRESERVE / INCIDENT** — current head includes an unauthorized generated-evidence commit; do not rewrite without explicit owner approval |
+| `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | **SALVAGE FIRST** — draft PR #13, divergent; no wholesale merge |
+| `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | **READY FOR OWNER DELETION** — PR #16 is closed; its unique assessment is preserved in development |
+| `fix/sith-policy-preserve-master` | `2650aadbe07498ba96f73995522b53398f85797c` | **TEMPORARY REVIEW REF** — draft PR #21; its read-only workflow change has been ported directly to development |
 
-The comparison is **485 commits ahead / 58 commits behind** for `development` relative to `master` (merge base `9dbac04c239a983b5b6020d36df8e56bf19a87bb`). This divergence is not authorization to reconcile refs. Keep `master` untouched.
+### Immutable-master incident and remediation
 
-## Live branch inventory
+The previously recorded master baseline was `431932ce0f62d84a507ec9664ef2e60d5bfe5c45`. A bot-authored commit [`7116a337`](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/7116a33701a90b747a18a067ccd7f58ba824a8cd), titled `chore: refresh Sith policy evidence`, was added directly on top of that baseline. It changes only `assets/sith-policy.json` (three additions and three deletions), recording Sith run [#50036990704](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50036990704). This is still a mutation of the immutable branch. No reset, force-push, or other corrective rewrite has been attempted.
 
-There are **five** live branches; Sith requires exactly two. Inventory observed 2026-12-16 UTC.
+The active Sith workflow was corrected directly on development in [`77ede6026e84abb80f7ec3c6499b73dd21da0066`](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/77ede6026e84abb80f7ec3c6499b73dd21da0066). It now uses `contents: read`, contains no generated-evidence commit/push path, and uploads JSON/SVG evidence as a 30-day Actions artifact even when the policy check fails. Exact-head Sith run [#50199976708](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50199976708) correctly failed the five-branch rule while successfully uploading artifact [17184235098](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50199976708). Exact-head Build/Test/Coverage/Pack and Pages packaging [run #50199977080](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50199977080) passed on the same source SHA; NuGet publication and Pages deployment were skipped.
 
-| Branch | Current SHA | Open review | Initial disposition |
-|---|---|---|---|
-| `development` | `b13b2c057c8f074f13a9c24201a50f0d134cc0c5` | — | **KEEP** |
-| `master` | `431932ce0f62d84a507ec9664ef2e60d5bfe5c45` | — | **PRESERVE**; immutable baseline |
-| `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | [Draft PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) | **SALVAGE FIRST** |
-| `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | [Closed PR #16](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16) | **READY FOR OWNER DELETION**; unique assessment is preserved in development |
-| `fix/sith-policy-preserve-master` | `2650aadbe07498ba96f73995522b53398f85797c` | [Draft PR #21](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/21) | **TEMPORARY**; retain until PR #21 is resolved, then owner-delete |
+This remediation prevents future Sith evaluations from writing generated evidence to either permanent branch. It does **not** restore the previous master baseline. Any restoration requires explicit owner authorization. PR #21 remains open/draft/unmerged; its behavior was selectively ported, not merged.
 
-### PR #13 — resumable agent turns
+## Exact-head verification status
 
-PR #13 is open, draft, unmerged, and currently not mergeable. It contains 47 changed files (7,448 additions / 363 deletions). Its unique work is substantive:
+- Current development head is `8919af47c7bb64f8c6f023e99587ad52eb61661f`.
+- Exact-head Build/Test/Coverage/Pack run [#50200197069](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50200197069) is queued for this documentation/index refresh. The paired read-only Sith run [#50200196322](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50200196322) is also queued.
+- The prior exact-head source verification at `77ede6026e84abb80f7ec3c6499b73dd21da0066` passed run #50199977080, including build, offline FakeEndpoint, tests/coverage, package audit, quickstart, clean-consumer verification, and Pages packaging.
+- The FakeEndpoint sample uses an in-memory handler, requires no credentials, makes no network calls, and demonstrates both a completed Responses-shaped exchange and a synthetic HTTP 429 with typed `Retry-After` metadata and exactly one attempt.
+- The Pages artifact is a review artifact only. No NuGet publication or Pages deployment is claimed.
 
-- bounded one-shot agent-turn contracts and executor;
-- immutable/provenance-bound request snapshots and canonical fingerprints;
-- provider-attributed results and comparison snapshots;
-- versioned binary framing over FSM_Serialization, with bounds, digest, and version validation;
-- accepted-CiAi-report and source-artifact contexts (integrity/candidate binding only; HeadlessAi does not authenticate host acceptance);
-- untrusted operation proposals and branch-name validation;
-- provider-response failure handling and adapter updates;
-- extensive contract, codec, executor, comparison, adapter, and failure tests;
-- resumability documentation, workflow/readiness material, and a Signal Laboratory revision.
+## PR #13 — resumable agent turns
 
-**Disposition:** retain the PR and branch temporarily. Review capabilities against current development, current APIs/dependencies, and HeadlessAi's ownership boundary. Extract only still-valid, independently tested slices with exact-head CI. Do not merge or cherry-pick the divergent history wholesale. The salvage inventory and rationale are preserved in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) and [PR #13's branch-reduction comment](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13#issuecomment-7727748512). A concrete integration blocker is that the candidate envelope requires an `AuthorizedBranch` feature ref; this conflicts with Sith's exact-two-branch model. Refactor the provenance contract to immutable commit identities plus host-verified ref facts, without requiring a third branch. The candidate's generic operation-proposal vocabulary also overlaps CommandAi ownership, and its binary codec adds an unapproved `FSM_Serialization` dependency. The current live comparison is 349 candidate-only commits / 317 commits behind development; review only bounded source/test slices.
+[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) remains draft/open/unmerged. The live comparison against development reports **349 candidate-only commits / 322 commits behind**, with merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The 47-file candidate contains useful bounded turn-envelope, canonical request, executor, provider comparison, accepted-CiAi-report/source-artifact context, binary framing, and extensive test work. It is not a merge candidate.
 
-### PR #21 — read-only Sith workflow
+Selective reconciliation rules:
 
-[PR #21](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/21) is draft/open, based on `development`, with latest reported head `2650aadbe07498ba96f73995522b53398f85797c`. It changes the local evaluator to `contents: read`, removes automatic evidence commits/pushes, and uploads JSON/SVG evidence as a 30-day artifact even when evaluation fails. This prevents a branch-cleanup event from writing to immutable `master`.
+1. Preserve the immutable request/provenance ideas only where they complement current `HeadlessAiRequestSnapshot` v1 rather than forking its canonical identity.
+2. The candidate envelope requires an `AuthorizedBranch` feature ref. Redesign lineage around immutable commit identities and host-verified ref facts; do not create a third branch.
+3. The candidate's `HeadlessAiAgentOperationProposal` / `HeadlessAiAgentTurnProposal` duplicates generic command-proposal ownership. CommandAi owns that vocabulary. A HeadlessAi exchange should return bounded provider output plus immutable request/provider provenance; the host interprets it through CommandAi and its own authorization/evidence path.
+4. The candidate executor parses and validates a HeadlessAi-specific proposal and reattaches accepted-CiAi report lineage. That is host-level orchestration, not a provider adapter responsibility. Do not port it wholesale.
+5. The binary codec introduces an FSM_Serialization dependency. Verify its public stream contract, published package availability, compatibility, and release cascade before adoption.
+6. Do not import stale project metadata such as the candidate's `0.1.0-alpha.2` package version.
 
-Exact-head Build/Test/Coverage/Pack [run #49494213371](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49494213371) passed on an earlier PR head. The changed Sith workflow then executed on exact PR head `2650aadbe07498ba96f73995522b53398f85797c` in run [#49695875661](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695875661): the policy correctly failed closed on five refs, while the evidence-upload step succeeded. Artifact [16954386159](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695875661) was inspected; its JSON/SVG report NON-COMPLIANT, list all five refs, and bind the report to run #666 and the triggering commit. This validates the intended read-only failure/evidence behavior, not compliance. PR #21 remains draft/open/unmerged; retain its temporary branch until owner review and resolution.
+No PR #13 code has been merged or cherry-picked wholesale. Keep it as a salvage source until each independently justified slice is reconciled, tested, and validated on an exact development SHA.
 
-### PR #16 — ecosystem adoption assessment
+## PR #21 — read-only Sith workflow
 
-PR #16 is closed as superseded (not merged). Its unique payload was one 338-line document: `docs/ecosystem/HEADLESSAI_ECOSYSTEM_ADOPTION_ASSESSMENT.md`. The assessment is useful as a dated advisory snapshot, with Yes/No/Defer decisions and confidence qualifiers. Preserve its original 2026-11-14 inventory date and metadata/README-based limitations; it is not a fresh audit of 105 repositories.
+[PR #21](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/21) remains draft/open/unmerged on `fix/sith-policy-preserve-master`. Its useful change was selectively ported directly to development in commit `77ede6026e84abb80f7ec3c6499b73dd21da0066`. The temporary branch remains until the owner resolves the review; no merge or branch deletion is implied by the port.
 
-**Disposition:** preserved in canonical development at commit `42defde9899102b0ac0ab5d944035b003590353a` as `docs/ecosystem/HEADLESSAI_ECOSYSTEM_ADOPTION_ASSESSMENT.md`, with a banner retaining its 2026-11-14 date and warning against treating it as a current roster/source audit. Exact-head run [#1237](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49492373034) passed, including Pages packaging. PR #16 is closed as superseded. Its branch remains present and is **READY FOR OWNER DELETION**; the available GitHub action surface does not expose branch-ref deletion. The rationale is preserved in [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) and [PR #16's preservation comment](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/16#issuecomment-7727816780).
+## PR #16 — ecosystem adoption assessment
 
-## Exact-head verification
+PR #16 is closed as superseded, not merged. Its unique 338-line assessment is preserved in development at [`42defde9899102b0ac0ab5d944035b003590353a`](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/42defde9899102b0ac0ab5d944035b003590353a) as `docs/ecosystem/HEADLESSAI_ECOSYSTEM_ADOPTION_ASSESSMENT.md`. It remains a dated advisory snapshot, not a current audit. The surplus branch `docs/headlessai-ecosystem-adoption-assessment` is ready for owner deletion after review; the available action surface does not expose branch deletion.
 
-- Latest fully passing development checkpoint: `8adb16fb07ff870e340c3af37a0f283b52d32214`, [Build/Test/Coverage/Pack #1266](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49717663428). The `verify` job passed restore, build, tests/coverage, package audit, quickstart and clean-consumer builds; `pages-package` passed provenance, shared 3D FPS, embedded-scene validation, and artifact upload. NuGet publication and Pages deployment were skipped.
-- New fake-provider sample candidate `5847a47` failed its first exact-head build (#1274) on nullable-flow warning CS8629. The warning was corrected in `739db1fed65159005ebcc45e21f36691da6dec7a`; the exact-head Build/Test/Coverage/Pack run [#1295](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49965481434) for current development `b13b2c057c8f074f13a9c24201a50f0d134cc0c5` is queued. Do not call the sample verified until that run passes.
-- Development Sith Policy [run #702](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49965481101) failed on exact development head `b13b2c057c8f074f13a9c24201a50f0d134cc0c5`, correctly reporting the five-branch inventory as non-compliant.
-- PR #21's separate changed Sith workflow was validated on its exact head by [run #49695875661](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49695875661): expected policy failure, successful artifact upload, and inspected JSON/SVG evidence. PR #21 remains draft/open/unmerged.
+## StoryBuilder and Pages coordination
 
-## ADP Sith Policy
+StoryBuilder owns the destination register, shared navigation, and narrative continuity. The `headlessai-signal-laboratory` destination remains `partial` with `canonicalRoute: null`. StoryBuilder has been asked to refresh its evidence to HeadlessAi source `77ede6026e84abb80f7ec3c6499b73dd21da0066` and Pages artifact run #50199977080.
 
-The repository's `.github/workflows/sith-policy.yml` enumerates the live GitHub branch inventory and passes only when the exact sorted branch set is `development` and `master`. It runs on branch pushes/deletions, on schedule, and by manual dispatch. It reports evidence and fails closed; it does not delete branches.
-
-The latest owner direction pins every explicitly enrolled ADP Participant to Sith with no participant-level custom-policy override or opt-out; CiAi tracks the governing contract in [issue #100](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/100). Membership must come from the canonical CiAi manifest/cluster declaration, not repo names, workflow presence, dependency edges, or Atlas proximity. Repositories outside the explicit ADP Participant cohort may use custom profiles/opt-out. Local repository checks are evidence of each repository's branch state, not substitutes for central ADP membership and policy evaluation. HeadlessAi remains a capability provider and does not own ADP orchestration.
+The scene is a deterministic browser teaching fixture; it does not execute the .NET assembly or call live providers. The current browser renderer is not accepted as production Workshop Renderer/Visualize integration. Keep readiness partial and route null until production rendering/runtime acceptance, browser/device checks, separately authorized deployment, and independent public-route observation are complete.
 
 ## Ordered reduction sequence
 
-1. Keep `development` and `master` as the canonical pair; do not rewrite `master`.
-2. Review PR #13's unique source, tests, docs, and Pages changes in bounded slices; retain only what remains correct and belongs to HeadlessAi.
-3. Preserve PR #16's useful assessment as a dated advisory document with its original evidence limitations.
-4. Update [issue #20](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/20) with each salvage decision and exact-head validation.
-5. Keep StoryBuilder's destination/route evidence tied to the verified canonical Pages artifact, never to a surplus feature branch.
-6. Close surplus PRs only after their useful content is preserved or explicitly rejected; delete surplus branches only after a fresh inventory and explicit final disposition.
-7. Re-run Sith Policy and verify exactly `development` + `master`.
+1. Keep `development` and `master` as the only intended persistent branches; do not rewrite master without explicit owner approval.
+2. Verify the read-only Sith workflow remains artifact-only and fail-closed.
+3. Review PR #13 in bounded slices; preserve only capabilities that belong to HeadlessAi and pass exact-head tests.
+4. Retain PR #21's branch only until the owner resolves its review; its behavior is already on development.
+5. Preserve PR #16's dated assessment, then request owner deletion of its surplus branch.
+6. Keep StoryBuilder's destination and route evidence tied to a verified artifact; do not claim deployment from packaging alone.
+7. Re-run live branch inventory and Sith after owner-authorized branch cleanup; require exactly `development` and `master`.
 
 ## Guardrails
 
-- No blind merge of either divergent branch merely to make the branch count green.
-- No force-push, ref rewrite, merge to `master`, package publication, release, or Pages deployment as part of this plan.
-- No automatic branch deletion. Preserve unique implementation, tests, docs, and the reasoning behind every salvage/rejection.
-- A green Sith check proves only the exact branch inventory, not implementation correctness.
-- Branch cleanup remains a deliberate owner-approved lifecycle operation.
-
----
-
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+- Never automatically delete a branch, merge a PR, rewrite a ref, publish a NuGet package, or deploy Pages.
+- `master` is immutable; generated policy evidence belongs in Actions artifacts, not repository commits.
+- PR and artifact success are not substitutes for exact-head development validation.
+- A Pages artifact is not a public deployment; a destination link is not proof of runtime integration.
+- Preserve domain ownership: HeadlessAi handles provider invocation and protocol normalization; CommandAi owns generic proposals; CiAi owns ADP admission/evidence policy; FSM_Execution owns durable workflow orchestration; StoryBuilder owns shared narrative and navigation.
