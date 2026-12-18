@@ -36,7 +36,7 @@ The canonical reader map is the repository-root [Documentation Index](../DOCUMEN
 - [Measurement Plan](measurement-plan.md) — evaluate ProtocolAi + GrammarAi without assuming the outcome.
 - [Roadmap](roadmap.md) — staged work.
 - [Repository Map](repository-map.md) — where implementation and tests live.
-- [Continuation Brief](CONTINUATION_BRIEF.md) — current status and next engineering tasks.
+- [Continuation Brief](CONTINUATION_BRIEF.md) — current status and next engineering tasks.\n- [Exact-head verification checkpoint — 2026-12-17](VERIFICATION_CHECKPOINT_2026-12-17.md) — verified FakeEndpoint, package, Pages artifact, branch, and StoryBuilder evidence state.
 
 ## Visual architecture
 
