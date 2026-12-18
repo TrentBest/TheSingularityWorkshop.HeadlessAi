@@ -36,7 +36,7 @@ Use it when a .NET application needs a direct input-to-response HTTP path withou
 
 ## Offline example — no credentials, no network
 
-Run the [FakeEndpoint sample](samples/TheSingularityWorkshop.HeadlessAi.FakeEndpoint/README.md) to see a completed provider-shaped response and a synthetic HTTP 429 handled through the real HeadlessAi adapter and transport path. It uses an in-memory HTTP handler, performs no network calls, and demonstrates that retry decisions remain with the host.
+Run the [FakeEndpoint sample](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/samples/TheSingularityWorkshop.HeadlessAi.FakeEndpoint/README.md) to see a completed provider-shaped response and a synthetic HTTP 429 handled through the real HeadlessAi adapter and transport path. It uses an in-memory HTTP handler, performs no network calls, and demonstrates that retry decisions remain with the host.
 
 ## 🟦 02 What is HeadlessAi?
 
