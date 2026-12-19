@@ -13,6 +13,24 @@ Include affected commit/version, environment, reproduction steps, impact, and mi
 
 HeadlessAi is early development; do not assume it is production-hardened for untrusted endpoint configuration or privileged agent workflows.
 
+## Endpoint and transport trust
+
+HeadlessAi validates endpoint URI shape, requires HTTPS unless the host explicitly opts into HTTP, rejects URI user-info and common credential-bearing query parameter names, and bounds request/response data. These checks do **not** establish that a destination is trusted. The host must apply an endpoint allowlist and appropriate network-egress controls; do not accept arbitrary model- or user-selected URLs as trusted provider endpoints.
+
+The host supplies the `HttpClient`, so HeadlessAi does not control its redirect policy. For requests carrying credentials in headers (including custom API-key headers from an `IHeadlessAiRequestHeaderProvider`), configure the transport to reject automatic redirects unless the host has an explicit, tested redirect policy:
+
+```csharp
+var handler = new SocketsHttpHandler
+{
+    AllowAutoRedirect = false
+};
+
+var httpClient = new HttpClient(handler);
+// The host owns and disposes both the client and handler.
+```
+
+If redirects are required, inspect each `Location` and validate its scheme, host, port, and destination policy before issuing another request. Resolve credentials only for an approved destination. Do not assume that a transport strips every custom credential header when following a cross-origin redirect.
+
 ---
 
 <p align="center">
