@@ -7,7 +7,7 @@
 
 # Branch Reconciliation Ledger
 
-**Audit date:** 2026-12-17 UTC  
+**Audit date:** 2026-12-18 UTC  
 **Repository:** `TrentBest/TheSingularityWorkshop.HeadlessAi`  
 **Policy:** exactly two persistent branches: `development` (active work) and `master` (immutable published-package baseline).  
 **Authority:** branch deletion, ref rewriting, PR merge, package publication, and Pages deployment remain owner-controlled.
@@ -18,15 +18,15 @@ The live GitHub inventory contains **five** branches. Sith requires exactly `dev
 
 | Branch | Current SHA | Role / disposition |
 |---|---|---|
-| `development` | `8919af47c7bb64f8c6f023e99587ad52eb61661f` | **KEEP** — canonical active implementation and documentation |
-| `master` | `7116a33701a90b747a18a067ccd7f58ba824a8cd` | **PRESERVE / INCIDENT** — current head includes an unauthorized generated-evidence commit; do not rewrite without explicit owner approval |
+| `development` | `f10a33878b25c38fc1f09b7b390fb9b49bded009` | **KEEP** — canonical active implementation and documentation |
+| `master` | `7057f98c1849e5ca8c103ae7bdf8cd53879ccb5e` | **PRESERVE / REPEATED INCIDENT** — two bot-authored generated-evidence commits beyond the recorded baseline; do not rewrite without explicit owner approval |
 | `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | **SALVAGE FIRST** — draft PR #13, divergent; no wholesale merge |
 | `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | **READY FOR OWNER DELETION** — PR #16 is closed; its unique assessment is preserved in development |
 | `fix/sith-policy-preserve-master` | `2650aadbe07498ba96f73995522b53398f85797c` | **TEMPORARY REVIEW REF** — draft PR #21; its read-only workflow change has been ported directly to development |
 
 ### Immutable-master incident and remediation
 
-The previously recorded master baseline was `431932ce0f62d84a507ec9664ef2e60d5bfe5c45`. A bot-authored commit [`7116a337`](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/7116a33701a90b747a18a067ccd7f58ba824a8cd), titled `chore: refresh Sith policy evidence`, was added directly on top of that baseline. It changes only `assets/sith-policy.json` (three additions and three deletions), recording Sith run [#50036990704](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50036990704). This is still a mutation of the immutable branch. No reset, force-push, or other corrective rewrite has been attempted.
+The recorded master baseline was `431932ce0f62d84a507ec9664ef2e60d5bfe5c45`. Two bot-authored commits titled `chore: refresh Sith policy evidence` have since been added: [`7116a33701a90b747a18a067ccd7f58ba824a8cd`](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/7116a33701a90b747a18a067ccd7f58ba824a8cd) directly after the baseline, then [`7057f98c1849e5ca8c103ae7bdf8cd53879ccb5e`](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/7057f98c1849e5ca8c103ae7bdf8cd53879ccb5e) directly after the first. Each changes only `assets/sith-policy.json` (three additions and three deletions); the latest records Sith run [#50277289504](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50277289504). This is a repeated mutation of the immutable branch, not a repaired baseline. The active `development` Sith workflow is read-only and artifact-only, but the `master` branch still carries the older write-capable workflow. No reset, force-push, workflow dispatch, or corrective rewrite has been attempted.
 
 The active Sith workflow was corrected directly on development in [`77ede6026e84abb80f7ec3c6499b73dd21da0066`](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/77ede6026e84abb80f7ec3c6499b73dd21da0066). It now uses `contents: read`, contains no generated-evidence commit/push path, and uploads JSON/SVG evidence as a 30-day Actions artifact even when the policy check fails. Exact-head Sith run [#50199976708](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50199976708) correctly failed the five-branch rule while successfully uploading artifact [17184235098](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50199976708). Exact-head Build/Test/Coverage/Pack and Pages packaging [run #50199977080](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50199977080) passed on the same source SHA; NuGet publication and Pages deployment were skipped.
 
@@ -34,8 +34,9 @@ This remediation prevents future Sith evaluations from writing generated evidenc
 
 ## Exact-head verification status
 
-- Current development head is `8919af47c7bb64f8c6f023e99587ad52eb61661f`.
-- Exact-head Build/Test/Coverage/Pack run [#50200197069](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50200197069) is queued for this documentation/index refresh. The paired read-only Sith run [#50200196322](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50200196322) is also queued.
+- Current development head is `f10a33878b25c38fc1f09b7b390fb9b49bded009`.
+- Exact-head Build/Test/Coverage/Pack run [#1318](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50209241979) passed; NuGet publication and Pages deployment were skipped.
+- Read-only Sith run [#726](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50209241733) correctly failed closed because five branches remain; it uploaded its evidence artifact and did not mutate refs.
 - The prior exact-head source verification at `77ede6026e84abb80f7ec3c6499b73dd21da0066` passed run #50199977080, including build, offline FakeEndpoint, tests/coverage, package audit, quickstart, clean-consumer verification, and Pages packaging.
 - The FakeEndpoint sample uses an in-memory handler, requires no credentials, makes no network calls, and demonstrates both a completed Responses-shaped exchange and a synthetic HTTP 429 with typed `Retry-After` metadata and exactly one attempt.
 - The Pages artifact is a review artifact only. No NuGet publication or Pages deployment is claimed.
