@@ -34,6 +34,16 @@ PR #21 remains draft/open/unmerged; its read-only Sith behavior has been selecti
 StoryBuilder issue [#26](https://github.com/TrentBest/StoryBuilder/issues/26) remains the coordination authority for shared destination registration, narrative, roster, and navigation. HeadlessAi's `headlessai-signal-laboratory` destination remains `partial` with `canonicalRoute: null`. StoryBuilder's prior destination/roster refresh and its exact-head checks remain valid for that StoryBuilder commit; this HeadlessAi checkpoint is a newer evidence handoff. Production acceptance still requires Workshop-owned Renderer/Visualize integration, Physics/GUI/host integration, browser/device checks, owner-authorized deployment, and independent public-route observation. Do not mark the destination complete or claim deployment before those gates pass.
 
 This checkpoint supersedes older pending-sample and stale-source statements below. Dated historical checkpoints remain historical.
+### FSM_API applicability audit — 2026-12-19
+
+Reviewed canonical `development` at code checkpoint `137ce45e717d04415140eb8b8a63b4fadc5033ae`. The audit covered every C# source file in the core library, tests, FakeEndpoint and Quickstart samples, and benchmarks, plus the project files and solution dependency edges. No `FSM_API`, `FsmApi`, `FSMHandle`, `FiniteStateMachine`, or `TheSingularityWorkshop.FSM_API` implementation references were found. The core project targets `.NET 10` and declares no package or project dependencies; samples and tests reference the core project, and the benchmark project references the core plus BenchmarkDotNet. No HeadlessAi project defines, owns, schedules, or steps FSMs. The host / FSM_Execution may independently use FSM_API for workflow lifecycle, but that does not make HeadlessAi an FSM driver.
+
+**Classification: not applicable — no Powered by FSM_API badge belongs on the HeadlessAi core package.** Do not add an FSM_API dependency to obtain badge eligibility. A future host-side adapter must be classified independently.
+
+### Development Pages deployment policy
+
+The owner has authorized public GitHub Pages deployment for every fully verified push to `development`. The build workflow now gates deployment behind successful `verify` and `pages-package` jobs, then calls the pinned CiAi reusable deployment workflow. Manual `workflow_dispatch` deployment remains opt-in. NuGet publication remains hard-disabled; a push never publishes a package. This changes deployment cadence, not production-renderer acceptance: the current Signal Laboratory remains a deterministic browser teaching fixture using provisional Three.js, not Workshop Renderer/Visualize integration, and its StoryBuilder destination remains partial until browser/device and route observation gates are met.
+
 ## 1. Domain definition
 
 HeadlessAi is the provider-neutral .NET capability for bounded AI endpoint communication. It owns explicit endpoint profiles, provider-specific HTTP protocol adaptation, one bounded invocation through host-owned transport, and normalized provider response extraction.
