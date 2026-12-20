@@ -38,6 +38,12 @@ The generated build.json identifies the exact repository, source ref/SHA, workfl
 
 The shared return handoff is StoryBuilder's workshop-front-door destination. canonicalRoute remains unset until deployment is separately authorized and independently observed.
 
+## Development deployment cadence
+
+Every push to `development` now runs the full verification and Pages packaging gates; only after both succeed does the workflow invoke the pinned CiAi Pages deployment workflow. Pull requests and `master` do not deploy. Manual workflow dispatch can still request deployment explicitly. NuGet publication remains disabled independently of Pages deployment.
+
+A successful deployment makes the current browser teaching instrument visible, but does not certify it as production rendering. The provisional Three.js renderer remains temporary until the Workshop Renderer/Visualize path, Physics behavior, and GUI/host input integration replace it. StoryBuilder readiness stays partial until browser/device review and independent observation of the public route.
+
 ## Verification still required
 
 A green build and syntactically valid module do not establish browser acceptance. Exercise the artifact in a real WebGL browser, verify relay interactions and gate progression, inspect keyboard/screen-reader behavior, and test touch controls on actual devices. Do not claim mobile or public deployment acceptance without those observations.
