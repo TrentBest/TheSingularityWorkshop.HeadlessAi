@@ -10,7 +10,7 @@
 **Audit date:** 2026-12-20 UTC  
 **Repository:** `TrentBest/TheSingularityWorkshop.HeadlessAi`  
 **Policy:** exactly two persistent branches: `development` (active work) and `master` (immutable published-package baseline).  
-**Authority:** branch deletion, ref rewriting, PR merge, package publication, and Pages deployment remain owner-controlled.
+**Authority:** branch deletion, ref rewriting, PR merge, and package publication remain owner-controlled. Pages deployment is authorized from validated `development` only; deployment from any other branch remains prohibited.
 
 ## Latest live checkpoint — 2026-12-20 UTC
 
