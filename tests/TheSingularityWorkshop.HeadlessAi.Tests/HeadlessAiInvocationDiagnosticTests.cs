@@ -84,6 +84,33 @@ public sealed class HeadlessAiInvocationDiagnosticTests
     }
 
     [Fact]
+    public async Task Agent_PreservesRetryAfterHttpDateAsHostOwnedGuidanceWithoutRetrying()
+    {
+        var requestCount = 0;
+        var retryDate = new DateTimeOffset(2030, 1, 2, 3, 4, 5, TimeSpan.Zero);
+        using var client = new HttpClient(new StubHandler((_, _) =>
+        {
+            requestCount++;
+            var response = new HttpResponseMessage(HttpStatusCode.TooManyRequests)
+            {
+                Content = new StringContent("rate limited")
+            };
+            response.Headers.RetryAfter = new RetryConditionHeaderValue(retryDate);
+            return Task.FromResult(response);
+        }));
+        var agent = new HeadlessAiAgent(client,
+            new HeadlessAiProfile("rate-limit-date-profile", new Uri("https://example.test")),
+            new RawTextHeadlessAiAdapter());
+
+        var exception = await Assert.ThrowsAsync<HeadlessAiHttpException>(() =>
+            agent.SendAsync(new HeadlessAiInput("task")));
+
+        Assert.Equal(retryDate, exception.RetryAfter?.Date);
+        Assert.Null(exception.RetryAfter?.Delta);
+        Assert.Equal(1, requestCount);
+    }
+
+    [Fact]
     public async Task Agent_ReportsProviderResponseFailureWithStableCode()
     {
         var observer = new RecordingDiagnostics();
