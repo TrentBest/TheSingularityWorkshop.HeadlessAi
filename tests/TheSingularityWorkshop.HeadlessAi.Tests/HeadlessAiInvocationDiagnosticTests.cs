@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Headers;
 using TheSingularityWorkshop.HeadlessAi;
 using Xunit;
 
@@ -54,6 +55,32 @@ public sealed class HeadlessAiInvocationDiagnosticTests
         Assert.Equal(HttpStatusCode.TooManyRequests, diagnostic.StatusCode);
         Assert.Equal("http_error", diagnostic.ErrorCode);
         Assert.DoesNotContain("secret", diagnostic.ToString(), StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Agent_PreservesRetryAfterAsHostOwnedGuidanceWithoutRetrying()
+    {
+        var requestCount = 0;
+        using var client = new HttpClient(new StubHandler((_, _) =>
+        {
+            requestCount++;
+            var response = new HttpResponseMessage(HttpStatusCode.TooManyRequests)
+            {
+                Content = new StringContent("rate limited")
+            };
+            response.Headers.RetryAfter = new RetryConditionHeaderValue(TimeSpan.FromSeconds(17));
+            return Task.FromResult(response);
+        }));
+        var agent = new HeadlessAiAgent(client,
+            new HeadlessAiProfile("rate-limit-profile", new Uri("https://example.test")),
+            new RawTextHeadlessAiAdapter());
+
+        var exception = await Assert.ThrowsAsync<HeadlessAiHttpException>(() =>
+            agent.SendAsync(new HeadlessAiInput("task")));
+
+        Assert.Equal(TimeSpan.FromSeconds(17), exception.RetryAfter?.Delta);
+        Assert.Null(exception.RetryAfter?.Date);
+        Assert.Equal(1, requestCount);
     }
 
     [Fact]
