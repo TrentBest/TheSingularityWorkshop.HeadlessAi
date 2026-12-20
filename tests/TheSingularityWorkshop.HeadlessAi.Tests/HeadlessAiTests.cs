@@ -381,6 +381,59 @@ public sealed class HeadlessAiTests
     }
 
 
+    [Theory]
+    [InlineData("Host")]
+    [InlineData("Content-Length")]
+    [InlineData("Transfer-Encoding")]
+    [InlineData("Connection")]
+    [InlineData("Proxy-Authorization")]
+    [InlineData("Upgrade")]
+    public async Task Agent_RejectsTransportControlledProfileHeaders(string headerName)
+    {
+        var handlerInvoked = false;
+        using var client = new HttpClient(new StubHandler((_, _) =>
+        {
+            handlerInvoked = true;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("unexpected") });
+        }));
+        var profile = new HeadlessAiProfile("fixture", new Uri("https://example.test"),
+            headers: new Dictionary<string, string> { [headerName] = "attacker-controlled" });
+        var agent = new HeadlessAiAgent(client, profile, new RawTextHeadlessAiAdapter());
+
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => agent.SendAsync(new HeadlessAiInput("task")));
+
+        Assert.Contains("transport-controlled", error.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.False(handlerInvoked);
+    }
+
+    [Theory]
+    [InlineData("Host")]
+    [InlineData("Content-Length")]
+    [InlineData("Transfer-Encoding")]
+    [InlineData("Connection")]
+    [InlineData("Proxy-Authorization")]
+    [InlineData("Upgrade")]
+    public async Task Agent_RejectsTransportControlledDynamicHeaders(string headerName)
+    {
+        var handlerInvoked = false;
+        using var client = new HttpClient(new StubHandler((_, _) =>
+        {
+            handlerInvoked = true;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("unexpected") });
+        }));
+        var agent = new HeadlessAiAgent(client,
+            new HeadlessAiProfile("fixture", new Uri("https://example.test")),
+            new RawTextHeadlessAiAdapter(),
+            new DictionaryHeaderProvider(new Dictionary<string, string> { [headerName] = "attacker-controlled" }));
+
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => agent.SendAsync(new HeadlessAiInput("task")));
+
+        Assert.Contains("transport-controlled", error.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.False(handlerInvoked);
+    }
+
     [Fact]
     public async Task JsonAdapter_MapsProviderSpecificRequestAndResponse()
     {

@@ -8,6 +8,15 @@ namespace TheSingularityWorkshop.HeadlessAi;
 /// <summary>A lightweight caller bound to one profile, adapter, and shared HTTP transport.</summary>
 public sealed class HeadlessAiAgent
 {
+    // These headers control HTTP routing/framing or connection behavior and must remain owned by
+    // the host's HttpClient/handler rather than endpoint profiles or credential providers.
+    private static readonly HashSet<string> TransportControlledHeaders = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Connection", "Content-Length", "Expect", "Host", "Keep-Alive",
+        "Proxy-Authenticate", "Proxy-Authorization", "Proxy-Connection",
+        "TE", "Trailer", "Transfer-Encoding", "Upgrade"
+    };
+
     private readonly HttpClient _httpClient;
     private readonly HeadlessAiProfile _profile;
     private readonly IHeadlessAiAdapter _adapter;
@@ -160,6 +169,8 @@ public sealed class HeadlessAiAgent
                 header.Key.Length > HeadlessAiProfile.MaxConfigurationKeyCharacters ||
                 header.Key.Any(character => !(char.IsAsciiLetterOrDigit(character) || "!#$%&'*+-.^_`|~".Contains(character))))
                 throw new InvalidOperationException("Request header names must use valid HTTP token characters and remain within the configured bound.");
+            if (TransportControlledHeaders.Contains(header.Key))
+                throw new InvalidOperationException($"Request header '{header.Key}' is transport-controlled and cannot be supplied by a profile or header provider.");
             if (header.Value is null ||
                 header.Value.Length > HeadlessAiProfile.MaxConfigurationValueCharacters ||
                 header.Value.Any(character => (character < ' ' && character != '\t') || character == '\x7f'))
