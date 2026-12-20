@@ -7,10 +7,20 @@
 
 # Branch Reconciliation Ledger
 
-**Audit date:** 2026-12-19 UTC  
+**Audit date:** 2026-12-20 UTC  
 **Repository:** `TrentBest/TheSingularityWorkshop.HeadlessAi`  
 **Policy:** exactly two persistent branches: `development` (active work) and `master` (immutable published-package baseline).  
 **Authority:** branch deletion, ref rewriting, PR merge, package publication, and Pages deployment remain owner-controlled.
+
+## Latest live checkpoint — 2026-12-20 UTC
+
+- Canonical `development`: `8bd5da97d7253f6654e37812d2dfb7f808e8a638` (`fix: reserve transport-controlled HTTP headers`).
+- Exact-head Build/Test/Coverage/Pack run [#1327](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50593914867) completed successfully. The `verify`, `pages-package`, and `pages-deploy / deploy` jobs passed; `publish_nuget` was skipped.
+- The deployment job recorded source SHA `8bd5da97d7253f6654e37812d2dfb7f808e8a638` and reported the Pages environment URL: https://trentbest.github.io/TheSingularityWorkshop.HeadlessAi/. This confirms the GitHub deployment action, not independent browser/device acceptance; the public route has not yet been independently observed in this audit.
+- Sith Policy run [#737](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50593914801) failed closed because five branches remain. The current development workflow is read-only (`contents: read`), retains JSON/SVG evidence as a workflow artifact, and has no commit/push path. Its workflow blob is `a30c71034b7fd6646c8e33f78b0661db3ee40c90`.
+- Live branch comparison: PR #13 branch is 349 commits ahead / 349 behind; PR #21 branch is 4 ahead / 85 behind; the closed-PR #16 assessment branch is 8 ahead / 349 behind. No PR was merged and no branch was deleted.
+- The PR #21 read-only Sith workflow behavior is already present on `development`; the temporary branch remains for owner-controlled PR disposition, not because its code is missing.
+- NuGet remains frozen. `master` remains untouched. StoryBuilder readiness remains partial pending production Workshop rendering/runtime integration and browser/device acceptance.
 
 ## Current live snapshot
 
@@ -18,7 +28,7 @@ The live GitHub inventory contains **five** branches. Sith requires exactly `dev
 
 | Branch | Current SHA | Role / disposition |
 |---|---|---|
-| `development` |  `3a75a3ee7fc2f1907358de47f382087e69d7bba8` | **KEEP** — canonical active implementation and documentation |
+| `development` |  `8bd5da97d7253f6654e37812d2dfb7f808e8a638` | **KEEP** — canonical active implementation and documentation |
 | `master` |  `13c44eab7d5ec641dd8caafbc75c18b6f5610e1e` | **PRESERVE / THIRD INCIDENT** — two bot-authored generated-evidence commits beyond the recorded baseline; do not rewrite without explicit owner approval |
 | `feature/resumable-agent-turn-integration` | `c8d4002d17754f9c68331d4c8042c08109a97168` | **SALVAGE FIRST** — draft PR #13, divergent; no wholesale merge |
 | `docs/headlessai-ecosystem-adoption-assessment` | `c01cdc024e39695ea70fbbc88ce275e2dcd54dc1` | **READY FOR OWNER DELETION** — PR #16 is closed; its unique assessment is preserved in development |
@@ -34,7 +44,7 @@ This remediation prevents future Sith evaluations from writing generated evidenc
 
 ## Exact-head verification status
 
-- Current development head at this audit is `3a75a3ee7fc2f1907358de47f382087e69d7bba8`.
+- Current development head at the prior checkpoint was `3a75a3ee7fc2f1907358de47f382087e69d7bba8`; the latest live head is recorded above and in the 2026-12-20 checkpoint below.
 - Exact-head Build/Test/Coverage/Pack run [#1321](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50420491107) passed, including `verify` and `pages-package`; NuGet publication and Pages deployment were skipped.
 - Read-only Sith run [#731](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/50474063913) correctly failed closed because five branches remain; it uploaded its evidence artifact and did not mutate refs.
 - The prior exact-head source verification at `77ede6026e84abb80f7ec3c6499b73dd21da0066` passed run #50199977080, including build, offline FakeEndpoint, tests/coverage, package audit, quickstart, clean-consumer verification, and Pages packaging.
@@ -43,7 +53,7 @@ This remediation prevents future Sith evaluations from writing generated evidenc
 
 ## PR #13 — resumable agent turns
 
-[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) remains draft/open/unmerged. The live comparison against development reports **349 candidate-only commits / 322 commits behind**, with merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The 47-file candidate contains useful bounded turn-envelope, canonical request, executor, provider comparison, accepted-CiAi-report/source-artifact context, binary framing, and extensive test work. It is not a merge candidate.
+[PR #13](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/pull/13) remains draft/open/unmerged. The live comparison against development reports **349 candidate-only commits / 349 commits behind**, with merge base `df1f4d1cfeaa7adb4fae4d6589e2ae3f60933094`. The 47-file candidate contains useful bounded turn-envelope, canonical request, executor, provider comparison, accepted-CiAi-report/source-artifact context, binary framing, and extensive test work. It is not a merge candidate.
 
 Selective reconciliation rules:
 
@@ -82,7 +92,7 @@ The scene is a deterministic browser teaching fixture; it does not execute the .
 
 ## Guardrails
 
-- Never automatically delete a branch, merge a PR, rewrite a ref, publish a NuGet package, or deploy Pages.
+- Never automatically delete a branch, merge a PR, rewrite a ref, or publish a NuGet package. Pages deployment is authorized only from validated `development`; never deploy from another branch.
 - `master` is immutable; generated policy evidence belongs in Actions artifacts, not repository commits.
 - PR and artifact success are not substitutes for exact-head development validation.
 - A Pages artifact is not a public deployment; a destination link is not proof of runtime integration.
