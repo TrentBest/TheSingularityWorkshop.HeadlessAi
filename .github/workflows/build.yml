@@ -242,9 +242,9 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Restore Workshop scene proof
-        run: dotnet restore samples/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof.csproj -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}"
+        run: dotnet restore samples/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof.csproj -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}" -p:FsmApiProjectReference="${{ github.workspace }}/FSM_API/FSM_API/FSM_API.csproj"
       - name: Build and run Renderer-to-Visualize scene proof
-        run: dotnet run --project samples/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof.csproj --configuration Release -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}" -- ./artifacts/headlessai-workshop-scene.json
+        run: dotnet run --project samples/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof.csproj --configuration Release -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}" -p:FsmApiProjectReference="${{ github.workspace }}/FSM_API/FSM_API/FSM_API.csproj" -- ./artifacts/headlessai-workshop-scene.json
       - name: Verify exported scene proof
         run: |
           python3 - <<'PY'
