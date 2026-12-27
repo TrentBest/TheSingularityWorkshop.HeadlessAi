@@ -128,6 +128,7 @@ using (var document = JsonDocument.Parse(envelope))
         throw new InvalidOperationException("The exported resource catalog is incomplete.");
 }
 
+using var artifactDocument = JsonDocument.Parse(envelope);
 var artifact = new
 {
     schema = "headlessai.workshop-scene-proof.v1",
@@ -135,7 +136,7 @@ var artifact = new
     rendererSource = "TheSingularityWorkshop.Renderer",
     visualizeTransport = "visualize.browser-submission.v1",
     decisions,
-    submission = JsonDocument.Parse(envelope).RootElement
+    submission = artifactDocument.RootElement.Clone()
 };
 await File.WriteAllTextAsync(outputPath,
     JsonSerializer.Serialize(artifact, new JsonSerializerOptions { WriteIndented = true }));
