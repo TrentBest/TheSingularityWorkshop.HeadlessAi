@@ -25,18 +25,36 @@ The silent six-beat opening targets 25 seconds and has immediate Skip / Explore 
 - Desktop: WASD or arrow keys move; mouse looks after visitor activation; left-click or E inspects; Escape pauses; R replays; F1 opens the accessible guide.
 - Touch: on-screen directional pad, look buttons, and ACT control.
 - Reduced motion: scene animation is held still and cinematic camera transitions become cuts.
-- Accessibility: visible captions, keyboard controls, a text equivalent for all relays, and a WebGL fallback guide.
+- Accessibility: visible captions, keyboard controls, a text equivalent for all relays, and a WebGPU fallback guide.
 - Audio: intentionally silent; no autoplay or media rights dependency.
 
 The page currently uses a pinned Three.js browser module (0.180.0) from jsDelivr. This is a provisional concept renderer only—not an accepted production Workshop integration, not a .NET package dependency, and not the intended migration path. It must not be retained as the production renderer or described as Workshop-native.
 
-A real shared Workshop-owned browser path now exists in Visualize's `development` source: the immutable `visualize.browser-submission.v1` parser and Visualize-owned WebGPU backend. The provider validates source identity/revision, view matrices, geometry/material/instance resources, ordered draw commands, and resource ranges; the backend executes indexed depth-tested draws using a host-supplied WebGPU device/context, including the established instanced stream and revision-based resource reuse. The provider's current HTML sample loads one exported JSON frame; it is not yet a continuous host-owned observer/source session. SingularityBunnies #8 reports a consumer proof of native Renderer-selected frame → Visualize v1 → browser WebGPU (proof run [50592270279](https://github.com/TrentBest/SingularityBunnies/actions/runs/50592270279), Pages run [50592270286](https://github.com/TrentBest/SingularityBunnies/actions/runs/50592270286)).
+## Workshop-native migration target
 
-HeadlessAi has not yet been migrated to that path. Its consumer work must supply HeadlessAi-owned semantic scene data through the existing Renderer contracts and Visualize v1 pipeline—not implement another renderer or copy Visualize backend code. The current v1 envelope still lacks named coordinate-frame/unit fields and an explicit Renderer observer identity/revision pair; the sample runner is file-fed rather than a live host stream. Any required provenance/host seam must be resolved with the shared Renderer, Visualize, and host owners without inventing a v2 envelope or sidecar. Physics owns physical behavior; the host owns input routing, FPS locomotion, collision, accessibility, resize/focus/device lifecycle, and atomic source/observer updates. Do not imply those integrations exist until HeadlessAi's own consumer proof demonstrates them. The fallback screen identifies renderer-load failures.
+A shared Workshop-owned browser manifestation path already exists in Visualize `development`. HeadlessAi must consume these shared components rather than implement or vendor a second renderer:
+
+- `RendererFrameAdapter` maps the existing Renderer `RenderFrame` into Visualize without changing Renderer-selected commands or representation decisions.
+- `RendererFrameSubmissionExporter` and `VisualizerFrameSubmissionExporter` resolve host-provided logical resources and serialize the established immutable `visualize.browser-submission.v1` envelope.
+- The existing v1 envelope carries source identity/revision/token, optional coordinate-frame and spatial-unit provenance, optional observer identity/revision, view matrices, stable entity/part IDs, ordered commands, and geometry/material/instance resource snapshots. Coordinate-frame and unit values must appear together; observer provenance requires source provenance. No v2 envelope or sidecar is needed for these fields.
+- `createVisualizerBrowserFrameHost` validates immutable submissions and serializes ordered delivery to the Visualize backend.
+- `createVisualizerBrowserRuntime` owns WebGPU adapter/device/context setup, device-pixel canvas sizing, resize observation, device-loss recovery, and teardown. Its observer API validates and freezes host samples; it does not acquire a camera, select Renderer frames, or own gameplay/input policy.
+
+The intended producer sequence is already defined by the shared contracts: the host acquires an observer sample; the host supplies that exact sample and the accepted source snapshot to Renderer; Renderer evaluates the source/observer pair and produces the selected frame; the existing adapter/exporter preserves source, observer, coordinate-frame, and spatial-unit provenance; the host submits the immutable v1 envelope through the reusable Visualize runtime. A view-matrix change alone is not a substitute for a fresh Renderer evaluation.
+
+Visualize also has an Experience-owned scene-snapshot route and C# contract tests proving scene identity, entity/part identity, resources, and provenance can reach the same v1 browser envelope. The standalone Visualize HTML page is still a one-frame file runner; the reusable runtime itself accepts successive submissions. These are distinct facts.
+
+## HeadlessAi integration status and remaining work
+
+HeadlessAi has **not** yet been migrated to the Workshop-native path. Its next implementation is a HeadlessAi-owned semantic scene producer for the Signal Laboratory, using existing Renderer scene/frame contracts and the shared Visualize resource/export contracts. It must preserve stable relay/provider/authority exhibit identities and resource revisions, and it must export a frame selected for the exact host observer revision before submitting it to the existing browser runtime.
+
+The remaining proof is consumer-specific: HeadlessAi scene content and resolved resources; a host-owned observer-to-Renderer evaluation loop; repeated source/observer-coherent v1 submissions; and a browser-rendered pixel proof of the HeadlessAi scene. The current Pages module does not do this. The current Visualize browser runtime does not supply FPS locomotion, collision, spatial hit testing, input routing, accessibility policy, or domain command authority. Physics owns physical behavior; the experience host owns those interaction and lifecycle responsibilities. Do not claim those integrations exist until HeadlessAi's own consumer proof demonstrates them.
+
+The migration must remove Three.js from the production Pages artifact rather than rename or wrap it. Do not call the experience Workshop-native until its actual execution path uses the shared Renderer → Visualize v1 → Visualize WebGPU runtime and the HeadlessAi consumer proof passes.
 
 ## Truth and evidence
 
-The Pages experience is a local teaching fixture: it makes no live provider call, requests no credentials, and does not load or execute the .NET assembly. Provider projections are not traces of real API traffic. The scene is authored directly in the Pages browser module and does not claim Renderer or Visualize runtime integration.
+The current Pages experience remains a local teaching fixture: it makes no live provider call, requests no credentials, and does not load or execute the .NET assembly. Provider projections are not traces of real API traffic. The current scene is authored directly in the Pages browser module and does not claim Renderer or Visualize runtime integration.
 
 The generated build.json identifies the exact repository, source ref/SHA, workflow, run, attempt, and run URL. The generated experience.json implements the StoryBuilder destination declaration with exact sourceRevision, ownership, beats, proof classifications, interaction mode, controls, accessibility, audio, and handoffs. Build/test, artifact assembly, deployment authorization, public-route observation, and browser/device acceptance remain distinct states.
 
@@ -46,14 +64,16 @@ The shared return handoff is StoryBuilder's workshop-front-door destination. can
 
 Every push to `development` now runs the full verification and Pages packaging gates; only after both succeed does the workflow invoke the pinned CiAi Pages deployment workflow. Pull requests and `master` do not deploy. Manual workflow dispatch can still request deployment explicitly. NuGet publication remains disabled independently of Pages deployment.
 
-A successful deployment makes the current browser teaching instrument visible, but does not certify it as production rendering. Visualize's v1 WebGPU provider is now a concrete migration target, not a completed HeadlessAi integration. StoryBuilder readiness stays partial until HeadlessAi consumes the shared Renderer → Visualize path, the host/Physics/input seams are demonstrated, the provisional Three.js dependency is removed from the production artifact, and browser/device review plus independent public-route observation are complete.
+A successful deployment makes the current browser teaching instrument visible, but does not certify it as production rendering. Visualize's v1 WebGPU provider and reusable browser runtime are concrete migration infrastructure, not a completed HeadlessAi integration. StoryBuilder readiness stays partial until HeadlessAi consumes the shared Renderer → Visualize path, the host/Physics/input seams are demonstrated, the provisional Three.js dependency is removed from the production artifact, and browser/device review plus independent public-route observation are complete.
 
 ## Verification still required
 
-A green build and syntactically valid module do not establish browser acceptance. Exercise the artifact in a real WebGL browser, verify relay interactions and gate progression, inspect keyboard/screen-reader behavior, and test touch controls on actual devices. Do not claim mobile or public deployment acceptance without those observations.
+A green build and syntactically valid module do not establish browser acceptance. Exercise the artifact in a real WebGPU browser, verify relay interactions and gate progression, inspect keyboard/screen-reader behavior, and test touch controls on actual devices. Capture and inspect a browser-rendered pixel artifact for the HeadlessAi-produced scene; do not substitute mocked-device tests, an unrelated Visualize fixture, SVG output, or offscreen-only evidence. Do not claim mobile or public deployment acceptance without those observations.
 
 ## References
 
+- [Visualize live-frame host v1 contract](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/docs/BROWSER_LIVE_FRAME_HOST_V1.md)
+- [Visualize Renderer adapter](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/integrations/RendererAdapter)
 - [StoryBuilder cinematic and navigation contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md)
 - [StoryBuilder shared Pages issue #26](https://github.com/TrentBest/StoryBuilder/issues/26)
 - [HeadlessAi domain completeness](DOMAIN_COMPLETENESS.md)
