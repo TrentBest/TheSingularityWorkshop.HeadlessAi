@@ -25,7 +25,7 @@ The silent six-beat opening targets 25 seconds and has immediate Skip / Explore 
 - Desktop: WASD or arrow keys move; mouse looks after visitor activation; left-click or E inspects; Escape pauses; R replays; F1 opens the accessible guide.
 - Touch: on-screen directional pad, look buttons, and ACT control.
 - Reduced motion: scene animation is held still and cinematic camera transitions become cuts.
-- Accessibility: visible captions, keyboard controls, a text equivalent for all relays, and a WebGPU fallback guide.
+- Accessibility: visible captions, keyboard controls, a text equivalent for all relays, and a WebGL fallback guide.
 - Audio: intentionally silent; no autoplay or media rights dependency.
 
 The page currently uses a pinned Three.js browser module (0.180.0) from jsDelivr. This is a provisional concept renderer only—not an accepted production Workshop integration, not a .NET package dependency, and not the intended migration path. It must not be retained as the production renderer or described as Workshop-native.
