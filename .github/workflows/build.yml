@@ -198,9 +198,86 @@ jobs:
       - name: Publish package to NuGet.org
         run: dotnet nuget push "./artifacts/*.nupkg" --source "https://api.nuget.org/v3/index.json" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --skip-duplicate
 
+  workshop-scene-proof:
+    needs: verify
+    runs-on: ubuntu-24.04
+    env:
+      WorkshopUseRepositorySources: "true"
+      WorkshopSourceRoot: ${{ github.workspace }}
+    steps:
+      - name: Checkout HeadlessAi development source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Checkout FSM_API development source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: development
+          path: FSM_API
+      - name: Checkout ProtocolAi development source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.ProtocolAi
+          ref: development
+          path: TheSingularityWorkshop.ProtocolAi
+      - name: Checkout MicroBundleDomain development source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: development
+          path: TheSingularityWorkshop.MicroBundleDomain
+      - name: Checkout Visualize development source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Visualize
+          ref: development
+          path: Workshop/Visualize
+      - name: Checkout Renderer development source into the existing adapter slot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Renderer
+          ref: development
+          path: Workshop/Visualize/integrations/RendererAdapter/RendererSource
+      - name: Setup .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore Workshop scene proof
+        run: dotnet restore samples/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof.csproj -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}"
+      - name: Build and run Renderer-to-Visualize scene proof
+        run: dotnet run --project samples/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof/TheSingularityWorkshop.HeadlessAi.WorkshopSceneProof.csproj --configuration Release -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}" -- ./artifacts/headlessai-workshop-scene.json
+      - name: Verify exported scene proof
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("artifacts/headlessai-workshop-scene.json")
+          proof = json.loads(path.read_text(encoding="utf-8"))
+          assert proof["schema"] == "headlessai.workshop-scene-proof.v1"
+          assert proof["visualizeTransport"] == "visualize.browser-submission.v1"
+          assert len(proof["decisions"]) == 4
+          submission = proof["submission"]
+          assert submission["schema"] == "visualize.browser-submission.v1"
+          assert submission["source"]["sourceId"] == "headlessai.signal-laboratory"
+          assert submission["source"]["coordinateFrame"] == "headlessai.signal-laboratory.world"
+          assert submission["source"]["spatialUnit"] == "metre"
+          assert submission["observer"]["observerId"] == "headlessai.pages-host"
+          assert submission["observer"]["observerRevision"] == 1
+          assert len(submission["commands"]) == 4
+          assert len(submission["geometries"]) == 1
+          assert len(submission["materials"]) == 4
+          assert {item["selectedRepresentation"] for item in proof["decisions"]} >= {"Near", "Distant", "Aggregate"}
+          print("PASS: four semantic relays, Renderer/FSM decisions, exact provenance, and resolved Visualize resources.")
+          PY
+      - name: Upload Workshop scene proof
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: headlessai-workshop-scene-proof
+          path: artifacts/headlessai-workshop-scene.json
+          if-no-files-found: error
+
   pages-package:
     if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/development') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development') }}
-    needs: verify
+    needs: [verify, workshop-scene-proof]
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout the fully validated commit
