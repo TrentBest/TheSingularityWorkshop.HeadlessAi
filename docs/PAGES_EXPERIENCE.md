@@ -28,7 +28,7 @@ The silent six-beat opening targets 25 seconds and has immediate Skip / Explore 
 - Accessibility: visible captions, keyboard controls, a text equivalent for all relays, and a WebGL fallback guide.
 - Audio: intentionally silent; no autoplay or media rights dependency.
 
-The page currently uses a pinned Three.js browser module (0.180.0) from jsDelivr. This is a provisional concept renderer only—not an accepted production Workshop integration, not a .NET package dependency, and not the intended migration path. It must not be retained as the production renderer or described as Workshop-native.
+**Production renderer policy:** Three.js is rejected for this experience. Renderer, Visualize, and GUI are the Workshop-owned production stack; a competing browser renderer is not an acceptable shortcut or fallback. The current `docs/site/index.html` is still the old Three.js concept and therefore is not an acceptable production Pages artifact. The Pages workflow now fails closed when that renderer is detected, so no subsequent development push can republish it. Replace the scene with the shared Renderer → Visualize v1 WebGPU runtime and GUI before restoring Pages publication. Do not call the replacement Workshop-native until the actual browser path and HeadlessAi consumer proof pass.
 
 ## Workshop-native migration target
 
