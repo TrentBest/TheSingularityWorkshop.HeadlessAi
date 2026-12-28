@@ -320,7 +320,10 @@ jobs:
           grep -q 'id="entry-proof"' docs/site/index.html
           grep -q 'id="entry-build-source"' docs/site/index.html
           grep -q 'CANONICAL SNAPSHOT RELAY' docs/site/index.html
-          grep -q 'three@0.180.0' docs/site/index.html
+          if grep -Eiq 'three\.module\.js|three@[0-9]|from[[:space:]]+["\x27]three["\x27]|new THREE\.' docs/site/index.html; then
+            echo 'Refusing Pages publication: the production artifact still contains the rejected Three.js renderer. Migrate to the shared Renderer → Visualize v1 runtime and GUI before deployment.'
+            exit 1
+          fi
           grep -q 'LEFT CLICK / E' docs/site/index.html
           python3 - <<'PY'
           import json, os
