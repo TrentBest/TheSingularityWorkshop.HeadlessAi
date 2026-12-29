@@ -14,7 +14,7 @@
   ],
   "branch_count": 5,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-28T13:10:48Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/52301925266",
-  "triggering_commit": "00848ac7078bae805ccc1417635c2d3383649e56"
+  "evaluated_at": "2026-12-29T12:35:46Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/52521843690",
+  "triggering_commit": "abc1045519dc0b9e9b5becce52073f8a656a60d3"
 }
